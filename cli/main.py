@@ -1,13 +1,12 @@
 import argparse
 import json
-import os
 import platform
+import sys
 from core import config
 from core.runtime import (VERSION, ROOT, account, atomic, inside, launch, lock, manage, require, resolver)
-from core.doctor import doctor
 
 
-def parser():
+def parser(session_only=False):
     p = argparse.ArgumentParser(prog='milk', description='MilkLinux · Termux host controller')
     subs = p.add_subparsers(dest='cmd')
     for cmd in ('help','info','version','logout'):
@@ -17,6 +16,8 @@ def parser():
         sub.add_argument('-u','--user')
         if cmd == 'run':
             sub.add_argument('args', nargs=argparse.REMAINDER)
+    if session_only:
+        return p
     subs.add_parser('doctor').add_argument('--network',action='store_true')
     sub = subs.add_parser('user')
     sub.add_argument('action', choices=['add','remove','passwd','groups'])
@@ -44,7 +45,7 @@ def parser():
 
 
 def main():
-    p = parser()
+    p = parser(sys.argv[1:2] in (['login'],['shell'],['run']))
     a = p.parse_args()
     cmd = a.cmd
     if cmd in (None,'help'):
@@ -57,6 +58,7 @@ def main():
         raise ValueError('Use exit or Ctrl-D in the guest. Milk does not kill unrelated sessions.')
     with lock(cmd not in ('run','login','shell','doctor','info')):
         if cmd == 'doctor':
+            from core.doctor import doctor
             return doctor(a.network)
         cfg = config.read()
         if cmd in ('update','upgrade','keys','history'):

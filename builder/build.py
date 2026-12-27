@@ -28,12 +28,14 @@ def unpack(root, packages):
 
 def bootstrap(root, packages):
     with tempfile.TemporaryDirectory(dir=STATE) as keys:
-        binds = [keys+':/etc/pacman.d/gnupg',str(CACHE)+':/mnt']
+        empty = Path(keys)/'no-hooks'
+        empty.mkdir()
+        binds = [str(empty)+':/usr/share/libalpm/hooks',keys+':/etc/pacman.d/gnupg',str(CACHE)+':/mnt']
         def run(*args):
             launch(root, DEFAULT, list(args), user='root', binds=binds,check=True,timeout=600)
         run('pacman-key','--init')
         run('pacman-key','--populate','archlinuxarm')
-        run('pacman','-U','--noconfirm','--dbonly','--noscriptlet','--nohooks',
+        run('pacman','-U','--noconfirm','--dbonly','--noscriptlet',
             *['/mnt/'+p.name for p in packages])
         run('pacman','-Dk')
         run('update-ca-trust')

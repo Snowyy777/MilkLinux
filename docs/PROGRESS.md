@@ -35,3 +35,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 7 · X11 parcial
 - desktop/*, profiles/index.json, core/overlay.py, cli/main.py. Sessões opcionais, papel de parede vetorial original, DPI e resolução. ShellCheck passou. milk desktop check informou perfil ausente na instalação pessoal.
 - Próximo: medir custo de sessões e acompanhar bootstrap. Sem comprovação de vídeo, áudio ou GPU.
+
+## 8 · Medições locais
+- scripts/benchmark.py, docs/PERFORMANCE.md, cli/main.py. Medianas de 766,0 e 658,3 ms na árvore mínima. Sem extrapolação. builder/build.py corrigido após Pacman rejeitar --nohooks. Hooks isolados por bind só durante o bootstrap com --dbonly.
+- Próximo: validar banco gerado e escrever testes de regressão e segurança.
