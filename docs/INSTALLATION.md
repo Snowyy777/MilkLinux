@@ -1,8 +1,36 @@
 # Installation / Instalação
 
-## English
+## Termux
 
-Keep each checkout in private Termux home storage. Shared Android storage can reject Unix modes, links and execution. The installer requires native aarch64, a trusted controller checkout, Python 3.11+, PRoot, curl, gpgv, tar and at least 2 GiB free. On a new host with permission to install packages, prepare Termux with the commands below. No web installer is piped into a shell.
+```sh
+./milk install
+./milk list
+./milk login --name full
+```
+
+**English** — Run these commands from the MilkLinux project in private Termux storage on native ARM64. Keep the trusted ARM64 image and its SHA256SUMS in dist/. The installer selects milklinux-0.1.0-alpha-aarch64.tar.gz for this version, checks the exact manifest entry, extracts in private staging, provisions system accounts, keys and the Linux user, then tests Bash before activation. It never replaces the original rootfs. A missing, ambiguous or mismatched checksum stops installation. The checksum verifies integrity. Obtain the manifest from a trusted source. The candidate has no project signature.
+
+**Português** — Execute os comandos na pasta do projeto no armazenamento privado do Termux ARM64. Com a imagem confiável e SHA256SUMS em dist/, o instalador seleciona milklinux-0.1.0-alpha-aarch64.tar.gz, verifica a entrada exata no manifesto e extrai em uma área privada. Configura contas, chaves e usuário e testa o Bash antes da ativação. A árvore original é preservada. Resumo ausente, duplicado ou incorreto interrompe a instalação. O resumo confirma a integridade. Obtenha o manifesto de uma fonte confiável. A candidata não possui assinatura própria.
+
+## Installations / Instâncias
+
+| Command / Comando | English | Português |
+|---|---|---|
+| `./milk install` | Create full with the milk user, or reuse it | Cria full com o usuário milk ou reutiliza a instalação |
+| `./milk list` | Show installations and mark the default with * | Lista as instalações e marca a padrão com * |
+| `./milk login` | Enter full when present, otherwise original | Entra em full se disponível, senão em original |
+| `./milk login --name original` | Enter the pre-existing rootfs | Entra na árvore anterior |
+| `./milk install --name lab --user dev` | Create another instance with a separate account | Cria outra instância com uma conta separada |
+| `./milk run --name lab id -u` | Run in lab | Executa em lab |
+| `./milk update --name full` | Synchronize and upgrade full | Sincroniza e atualiza full |
+
+Use lowercase letters, numbers, underscores or hyphens, starting with a letter or digit, up to 32 characters. The reserved name original points to rootfs/. Other roots and settings live under .local/instances/NAME/. Each has its own package database, homes and session lock. They share the Termux application UID. Repeating install with the same image preserves existing users and settings. Use profile apply to add packages. A different image needs an unused name. Exit Bash with `milk logout`.
+
+Use até 32 caracteres com letras minúsculas, números, sublinhado ou hífen, começando por letra ou número. O nome reservado original aponta para rootfs/. As demais instalações ficam em .local/instances/NOME/, cada uma com configuração, banco de pacotes, homes e trava de sessão próprios. Todas compartilham o UID do Termux. Repetir install com a mesma imagem preserva contas e ajustes. Acrescente pacotes com profile apply. Para uma imagem diferente use um nome livre. Saia do Bash com `milk logout`.
+
+## Dependencies and external images / Dependências e imagens externas
+
+On a new device, ensure Python 3.11+, PRoot, curl, gpgv and GNU tar are available. Allow at least 2 GiB free before each installation. Extra profiles need more space. Shared Android storage may prevent execution or links. No segundo aparelho ou em um ambiente novo, confira essas dependências e reserve pelo menos 2 GiB livres para cada instalação. Perfis adicionais exigem mais espaço. O armazenamento compartilhado do Android pode impedir execução e links.
 
 ```sh
 uname -m
@@ -11,25 +39,12 @@ pkg install python proot curl gnupg tar
 command -v gpgv
 ```
 
-An existing tree needs no installation. Start with `./milk doctor --network` and `./milk login`. If the project is elsewhere, run its controller by absolute path. Prepare a clean checkout for new installs. Obtain the candidate image and independently authenticated SHA-256 from a trusted builder. Set IMAGE to its absolute path or HTTPS URL and TRUSTED_SHA256 to the lowercase digest. An adjacent .sig for a local file is checked. For remote images supply the detached signature as a local file with `--signature FILE --keyring TRUSTED.gpg`. This candidate has no project release signature. Never trust a checksum supplied only by an untrusted download location.
+For a different path or HTTPS URL use `./milk install "$IMAGE" --sha256 "$TRUSTED_SHA256" --name lab` with an independently authenticated digest. Retry the same URL and name to resume. For a detached signature supply `--signature FILE --keyring TRUSTED.gpg`. An adjacent .sig on a local image requires a trusted keyring. First synchronization may warn about missing databases until update finishes.
 
-```sh
-./milk install "$IMAGE" --sha256 "$TRUSTED_SHA256" --name dev --profile minimal
-./milk run id -u
-./milk doctor --network
-./milk login
-```
-
-The installer verifies before launching guest code, initializes the local keyring and system users, creates the chosen account and tests Bash before activating the tree. The selected name must be lowercase. A matching completed install is reused. Other existing trees are refused. Retry the same URL after interruption to resume a partial download. Stale .milk-install-* folders from abrupt termination require manual inspection. Do not remove an active staging directory. A fresh minimal image may warn about absent sync databases until `./milk update`.
-
-## Português
-
-Use o armazenamento privado do Termux em ARM64, com pelo menos 2 GiB livres e as ferramentas acima. Armazenamento compartilhado pode impedir execução e links. Em uma instalação existente, comece com `./milk doctor --network` e `./milk login`. Para instalar em pasta nova, use o código verificado e defina IMAGE com caminho absoluto ou URL HTTPS e TRUSTED_SHA256 com o resumo em letras minúsculas autenticado por canal independente. A candidata local não possui assinatura própria. Para assinatura destacada informe `--signature ARQUIVO --keyring CHAVEIRO.gpg` com arquivos locais confiáveis. Um .sig vizinho da imagem local também exige chaveiro.
-
-O instalador verifica a imagem, inicializa chaves e grupos, cria a conta em minúsculas e testa o Bash antes da ativação. Repetir a mesma instalação concluída é seguro. Outra árvore existente bloqueia a operação. Repita a URL para retomar um download. Após encerramento abrupto, verifique pastas .milk-install-* com cuidado. Não remova uma área ativa. Rode `./milk update` para sincronizar os bancos da imagem mínima.
+Para outro caminho ou URL HTTPS use o comando acima com resumo autenticado de forma independente. Repita a URL e o nome para retomar o download. Para assinatura destacada informe os arquivos locais com --signature e --keyring. Uma assinatura .sig vizinha à imagem local exige chaveiro confiável. O primeiro update pode avisar sobre bancos ausentes até concluir a sincronização.
 
 ## Private data / Dados privados
 
-`./milk backup` creates an unencrypted, private tar in .local and prints its digest. Close sessions first. Keep the digest separately. `./milk restore "$PRIVATE_ARCHIVE" --sha256 "$PRIVATE_SHA256"` only restores into an absent rootfs. Preserve host settings separately. `./milk uninstall --deactivate` moves the full tree within .local. To reactivate, move that exact directory back to rootfs with no active session and no existing rootfs.
+`./milk backup --name full` writes an unencrypted private archive under the instance state directory. Keep its digest and host settings separately. `./milk restore "$PRIVATE_ARCHIVE" --sha256 "$PRIVATE_SHA256" --name recovered` needs an absent target. `./milk uninstall --name lab --deactivate` moves that rootfs under .local/ and prints its location. Close its sessions first.
 
-O backup é privado, sem criptografia, inclui homes e chaves e exclui conteúdo temporário de tmp, run, dev e proc. Não publique. Guarde o resumo e a configuração do host separadamente. A restauração só aceita destino ausente. Desativar preserva toda a árvore. Para reativar, devolva o diretório indicado a rootfs apenas sem sessões e sem destino existente.
+O backup privado não tem criptografia e pode conter homes e chaves. Não publique. Guarde o resumo e as configurações do host separadamente. A restauração exige destino ausente. A desativação move a árvore selecionada para .local/ e informa o caminho. Feche as sessões da instância antes da operação.

@@ -43,9 +43,10 @@ def atomic(path, data, mode=0o600):
 
 
 @contextmanager
-def lock(exclusive=True):
-    STATE.mkdir(exist_ok=True, mode=0o700)
-    with (STATE / "operation.lock").open("a") as f:
+def lock(exclusive=True, *, state=None):
+    state = STATE if state is None else state
+    state.mkdir(parents=True, exist_ok=True, mode=0o700)
+    with (state / "operation.lock").open("a") as f:
         try:
             fcntl.flock(f, (fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH) | fcntl.LOCK_NB)
         except BlockingIOError:

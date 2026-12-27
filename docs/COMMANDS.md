@@ -7,9 +7,10 @@ Use `./milk` no Termux na raiz do projeto. Cada subcomando aceita `--help`. No B
 | Termux | English | Português |
 |---|---|---|
 |help, version, info|CLI reference, version, host summary|Ajuda, versão e arquitetura|
-|install IMAGE --sha256 HASH --name dev --profile minimal|Provision a new tree|Cria árvore nova|
-|login, shell [-u USER]|Open foreground login shell|Abre Bash interativo|
-|run [-u USER] [--] COMMAND ARGS|Run exact argv and propagate status|Executa argumentos literais e preserva retorno|
+|install [--name NAME] [--user USER] [--profile minimal]|Verify dist/SHA256SUMS and install the ARM64 image|Confere dist/SHA256SUMS e instala a imagem ARM64|
+|list|List installations and the default|Lista as instâncias e a padrão|
+|login, shell [--name NAME] [-u USER]|Open foreground login shell|Abre Bash interativo|
+|run [--name NAME] [-u USER] [--] COMMAND ARGS|Run exact argv and propagate status|Executa argumentos literais e preserva retorno|
 |doctor [--network]|Probe locally or add DNS, TCP and mirror checks|Diagnóstico, rede opcional|
 |user add NAME|Create account, home and primary group|Cria conta, home e grupo primário|
 |user passwd NAME|Use passwd on a terminal|Define senha no TTY com passwd|
@@ -28,11 +29,15 @@ Use `./milk` no Termux na raiz do projeto. Cada subcomando aceita `--help`. No B
 |backup, restore IMAGE --sha256 HASH|Private archive, restore to absent tree|Arquivo privado e destino ausente|
 |uninstall --deactivate|Retain data under .local|Desativa preservando os dados|
 
+Use --name after the subcommand to choose the installation. For run, put it before the program name. The default is full when present, otherwise original. See [installation](INSTALLATION.md).
+
+Use --name após o subcomando para escolher a instalação. No run, coloque a opção antes do programa. A padrão é full se instalada, senão original.
+
 ## Configuration / Configuração
 
-Defaults in configs/default.json. Overrides in .local/config.json are JSON, never evaluated as shell. Schema 1 uses tz, migrated to timezone in schema 2. Run `./milk config migrate` to persist. Save a private copy before manually editing. Restore individual defaults with set. Locale and timezone changes take effect at the next session. DNS rewrites the guest resolv.conf. Keep custom values before changing it.
+Defaults in configs/default.json. Overrides in .local/instances/NAME/config.json (.local/config.json for original) are JSON, never evaluated as shell. Schema 1 uses tz, migrated to timezone in schema 2. Run `./milk config migrate` to persist. Save a private copy before manually editing. Restore individual defaults with set. Locale and timezone changes take effect at the next session. DNS rewrites the guest resolv.conf. Keep custom values before changing it.
 
-Padrões em configs/default.json. Alterações em .local/config.json. A versão 1 usa tz, convertido para timezone na versão 2. Grave com `./milk config migrate`. Guarde cópia privada antes de editar. Use set com o valor padrão para reverter. Locale e fuso valem na sessão seguinte. DNS regrava resolv.conf, portanto preserve configurações personalizadas antes.
+Padrões em configs/default.json. Alterações em .local/instances/NOME/config.json ou .local/config.json para original. A versão 1 usa tz, convertido para timezone na versão 2. Grave com `./milk config migrate`. Guarde cópia privada antes de editar. Use set com o valor padrão para reverter. Locale e fuso valem na sessão seguinte. DNS regrava resolv.conf, portanto preserve configurações personalizadas antes.
 
 |Key|Values / Valores|
 |---|---|

@@ -56,3 +56,9 @@ The candidate remains unpublished. Open gates include real graphics and audio, o
 The complete builder and matching image smoke test returned zero on this ARM64 device. The final archive passed the controller installation twice in a disposable workspace, including idempotent reuse, pacman -Dk, UID and home validation, account creation, interactive password setting, supplementary group change, account removal and preservation of a test file. No project signing key was generated.
 
 O construtor completo e a instalação da imagem final passaram no dispositivo. A segunda chamada reutilizou a árvore descartável. Foram verificados banco Pacman, UID, home, senha, grupos, remoção da conta e conservação de arquivo. Não foi criada chave de assinatura de versão. O inventário THIRD_PARTY.tsv contém as licenças declaradas dos 114 pacotes.
+
+## Named installations / Instalações nomeadas
+
+Follow-up on the same Termux device. The controller now uses the matching ARM64 release and SHA256SUMS in dist/ automatically. The full image is installed under .local/instances/full/rootfs/. The original rootfs remained unchanged. The default login opens full. Use `./milk login --name original` for the earlier tree. The new regression suite passed all 23 tests.
+
+A correção do instalador foi validada no mesmo aparelho. `./milk install` criou full ao lado de original e uma segunda execução preservou a instalação. `./milk login --name full` abriu a sessão interativa do usuário milk em /home/milk. Os três repositórios foram sincronizados e os 114 pacotes passaram pela verificação de consistência do banco. Criação de conta temporária, grupo, login, senha interativa e remoção passaram. A árvore original permaneceu com o mesmo resumo agregado dos arquivos. O diagnóstico da instância full passou com aviso de X11 opcional.

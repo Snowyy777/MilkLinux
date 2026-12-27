@@ -199,14 +199,13 @@ class MilkTest(unittest.TestCase):
         from installer import lifecycle
 
         with (
-            patch.object(lifecycle, "ROOT", self.root),
             patch.object(lifecycle, "STATE", self.work),
         ):
             a = SimpleNamespace(cmd="uninstall", deactivate=False)
             with self.assertRaises(ValueError):
-                lifecycle.lifecycle(a, self.cfg)
+                lifecycle.lifecycle(a, self.cfg, SimpleNamespace(root=self.root))
             a.deactivate = True
-            lifecycle.lifecycle(a, self.cfg)
+            lifecycle.lifecycle(a, self.cfg, SimpleNamespace(root=self.root))
         saved = next(self.work.glob("deactivated-*"))
         self.assertEqual(account(saved)[1], "1000")
         self.assertFalse(self.root.exists())

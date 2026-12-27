@@ -9,6 +9,7 @@ from pathlib import Path
 
 from core import config
 from core.runtime import (
+    BASE,
     ROOT,
     STATE,
     VERSION,
@@ -24,19 +25,22 @@ from core.runtime import (
 from installer.archive import digest, download, extract, verify
 
 
-def register(sub):
+def register(command):
     for name in ("install", "restore"):
-        p = sub.add_parser(name)
-        p.add_argument("image")
-        p.add_argument("--sha256", required=True)
+        p = command(name)
+        if name == "install":
+            p.add_argument("image", nargs="?", help="Default: matching ARM64 image in dist/")
+        else:
+            p.add_argument("image")
+        p.add_argument("--sha256", required=name == "restore")
         p.add_argument("--signature", type=Path)
         p.add_argument("--keyring", type=Path)
         if name == "install":
-            p.add_argument("--name", default="milk")
+            p.add_argument("--user", "-u", default="milk", help="Initial Linux account")
             p.add_argument("--profile", default="minimal")
-    sub.add_parser("backup")
-    sub.add_parser("uninstall").add_argument("--deactivate", action="store_true")
-    sub.add_parser("clean").add_argument("--apply", action="store_true")
+    command("backup")
+    command("uninstall").add_argument("--deactivate", action="store_true")
+    command("clean").add_argument("--apply", action="store_true")
 
 
 def preflight(root):
@@ -46,35 +50,67 @@ def preflight(root):
     require(shutil.which("curl") and shutil.which("gpgv"), "Need curl and gpgv")
 
 
-def install(a, cfg, root=ROOT):
+def resolve_image(a):
+    dist = BASE / "dist"
+    image = dist / f"milklinux-{VERSION}-aarch64.tar.gz"
+    if a.image is None:
+        require(
+            not dist.is_symlink() and image.is_file() and not image.is_symlink(),
+            f"Missing local release image: {image}",
+        )
+        a.image = str(image)
+    if a.image.startswith("https://") or Path(a.image).resolve() != image:
+        require(a.sha256, "Provide --sha256 for external images")
+        return
+    manifest = dist / "SHA256SUMS"
+    require(manifest.is_file() and not manifest.is_symlink(), "Expected dist/SHA256SUMS")
+    matches = []
+    for line in manifest.read_text().splitlines():
+        match = re.fullmatch(r"([a-fA-F0-9]{64}) [ *](.+)", line)
+        if match and match[2] == image.name:
+            matches.append(match[1].lower())
+    require(len(matches) == 1, f"Expected one SHA-256 entry for {image.name} in dist/SHA256SUMS")
+    require(a.sha256 is None or a.sha256 == matches[0], "Explicit SHA-256 disagrees with manifest")
+    a.sha256 = matches[0]
+
+
+def install(a, cfg, root, *, config_path=None):
     require(re.fullmatch("[a-f0-9]{64}", a.sha256), "Invalid SHA-256")
-    if root.exists() or root.is_symlink():
+    already_installed = root.exists() or root.is_symlink()
+    if already_installed:
         require(
             not root.is_symlink()
+            and not (root / ".milk-image").is_symlink()
             and (root / ".milk-image").is_file()
             and (root / ".milk-image").read_text().strip() == a.sha256
             and a.cmd == "install",
-            "Existing rootfs protected. Use a separate checkout.",
+            "Installation already exists with different contents. Choose a different --name.",
         )
-        account(root, a.name)
-        return print("Image already installed. Use milk profile apply to change profiles.")
     if a.cmd == "install":
         require(
-            re.fullmatch("[a-z_][a-z0-9_-]{0,30}", a.name) and a.name not in ("root", "auto"),
+            re.fullmatch("[a-z_][a-z0-9_-]{0,30}", a.user) and a.user not in ("root", "auto"),
             "Select a lowercase user name",
         )
         require(a.profile in config.profiles(), "Unknown profile")
-    preflight(root)
+    if not already_installed:
+        preflight(root)
     if a.image.startswith("https://"):
-        image = download(a.image, STATE / (a.sha256 + ".tar.gz"), a.sha256)
+        image = download(a.image, root.parent / (a.sha256 + ".tar.gz"), a.sha256)
     else:
         image = Path(a.image).resolve(strict=True)
+    print(f"Checking SHA-256 for {image.name}...", flush=True)
     require(image.is_file() and digest(image) == a.sha256, "Invalid image checksum")
     sig = a.signature or Path(str(image) + ".sig")
     if sig.exists() or a.signature or a.keyring:
         require(a.keyring and sig.is_file(), "Provide both signature and trusted keyring")
         verify(image, sig, a.keyring)
-    with tempfile.TemporaryDirectory(prefix=".milk-install-", dir=root.parent) as work:
+    if already_installed:
+        account(root, cfg["user"])
+        return print("Image already installed. Existing users and files preserved.")
+    print("Verified. Extracting rootfs...", flush=True)
+    with tempfile.TemporaryDirectory(
+        prefix=".milk-install-", dir=STATE if config_path else root.parent
+    ) as work:
         stage = Path(work) / "tree"
         stage.mkdir(mode=0o700)
         try:
@@ -96,6 +132,7 @@ def install(a, cfg, root=ROOT):
             atomic(inside(stage, "etc/resolv.conf"), resolver(cfg["dns"]))
             from core.overlay import apply
 
+            print("Configuring system, keys and user...", flush=True)
             apply(stage)
             launch(stage, cfg, ["systemd-sysusers"], user="root", check=True, timeout=180)
             skel = inside(stage, "etc/skel/.bashrc")
@@ -104,27 +141,27 @@ def install(a, cfg, root=ROOT):
                 rc = "\n".join(line for line in rc.splitlines() if not line.startswith("PS1="))
                 atomic(skel, rc + "\n")
             keys(stage, cfg)
-            require(manage(stage, cfg, "add", a.name) == 0, "Could not create user")
-            account(stage, a.name)
+            require(manage(stage, cfg, "add", a.user) == 0, "Could not create user")
+            account(stage, a.user)
             if a.profile != "minimal":
                 apply_profile(stage, cfg, a.profile)
             atomic(stage / ".milk-image", a.sha256 + "\n")
-            cfg = dict(cfg, user=a.name)
+            cfg = dict(cfg, user=a.user)
         else:
             account(stage, cfg["user"])
         launch(stage, cfg, ["/bin/bash", "-c", ":"], check=True, timeout=20)
         require(not root.exists() and not root.is_symlink(), "Target appeared during installation")
         stage.rename(root)
-        if a.cmd == "install":
-            config.save(cfg)
-    print("Ready. Use milk login.")
+        if a.cmd == "install" and config_path is not None:
+            config.save(cfg, config_path)
 
 
-def backup(root=ROOT):
+def backup(root=ROOT, *, state=None):
+    state = STATE if state is None else state
     require(root.is_dir() and not root.is_symlink(), "No rootfs")
     size = sum(p.lstat().st_size for p in root.rglob("*") if not p.is_symlink())
-    require(shutil.disk_usage(STATE).free > size + 256 * 1024**2, "Insufficient backup space")
-    target = STATE / f"private-{time.time_ns()}.tar.gz"
+    require(shutil.disk_usage(state).free > size + 256 * 1024**2, "Insufficient backup space")
+    target = state / f"private-{time.time_ns()}.tar.gz"
     with target.open("xb") as f:
         subprocess.run(
             [
@@ -145,23 +182,27 @@ def backup(root=ROOT):
     print("Private, unencrypted:", target, digest(target))
 
 
-def lifecycle(a, cfg):
+def lifecycle(a, cfg, target):
+    root = target.root
     if a.cmd in ("install", "restore"):
-        return install(a, cfg)
+        if a.cmd == "install":
+            resolve_image(a)
+        install(a, cfg, root, config_path=target.config)
+        return print(f"Ready. Run ./milk login --name {target.name}")
     if a.cmd == "backup":
-        return backup()
+        return backup(root, state=target.state)
     if a.cmd == "uninstall":
         require(
-            a.deactivate and ROOT.is_dir() and not ROOT.is_symlink(),
+            a.deactivate and root.is_dir() and not root.is_symlink(),
             "Use --deactivate to retain all data",
         )
         dest = STATE / f"deactivated-{time.time_ns()}"
-        ROOT.rename(dest)
+        root.rename(dest)
         return print("Data retained at", dest)
-    cache = inside(ROOT, "var/cache/pacman/pkg")
+    cache = inside(root, "var/cache/pacman/pkg")
     files = [p for p in cache.glob("*.pkg.tar.*") if p.is_file() and not p.is_symlink()]
     print(len(files), "cached package files", sum(p.stat().st_size for p in files), "bytes")
     if a.apply:
-        require(not (ROOT / "var/lib/pacman/db.lck").exists(), "Pacman busy")
+        require(not (root / "var/lib/pacman/db.lck").exists(), "Pacman busy")
         for p in files:
             p.unlink()

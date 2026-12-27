@@ -3,28 +3,27 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
-from unittest.mock import patch
 
 from builder.build import DIST, IMAGE
 from core.config import DEFAULT
 from core.runtime import STATE, account, atomic, launch, manage, require
-from installer.lifecycle import install
+from installer.lifecycle import install, resolve_image
 from tests.password_probe import probe
 
 
 def smoke():
     cfg = dict(DEFAULT, user="milk", dns="1.1.1.1")
-    sha = (DIST / "SHA256SUMS").read_text().split()[0]
     opts = SimpleNamespace(
         cmd="install",
         image=str(DIST / IMAGE),
-        sha256=sha,
-        name="milk",
+        sha256=None,
+        user="milk",
         profile="minimal",
         signature=None,
         keyring=None,
     )
-    with TemporaryDirectory(dir=STATE) as tmp, patch("installer.lifecycle.config.save"):
+    resolve_image(opts)
+    with TemporaryDirectory(dir=STATE) as tmp:
         root = Path(tmp) / "rootfs"
         install(opts, cfg, root)
         install(opts, cfg, root)

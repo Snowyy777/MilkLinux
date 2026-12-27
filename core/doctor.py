@@ -4,10 +4,10 @@ import shutil
 import subprocess
 
 from core import config
-from core.runtime import BASE, ROOT, account, inside, launch, proot, require
+from core.runtime import BASE, account, inside, launch, proot, require
 
 
-def doctor(network=False):
+def doctor(network=False, *, root, config_path):
     failures = []
 
     def probe(label, test, fix, optional=False):
@@ -20,7 +20,9 @@ def doctor(network=False):
         else:
             print("OK  ", label)
 
-    probe("config", config.read, "review .local/config.json")
+    probe(
+        "config", lambda: config.read(config_path), "review the selected installation config.json"
+    )
     probe("profiles", config.profiles, "review profiles/index.json")
     probe("ARM64", lambda: platform.machine() in ("aarch64", "arm64"), "use native ARM64")
     probe("Termux", lambda: os.environ.get("PREFIX"), "run in Termux", True)
@@ -32,17 +34,21 @@ def doctor(network=False):
         lambda: shutil.disk_usage(BASE).free >= 512 * 1024**2,
         "review milk clean",
     )
-    probe("account", lambda: account(ROOT, config.read()["user"]), "check passwd, group and home")
+    probe(
+        "account",
+        lambda: account(root, config.read(config_path)["user"]),
+        "check passwd, group and home",
+    )
     for path in ("bin/bash", "lib/ld-linux-aarch64.so.1", "usr/bin/pacman", "usr/bin/useradd"):
         probe(
             path,
-            lambda path=path: os.access(inside(ROOT, path), os.X_OK),
+            lambda path=path: os.access(inside(root, path), os.X_OK),
             "check package and owner execute bit",
         )
     probe(
         "password support",
         lambda: all(
-            inside(ROOT, p).is_file()
+            inside(root, p).is_file()
             for p in [
                 "usr/bin/passwd",
                 "etc/shadow",
@@ -54,35 +60,35 @@ def doctor(network=False):
     )
     probe(
         "pending update",
-        lambda: not inside(ROOT, "var/lib/milk/pending.json").exists(),
+        lambda: not inside(root, "var/lib/milk/pending.json").exists(),
         "inspect pacman.log before milk upgrade --resume",
     )
     probe(
         "DNS",
-        lambda: "nameserver " in inside(ROOT, "etc/resolv.conf").read_text(),
+        lambda: "nameserver " in inside(root, "etc/resolv.conf").read_text(),
         "milk config set dns termux",
     )
     probe(
         "Pacman lock",
-        lambda: not (ROOT / "var/lib/pacman/db.lck").exists(),
+        lambda: not (root / "var/lib/pacman/db.lck").exists(),
         "check running transactions and pacman.log",
     )
     from core.packages import policy
 
     def keyring():
-        policy(ROOT)
-        return inside(ROOT, "etc/pacman.d/gnupg/trustdb.gpg").is_file()
+        policy(root)
+        return inside(root, "etc/pacman.d/gnupg/trustdb.gpg").is_file()
 
     probe("signatures", keyring, "verify policy and installed Pacman before milk keys")
     probe(
         "Termux:X11",
-        lambda: shutil.which("termux-x11") and (BASE / "rootfs/usr/bin/xdpyinfo").exists(),
+        lambda: shutil.which("termux-x11") and (root / "usr/bin/xdpyinfo").exists(),
         "install Termux:X11 and desktop profile",
         True,
     )
     probe(
         "startup",
-        lambda: launch(ROOT, config.read(), ["/bin/bash", "-c", ":"], timeout=20) == 0,
+        lambda: launch(root, config.read(config_path), ["/bin/bash", "-c", ":"], timeout=20) == 0,
         "check loader and Bash",
     )
     if network:
@@ -90,8 +96,8 @@ def doctor(network=False):
             "guest DNS/TCP",
             lambda: (
                 launch(
-                    ROOT,
-                    config.read(),
+                    root,
+                    config.read(config_path),
                     ["bash", "-c", "exec 3<>/dev/tcp/archlinuxarm.org/443"],
                     timeout=20,
                 )

@@ -10,7 +10,7 @@ Termux already controls access to the environment. The launcher chooses an ident
 
 **Can I upgrade the original prototype into the full image? Posso converter o protótipo?**
 
-There is no safe automatic merge of untracked ELF files and a Pacman database. Keep the prototype intact. Verify the image in a separate empty checkout. Não existe migração automática segura de binários sem metadados. Preserve o ambiente e valide a imagem em outra pasta.
+There is no safe automatic merge of untracked ELF files and a Pacman database. Keep the prototype intact. Use ./milk install to create full alongside original. Não existe migração automática segura de binários sem metadados. Use ./milk install para criar full ao lado de original.
 
 **Can I use systemctl or a GPU? Posso usar systemctl ou GPU?**
 

@@ -5,10 +5,10 @@ import subprocess
 import time
 from pathlib import Path
 
-from core.runtime import ROOT, inside, launch, require
+from core.runtime import inside, launch, require
 
 
-def desktop(cfg, mode):
+def desktop(cfg, mode, *, root):
     display = cfg["display"]
     folder = (
         Path(os.environ["TMPDIR"]) / ".X11-unix"
@@ -17,7 +17,7 @@ def desktop(cfg, mode):
     )
     socket = folder / ("X" + display[1:])
     require(
-        inside(ROOT, "usr/bin/xdpyinfo").exists(), "Apply the desktop, xfce or lxqt profile first"
+        inside(root, "usr/bin/xdpyinfo").exists(), "Apply the desktop, xfce or lxqt profile first"
     )
     env = {"DISPLAY": display, "MILK_DPI": str(cfg["dpi"]), "MILK_RESOLUTION": cfg["resolution"]}
     binds = [str(folder) + ":/tmp/.X11-unix"]
@@ -40,7 +40,7 @@ def desktop(cfg, mode):
         command = (
             ["xdpyinfo"] if mode == "check" else ["/bin/bash", "/usr/share/milk/session.sh", mode]
         )
-        return launch(ROOT, cfg, command, extra=env, binds=binds)
+        return launch(root, cfg, command, extra=env, binds=binds)
     finally:
         if server and server.poll() is None:
             server.terminate()

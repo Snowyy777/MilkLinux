@@ -4,28 +4,21 @@
 
 MilkLinux brings a small, configurable Arch Linux ARM userspace to Android developers using Termux and PRoot. Run a Bash shell, build software and select tools without unlocking the device. No Android root is required. This project is independent of Arch Linux ARM and Termux.
 
-Arch Linux ARM supplies the signed packages and Pacman. MilkLinux supplies a versioned image recipe, a native Termux controller, health checks, profiles, update records and monochrome shell defaults. PRoot-Distro manages many Linux environments. This project uses PRoot directly and maintains one MilkLinux tree per checkout, with its own installer and release process.
+Arch Linux ARM supplies the signed packages and Pacman. MilkLinux supplies a versioned image recipe, a native Termux controller, health checks, profiles, update records and monochrome shell defaults. PRoot-Distro manages many Linux environments. This project uses PRoot directly and manages multiple named installations in one checkout, with its own installer and release process.
 
 ## Try it
 
 Use a native aarch64 Termux installation with Python 3.11+, PRoot, curl, gpgv and GNU tar. Reserve at least 2 GiB in private app storage for installation, plus space for additional profiles. One Android API 35 device was tested. Other devices, particularly 16 KiB page configurations, need validation.
 
-In a verified source checkout that already contains your tree, run the following in Termux.
+With a trusted ARM64 image and SHA256SUMS in dist/, run these commands in the project directory.
 
 ```sh
-./milk info
-./milk doctor
-./milk login
+./milk install
+./milk list
+./milk login --name full
 ```
 
-Type `milk logout` in Bash. For a fresh checkout, [verify the release inputs](docs/INSTALLATION.md) first. No public release is available yet.
-
-```sh
-./milk install "$IMAGE" --sha256 "$TRUSTED_SHA256" --name dev --profile minimal
-./milk run id -u
-./milk dev python
-./milk profile show lowmem
-```
+The installer checks the image automatically. The original tree stays available with `./milk login --name original`. Use `./milk install --name lab --user dev` for a second instance. See [installation](docs/INSTALLATION.md).
 
 Only use trusted software. Android controls the kernel, RAM and background processes. PRoot simulates users, shares the application UID and does not isolate secrets. Local login selects an identity without checking a password. No systemd boot, hardware acceleration guarantee or unattended server startup. Graphical sessions are experimental. The original minimal development tree lacks Pacman and a complete PAM stack. Fresh images include package management.
 
