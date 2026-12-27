@@ -242,3 +242,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 28 · Internacionalização
 
 - 637c791 documentou tradução. core/i18n.py, configs/locale/pt-BR.json, milk, CLI, instalador, Store, Doctor e central usam mensagens-fonte e catálogo opcional. Site e Android têm recursos independentes. Testes manuais de ajuda e Doctor em pt-BR passaram. 47 testes passaram. Cobertura parcial dos textos técnicos e erros de ferramentas externas. Próxima ação: extensões locais com validação explícita e versão.
+
+## 29 · Extensões
+
+- d292066 ativou os catálogos. core/extensions.py, cli/main.py, extensions/example.json, docs/{EXTENSIONS,COMMANDS}.md e tests/test_extensions.py implementam API 1 de arquivo local para comandos, perfis, diagnóstico, serviço HTTP local, integração explícita, presets e templates. Sem import remoto ou autoload. 50 testes passaram, incluindo hash divergente, versão incompatível e parâmetros inválidos. Exemplo destinado à próxima série 0.2.
+- Próxima ação: preparar 0.2.0-alpha.1, reconstruir e verificar imagem somente local, executar smoke em árvore temporária, conferir assinaturas com chave descartável e repetir CI. As nove definições de serviço do laboratório estão paradas e não há sessões ativas nele.

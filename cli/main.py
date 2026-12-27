@@ -2,6 +2,7 @@ import argparse
 import json
 import platform
 import sys
+from pathlib import Path
 
 from core import config, instances
 from core.i18n import tr
@@ -97,6 +98,10 @@ def parser(session_only=False):
     sub = command("benchmark")
     sub.add_argument("--samples", type=int, default=5)
     sub.add_argument("--machine", action="store_true")
+    sub = command("extension")
+    sub.add_argument("action", choices=["check", "run"])
+    sub.add_argument("manifest", type=Path)
+    sub.add_argument("--sha256")
     command("control")
     from core.store import ACTIONS
 
@@ -106,7 +111,6 @@ def parser(session_only=False):
         sub.add_argument("package", nargs="?")
         sub.add_argument("--yes", action="store_true")
     subs.choices["help"].add_argument("topic", nargs="?")
-    from pathlib import Path
 
     command("link").add_argument("--bin", type=Path)
     command("auto-update").add_argument("policy", choices=("off", "daily", "status"))
@@ -391,6 +395,10 @@ def main():
             from core.benchmark import report
 
             return report(target, cfg, a)
+        if cmd == "extension":
+            from core.extensions import invoke
+
+            return invoke(target, cfg, a)
         if cmd == "gpu":
             from desktop.gpu import gpu
 

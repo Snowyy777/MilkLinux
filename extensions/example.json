@@ -1,0 +1,8 @@
+{
+  "api": 1,
+  "id": "python-version",
+  "version": "1.0.0",
+  "requires": "0.2",
+  "kind": "command",
+  "data": {"argv": ["python", "--version"]}
+}

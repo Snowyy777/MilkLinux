@@ -88,3 +88,5 @@ Padrões em configs/default.json. Alterações em .local/instances/NOME/config.j
 |performance [balanced/lightweight/performance/battery-saver]|Build parallelism and thread caps|Paralelismo e limites de threads|
 |benchmark --samples N --machine|Host and guest timings in JSON|Tempos de host e convidado em JSON|
 |doctor --quick/--full --scope SECTION --report, doctor --fix-dns|Local checks, redacted report or explicit DNS repair|Verificações locais, relatório reduzido ou correção explícita do DNS|
+
+Use `milk extension check FILE` to validate a local manifest and `milk extension run FILE --sha256 HASH` for an explicit invocation. Consulte a [API de extensões locais](EXTENSIONS.md). Use apenas código revisado.
