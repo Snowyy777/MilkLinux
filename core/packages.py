@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 import time
 
@@ -30,8 +31,15 @@ def keys(root, cfg):
         launch(root, cfg, ["pacman-key", *args], user="root", check=True, timeout=300)
 
 
+def valid_name(value):
+    return isinstance(value, str) and bool(
+        re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_+.-]{0,127}", value)
+    )
+
+
 def update(root, cfg, packages=(), resume=False):
     policy(root)
+    require(all(valid_name(p) for p in packages), "Bad package name")
     require(inside(root, "etc/pacman.d/gnupg/trustdb.gpg").exists(), "Run milk keys first")
     require(shutil.disk_usage(root).free >= 512 * 1024**2, "Need 512 MiB free before update")
     state = inside(root, "var/lib/milk")
@@ -46,12 +54,7 @@ def update(root, cfg, packages=(), resume=False):
         )
         packages = previous["packages"]
         require(
-            isinstance(packages, list)
-            and all(
-                isinstance(p, str)
-                and p in {pkg for d in profiles().values() for pkg in d["packages"]}
-                for p in packages
-            ),
+            isinstance(packages, list) and all(valid_name(p) for p in packages),
             "Unexpected pending transaction",
         )
     record = {"time": int(time.time()), "version": VERSION, "packages": list(packages)}

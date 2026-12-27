@@ -27,6 +27,18 @@ PAGES = {
         ("Create from image", "install"),
         ("Inspect", "info"),
     ],
+    "Store": [
+        ("Search", "store search ?"),
+        ("Package", "store info ?"),
+        ("Download size", "store size ?"),
+        ("Installed", "store installed"),
+        ("Categories", "store categories"),
+        ("Dependencies", "store dependencies ?"),
+        ("Install", "store install ? --yes"),
+        ("Remove", "store remove ? --yes"),
+        ("Update", "store update"),
+        ("History", "store history"),
+    ],
     "Accounts": [
         ("Users", "user list"),
         ("New user", "user add ?"),
@@ -56,6 +68,13 @@ PAGES = {
     ],
 }
 READ = {
+    "store search ?",
+    "store info ?",
+    "store size ?",
+    "store installed",
+    "store categories",
+    "store dependencies ?",
+    "store history",
     "info",
     "doctor",
     "sessions",

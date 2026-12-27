@@ -132,3 +132,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - d4ab333 adicionou a aparência. desktop/control.py, cli/main.py e core/instances.py oferecem central Tk no host com instâncias, contas, diagnósticos, perfis, aparência, logs, cópia de segurança e configuração via CLI com confirmação de alterações. CPU apenas do processo, RAM e espaço do dispositivo. O Python local não dispõe de getloadavg.
 - .local/center.log confirmou Tk 990×640 e resposta real de info com código zero. 26 testes passaram. Próxima ação: integrar a Store e serviços sem reaproveitar stdout do convidado como comandos.
+
+## 07 · Store
+
+- 7a7296d iniciou a central. core/store.py, core/packages.py, cli/main.py e desktop/control.py integram consultas, tamanho estimado, dependências, categorias, instalação completa e remoção explícita via Pacman. desktop/panel.conf corrigido após aviso do tint2. A sessão com painel e teclado confirmou Openbox e saída zero. Tint2 registrou falha de socket, funcionalidade total do painel pendente.
+- Em laboratório .local/lab-store.log: consulta de nano, estimativa 637652 bytes, instalação, nano --version 9.4, remoção e -Dk sem erros. 26 testes passaram. Próxima ação: investigar Mesa no Exynos 850 com mesa-utils, sem opções Adreno.

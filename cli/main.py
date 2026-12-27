@@ -47,6 +47,13 @@ def parser(session_only=False):
     command("menu")
     command("sessions")
     command("control")
+    from core.store import ACTIONS
+
+    for verb in ("store", "package"):
+        sub = command(verb)
+        sub.add_argument("action", choices=ACTIONS)
+        sub.add_argument("package", nargs="?")
+        sub.add_argument("--yes", action="store_true")
     subs.choices["help"].add_argument("topic", nargs="?")
     from pathlib import Path
 
@@ -140,6 +147,10 @@ def main():
     root = target.root
     if a.instance is not None and not creating:
         require(root.is_dir(), f"Unknown installation {target.name}. Use ./milk list")
+    if cmd in ("store", "package") and a.action == "gui":
+        from desktop.control import control
+
+        return control(target, "Store")
     if cmd == "control":
         from desktop.control import control
 
@@ -178,6 +189,8 @@ def main():
     )
     if cmd == "desktop" and a.mode not in ("install", "password"):
         read_only = True
+    if cmd in ("store", "package") and a.action not in ("install", "remove", "update"):
+        read_only = True
     with lock(not read_only, state=target.state):
         if cmd == "auto-update":
             if a.policy != "status":
@@ -189,6 +202,10 @@ def main():
 
             return doctor(a.network, root=root, config_path=target.config)
         cfg = config.read(target.config)
+        if cmd in ("store", "package"):
+            from core.store import store
+
+            return store(target, cfg, a)
         if cmd in ("update", "upgrade", "keys", "history"):
             from core.packages import keys, refresh, update
 
