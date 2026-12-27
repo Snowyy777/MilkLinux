@@ -107,3 +107,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - scripts/compliance.py, scripts/sign.py, installer/{catalog,archive,lifecycle}.py, cli/main.py e tests/test_delivery.py. SBOM em dist/review/bom.cdx.json, 114 pacotes, 105 receitas. A busca encontrou três hashes exatos e 102 divergências. Não executar receitas candidatas. Fontes adicionais exigem mapa revisado e o rootfs continua privado. Chaves efêmeras em testes, nenhuma chave oficial criada. Catálogo assinado para canais privados, instalação offline/interativa, link opcional e atualização diária opt-in. Sem canais públicos criados.
 - 26 testes passaram, incluindo assinatura alterada. Consultas de perfil e configuração usam trava compartilhada para permitir leituras com sessão aberta. Próxima ação: expandir a CLI e validar a instalação offline em árvore temporária. Evidências locais em .local/next-test.log e .local/compliance.log. Ver git log --oneline para commits desta série.
+
+## 02 · CLI e contas
+
+- 1ae7ba2 iniciou a entrega. cli/{main,interface}.py, core/accounts.py implementam menu, sugestões, ajuda por tópico, completions dos comandos, JSON, verbose, simulação de parsing, logs, listagem de contas, grupos e seleção de usuário por instância. Senha opcional por TTY na criação. Sem expansão pelo shell.
+- 26 testes, Ruff e ShellCheck passaram. Consultas locais JSON, ajuda e completions executadas. Próxima ação: testar contas e auditoria PAM no laboratório temporário iniciado por .local/lab.py. Comandos adicionais entram nas fases dos respectivos componentes.

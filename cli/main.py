@@ -11,7 +11,6 @@ from core.runtime import (
     inside,
     launch,
     lock,
-    manage,
     require,
     resolver,
 )
@@ -19,6 +18,9 @@ from core.runtime import (
 
 def parser(session_only=False):
     p = argparse.ArgumentParser(prog="milk", description="MilkLinux · Termux host controller")
+    p.add_argument("--json", dest="as_json", action="store_true")
+    p.add_argument("--dry-run", action="store_true", help="Parse only. No state changes.")
+    p.add_argument("--verbose", "-v", action="store_true")
     subs = p.add_subparsers(dest="cmd")
 
     def command(name):
@@ -41,15 +43,24 @@ def parser(session_only=False):
             sub.add_argument("args", nargs=argparse.REMAINDER)
     if session_only:
         return p
+    command("completion").add_argument("shell", choices=["bash", "zsh", "fish"])
+    command("menu")
+    subs.choices["help"].add_argument("topic", nargs="?")
     from pathlib import Path
 
     command("link").add_argument("--bin", type=Path)
     command("auto-update").add_argument("policy", choices=("off", "daily", "status"))
     command("doctor").add_argument("--network", action="store_true")
     sub = command("user")
-    sub.add_argument("action", choices=["add", "remove", "passwd", "groups"])
-    sub.add_argument("name")
+    sub.add_argument("action", choices=["add", "remove", "passwd", "groups", "list", "default"])
+    sub.add_argument("name", nargs="?")
     sub.add_argument("groups", nargs="?")
+    sub.add_argument("--password", action="store_true")
+    sub = command("group")
+    sub.add_argument("action", choices=["add", "remove", "list", "join", "leave"])
+    sub.add_argument("name", nargs="?")
+    sub.add_argument("member", nargs="?")
+    command("logs").add_argument("--lines", type=int, default=30)
     sub = command("config")
     sub.add_argument("action", choices=["show", "set", "migrate"], default="show", nargs="?")
     sub.add_argument("key", nargs="?")
@@ -74,7 +85,18 @@ def parser(session_only=False):
 
 def main():
     p = parser(sys.argv[1:2] in (["login"], ["shell"], ["run"]))
-    a = p.parse_args()
+    from cli.interface import choices, completion, menu, parse
+
+    a = parse(p)
+    if a is None:
+        return
+    if a.cmd == "completion":
+        return completion(p, a.shell)
+    if a.cmd == "menu":
+        return menu(p)
+    if a.cmd == "help" and a.topic:
+        require(a.topic in choices(p), "Unknown help topic")
+        return choices(p)[a.topic].print_help()
     cmd = a.cmd
     if cmd in (None, "help"):
         return p.print_help()
@@ -104,6 +126,12 @@ def main():
     root = target.root
     if a.instance is not None and not creating:
         require(root.is_dir(), f"Unknown installation {target.name}. Use ./milk list")
+    if cmd == "logs":
+        require(1 <= a.lines <= 500, "Expected 1–500 lines")
+        from collections import deque
+
+        with inside(root, "var/log/pacman.log").open(errors="replace") as log:
+            return print("".join(deque(log, maxlen=a.lines)), end="")
     if cmd == "info":
         return print(
             "MilkLinux",
@@ -124,7 +152,7 @@ def main():
                 update(root, config.read(target.config))
                 atomic(pref, "daily")
     read_only = cmd in ("run", "login", "shell", "doctor", "info") or (
-        cmd in ("profile", "config") and a.action in ("show", "list")
+        cmd in ("profile", "config", "user", "group") and a.action in ("show", "list")
     )
     with lock(not read_only, state=target.state):
         if cmd == "auto-update":
@@ -185,8 +213,10 @@ def main():
             if a.action != "show":
                 config.save(cfg, target.config)
             return print(json.dumps(cfg, indent=2))
-        if cmd == "user":
-            return manage(root, cfg, a.action, a.name, a.groups)
+        if cmd in ("user", "group"):
+            from core.accounts import handle
+
+            return handle(target, cfg, a)
         if cmd == "desktop":
             from desktop import desktop
 
