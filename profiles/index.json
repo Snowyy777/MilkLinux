@@ -1,9 +1,143 @@
 {
-  "minimal": {"packages":["bash","coreutils"],"env":{}},
-  "developer": {"packages":["git","make","gcc","vim"],"env":{"EDITOR":"vim"}},
-  "desktop": {"packages":["openbox","xorg-xrandr","xorg-xdpyinfo","dbus","xterm"],"env":{}},
-  "python": {"packages":["python","python-pip"],"env":{"PYTHONNOUSERSITE":"1"}},
-  "web": {"packages":["nodejs","npm","git"],"env":{"NPM_CONFIG_AUDIT":"false"}},
-  "cpp": {"packages":["gcc","make","cmake","ninja"],"env":{"CMAKE_BUILD_PARALLEL_LEVEL":"2"}},
-  "server": {"packages":["python","sqlite"],"env":{}}
+  "minimal": {
+    "packages": [
+      "bash",
+      "coreutils"
+    ],
+    "env": {}
+  },
+  "developer": {
+    "packages": [
+      "git",
+      "make",
+      "gcc",
+      "vim"
+    ],
+    "env": {
+      "EDITOR": "vim"
+    }
+  },
+  "desktop": {
+    "packages": [
+      "openbox",
+      "xorg-xrandr",
+      "xorg-xdpyinfo",
+      "dbus",
+      "xterm"
+    ],
+    "env": {}
+  },
+  "python": {
+    "packages": [
+      "python",
+      "python-pip"
+    ],
+    "env": {
+      "PYTHONNOUSERSITE": "1"
+    }
+  },
+  "web": {
+    "packages": [
+      "nodejs",
+      "npm",
+      "git"
+    ],
+    "env": {
+      "NPM_CONFIG_AUDIT": "false"
+    }
+  },
+  "cpp": {
+    "packages": [
+      "gcc",
+      "make",
+      "cmake",
+      "ninja"
+    ],
+    "env": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "2"
+    }
+  },
+  "server": {
+    "packages": [
+      "python",
+      "sqlite"
+    ],
+    "env": {}
+  },
+  "rust": {
+    "packages": [
+      "rust"
+    ],
+    "env": {
+      "CARGO_BUILD_JOBS": "2"
+    }
+  },
+  "go": {
+    "packages": [
+      "go"
+    ],
+    "env": {
+      "GOMAXPROCS": "2"
+    }
+  },
+  "java": {
+    "packages": [
+      "jdk-openjdk"
+    ],
+    "env": {}
+  },
+  "csharp": {
+    "packages": [
+      "dotnet-sdk"
+    ],
+    "env": {
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+    }
+  },
+  "assembly": {
+    "packages": [
+      "binutils",
+      "make"
+    ],
+    "env": {}
+  },
+  "editors": {
+    "packages": [
+      "nano",
+      "vim"
+    ],
+    "env": {
+      "EDITOR": "nano"
+    }
+  },
+  "git": {
+    "packages": [
+      "git",
+      "bash"
+    ],
+    "env": {}
+  },
+  "database": {
+    "packages": [
+      "sqlite"
+    ],
+    "env": {}
+  },
+  "lowmem": {
+    "packages": [
+      "bash",
+      "nano"
+    ],
+    "env": {
+      "MAKEFLAGS": "-j1",
+      "CARGO_BUILD_JOBS": "1",
+      "CMAKE_BUILD_PARALLEL_LEVEL": "1"
+    }
+  },
+  "fetch": {
+    "packages": [
+      "fastfetch"
+    ],
+    "env": {}
+  }
 }

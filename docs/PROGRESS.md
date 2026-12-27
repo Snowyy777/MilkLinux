@@ -27,3 +27,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 5 · Transações implementadas, validação pendente
 - core/packages.py, cli/main.py, packages/milklinux-branding/PKGBUILD, scripts/stage-package.py. Atualização integral -Syu, trava e retomada explícita, registros e cópias de configurações pequenas. Overlay lê checkout confiável, sem baixar código. Repositório próprio desligado.
 - milk update recusou corretamente ausência do Pacman. O estágio ainda extrai pacotes. Próximo: assistente e perfis de desenvolvimento.
+
+## 6 · Perfis opcionais
+- profiles/index.json, core/development.py, cli/main.py. milk dev python e server exibiram planos sem instalar ou iniciar serviços. Disponibilidade de cada SDK no espelho ARM e execução de compiladores ainda pendentes.
+- Próximo: X11 opcional sem publicar sockets TCP.

@@ -29,6 +29,9 @@ def parser():
     sub = subs.add_parser('profile')
     sub.add_argument('action', choices=['list','show','apply'], default='list', nargs='?')
     sub.add_argument('name',nargs='?')
+    sub = subs.add_parser('dev')
+    sub.add_argument('profile',choices=config.profiles())
+    sub.add_argument('--apply',action='store_true')
     for cmd in ('keys','history','update'):
         subs.add_parser(cmd)
     sub = subs.add_parser('upgrade')
@@ -95,6 +98,9 @@ def main():
             return print(json.dumps(cfg,indent=2))
         if cmd == 'user':
             return manage(ROOT,cfg,a.action,a.name,a.groups)
+        if cmd == 'dev':
+            from core.development import setup
+            return setup(ROOT,cfg,a.profile,a.apply)
         if cmd == 'profile':
             profiles = config.profiles()
             if a.action == 'list':
