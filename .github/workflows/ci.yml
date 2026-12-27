@@ -1,5 +1,14 @@
 name: MilkLinux checks
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Local preparation only, no upload
+        type: choice
+        options: [nightly, beta, stable]
+        default: nightly
 permissions:
   contents: read
 jobs:
@@ -12,16 +21,36 @@ jobs:
       - run: |
           python3 -m compileall -q cli core installer builder desktop scripts tests
           cc -Wall -Werror -fsyntax-only core/init.c
-          shellcheck branding/milk.sh desktop/session.sh scripts/termux-smoke.sh
-          python3 -m unittest discover -s tests -v
+          shellcheck branding/milk.sh desktop/session.sh scripts/*.sh tests/*.sh
+          sudo apt-get update
+          sudo apt-get install -y python3-coverage
+          /usr/bin/python3 -m coverage run --branch --source=cli,core,installer,desktop,builder -m unittest discover -s tests -v
+          /usr/bin/python3 -m coverage report -m | tee -a "$GITHUB_STEP_SUMMARY"
           python3 scripts/stage-package.py
           bash -n dist/pkg/PKGBUILD
+          bash -n dist/pkg-themes/PKGBUILD
+          ./milk edition list
+          ./milk service list
+          ./milk completion bash | bash -n
           ./milk config show
           ./milk profile list
       - name: Screen Arch advisories
         run: |
           curl --proto '=https' -fsSL --retry 3 https://security.archlinux.org/all.json -o "$RUNNER_TEMP/advisories.json"
           python3 scripts/audit.py "$RUNNER_TEMP/advisories.json" >> "$GITHUB_STEP_SUMMARY"
+  signed-packages:
+    needs: linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Isolated package build, upgrade and removal
+        run: |
+          python3 scripts/stage-package.py
+          cp tests/package_ci.sh dist/
+          docker run --rm --network none -v "$PWD/dist:/input:ro" archlinux@sha256:754e5935939a70ad97ee24578ecab61bd0d04575d9d6ad0a4063bda57c825d36 bash /input/package_ci.sh
   arm-image:
     needs: linux
     if: github.event_name == 'workflow_dispatch'
@@ -49,15 +78,11 @@ jobs:
       - run: python3 -m scripts.check_image
       - run: python3 -m tests.image_smoke
       - run: python3 -m scripts.release
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: milk-source-preview
-          path: |
-            dist/public/*-source.tar.gz
-            dist/public/packages.tsv
-            dist/public/THIRD_PARTY.tsv
-            dist/public/REVISION
-            dist/public/RELEASE.md
-            dist/public/SHA256SUMS
-          if-no-files-found: error
-          retention-days: 7
+      - name: Validate inventory and staged checksums
+        env:
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          python3 -m scripts.compliance
+          python3 -m scripts.validate_release
+          (cd dist && sha256sum -c SHA256SUMS)
+          echo "Prepared $CHANNEL candidate locally on the runner. Upload disabled." >> "$GITHUB_STEP_SUMMARY"

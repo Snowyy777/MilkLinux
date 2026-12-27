@@ -31,3 +31,6 @@ __pycache__/
 *.jks
 *.keystore
 *.apk
+
+.coverage
+coverage.xml

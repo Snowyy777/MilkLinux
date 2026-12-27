@@ -220,3 +220,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - ffbdc62 reforçou caminhos. tests/test_resilience.py e tests/x11_smoke.py. 47 testes passaram no Termux, Ruff e ShellCheck passaram. Novos casos simulam interrupção, falha de rede, arquivo parcial, falta de espaço, privacidade, subprocessos, edições, modo offline e CLI. A sonda manual que originou o verificador X11 foi repetida após a proteção de caminhos. .local/xsession-secure.log confirmou EWMH e saída zero. A versão automatizada exige display livre e instalação de teste.
 - Próxima ação: CI sem upload, cobertura, SBOM e teste de pacote.
+
+## 25 · CI/CD
+
+- c9144d8 ampliou os testes. .github/workflows/ci.yml, scripts/validate_release.py, tests/package_ci.sh e .gitignore adicionam cobertura, verificação de SBOM, licenças, fontes, variante de preparação manual e teste em contêiner Arch fixado por digest sem rede. Removido upload de artefatos. As chaves do ensaio são efêmeras. A comparação determinística é do arquivo de fontes, não do rootfs.
+- 47 testes locais, Ruff, ShellCheck e actionlint passaram. Próxima ação: acompanhar execuções Linux, pacotes e ARM64 no GitHub, corrigir eventuais falhas e construir a página estática sem ativar publicação.
