@@ -159,3 +159,19 @@ class InstallationsTest(unittest.TestCase):
                 [call.args[0][-1] for call in run.call_args_list],
                 ["builder.build", "scripts.check_image"],
             )
+
+    def test_controller_upgrade_is_not_an_implicit_migration(self):
+        self.cli("install")
+        full = instances.select()
+        atomic(full.root / "etc/os-release", "ID=milklinux\nVERSION_ID=0.1.0-alpha\n")
+        atomic(self.image, "new image")
+        atomic(self.manifest, f"{digest(self.image)}  {self.image.name}\n")
+        self.assertIn("0.1.0-alpha", self.cli("install"))
+        with self.assertRaisesRegex(ValueError, "different contents"):
+            self.cli("install", str(self.image))
+        self.image.unlink()
+        self.assertIn("./milk login --name full", self.cli("install", "--offline"))
+        atomic(full.root / ".milk-image", "invalid")
+        with self.assertRaisesRegex(ValueError, "marker"):
+            self.cli("install")
+        self.assertEqual(self.extract.call_count, 1)

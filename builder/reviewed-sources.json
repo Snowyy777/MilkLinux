@@ -1,0 +1,30 @@
+{
+  "15d1af7ceebc87838042f8c7464030728ccd564e9cb410334a6bd2551c29e1ff": [
+    {
+      "name": "libassuan-3.0.0.tar.bz2",
+      "url": "https://gnupg.org/ftp/gcrypt/libassuan/libassuan-3.0.0.tar.bz2",
+      "sha256": "0b160cbb898b852c6c04314b9a63e90ca87501305ad72a58a010f808665bbaf6",
+      "bytes": 592353
+    }
+  ],
+  "bf0f1a5a5bb6325ff04627a37469fd8ff64e57a5fc2bda4570587b1cfb2500ac": [
+    {
+      "name": "openldap-2.7.2.tgz",
+      "url": "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-2.7.2.tgz",
+      "sha256": "aad731aa22118ff327b9b4ddfc4b6f18ef9476586205da88a532e90940b523d2",
+      "bytes": 6513229
+    },
+    {
+      "name": "openldap.tmpfiles",
+      "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/openldap/-/raw/2.7.2-3/openldap.tmpfiles",
+      "sha256": "0be46138e53ff2fa6d4b4c06bfbdd2100426e0bd2ed29bf3419ade6b5974e9a0",
+      "bytes": 140
+    },
+    {
+      "name": "openldap.sysusers",
+      "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/openldap/-/raw/2.7.2-3/openldap.sysusers",
+      "sha256": "e4af9009982808d04fd10bd5d9559cec193efc7a05c6807367473da33392edab",
+      "bytes": 44
+    }
+  ]
+}

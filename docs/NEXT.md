@@ -10,13 +10,13 @@ On a **new device** with recent ARM64 Termux, reserve 3 GiB or more. Work in the
 pkg install git python proot curl gpgv tar gzip
 git clone https://github.com/Snowyy777/MilkLinux.git
 cd MilkLinux
-./milk install --build --non-interactive
+./milk install
 ./milk login --name full
 ```
 
-Use `--interactive` instead to choose an instance, user, profile and optional password. The source builder caches signed inputs. Retry the same command after a download interruption. Select only one installer per checkout during a build. A failed signature is a stop condition. For a prepared local image and dist/SHA256SUMS, use `./milk install --offline --name lab`. Only minimal installs work fully offline. A local file from elsewhere needs an independently authenticated `--sha256`. Passwords require a terminal and are never accepted on argv.
+A fresh checkout builds and checks the image automatically if absent. Use `--build` to request a new build for a new installation. A bare retry on an older installation reports its actual version and login command. It does not migrate it. Use `--non-interactive` for scripts or `--interactive` to choose an instance, user, profile and optional password. The source builder caches signed inputs. Retry the same command after a download interruption. Select only one installer per checkout during a build. A failed signature is a stop condition. For a prepared local image and dist/SHA256SUMS, use `./milk install --offline --name lab`. Only minimal installs work fully offline. A local file from elsewhere needs an independently authenticated `--sha256`. Passwords require a terminal and are never accepted on argv.
 
-Com `--interactive` escolha instância, conta, perfil e senha opcional. A construção reaproveita entradas verificadas. Em falha de rede, repita o comando. Evite duas construções simultâneas. Pare se falhar a assinatura. Para instalação mínima offline, deixe a imagem e o SHA256SUMS local em dist/ e execute `./milk install --offline --name lab`. Arquivo externo exige `--sha256` autenticado por outro canal. A senha exige TTY.
+Em uma pasta nova, o instalador constrói e verifica a imagem automaticamente se ela faltar. Use `--build` para solicitar outra construção para uma instalação nova. Repetir o comando simples em uma instalação anterior informa a versão e o comando de entrada, sem migrá-la. Para scripts use `--non-interactive`. Com `--interactive` escolha instância, conta, perfil e senha opcional. A construção reaproveita entradas verificadas. Em falha de rede, repita o comando. Evite duas construções simultâneas. Pare se falhar a assinatura. Para instalação mínima offline, deixe a imagem e o SHA256SUMS local em dist/ e execute `./milk install --offline --name lab`. Arquivo externo exige `--sha256` autenticado por outro canal. A senha exige TTY.
 
 Already installed / Instalações existentes
 

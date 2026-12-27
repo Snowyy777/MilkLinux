@@ -1,5 +1,21 @@
 # Redistribution review / Revisão de redistribuição
 
+## 0.2.0-alpha.1 · Review in progress / Revisão aberta
+
+After building, run the following on the same verified cache. Após construir, use o mesmo cache verificado.
+
+```sh
+python3 -m scripts.compliance --fetch-recipes --inputs builder/reviewed-sources.json
+```
+
+The inventory covers 114 signed binary packages and 105 distinct recipe hashes from their build records. The retrieval run matched three PKGBUILDs exactly. The other 102 failed the hash comparison. This does not identify the cause or establish a problem with binary signatures. The reviewed input list pins the libassuan and OpenLDAP source archives and two OpenLDAP packaging files by HTTPS URL, byte count and SHA-256. The first archive was also checked against the recipe's SHA-512. The collector stores verified payloads privately and never executes downloaded recipes.
+
+Dos 114 pacotes assinados, há 105 resumos de receitas distintos. Três PKGBUILDs conferiram com os registros de compilação e 102 tiveram divergência. A comparação não determina a causa nem indica falha da assinatura dos pacotes. A lista revisada fixa URL HTTPS, tamanho e SHA-256 dos fontes de libassuan e OpenLDAP e de dois arquivos auxiliares do OpenLDAP. O primeiro arquivo também passou pela verificação SHA-512 da receita. O coletor guarda os arquivos localmente e não executa as receitas.
+
+Review `dist/review/sources.json` and `dist/review/bom.cdx.json` separately. Obtain missing ARM build recipes and patches from the packagers, verify upstream signatures, document each license obligation and review the delivery method before reconsidering distribution. **The rootfs remains private.**
+
+Revise os dois relatórios separadamente. Obtenha as receitas ARM e os patches faltantes com os empacotadores, verifique as assinaturas dos autores e documente obrigações e meios de entrega por licença. **A imagem continua privada.**
+
 ## v0.1.0-alpha
 
 Original MilkLinux code, documentation and artwork use [MIT](../LICENSE). The source tree contains build recipes, versions, hashes and detached package signatures. It contains no installed filesystem or upstream package archives. The public release includes source and inventory files. Users build the image locally from Arch Linux ARM packages.

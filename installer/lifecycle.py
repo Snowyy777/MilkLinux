@@ -16,6 +16,7 @@ from core.runtime import (
     VERSION,
     account,
     atomic,
+    guest_version,
     inside,
     launch,
     manage,
@@ -92,16 +93,27 @@ def resolve_image(a):
     a.sha256 = matches[0]
 
 
+def installed_digest(root):
+    marker = root / ".milk-image"
+    require(
+        root.is_dir()
+        and not root.is_symlink()
+        and not marker.is_symlink()
+        and marker.is_file()
+        and marker.stat().st_size <= 65,
+        "Unrecognized installation. Existing files protected.",
+    )
+    sha = marker.read_text().strip()
+    require(re.fullmatch("[a-f0-9]{64}", sha), "Invalid installation marker")
+    return sha
+
+
 def install(a, cfg, root, *, config_path=None):
     require(re.fullmatch("[a-f0-9]{64}", a.sha256), "Invalid SHA-256")
     already_installed = root.exists() or root.is_symlink()
     if already_installed:
         require(
-            not root.is_symlink()
-            and not (root / ".milk-image").is_symlink()
-            and (root / ".milk-image").is_file()
-            and (root / ".milk-image").read_text().strip() == a.sha256
-            and a.cmd == "install",
+            installed_digest(root) == a.sha256 and getattr(a, "cmd", None) == "install",
             "Installation already exists with different contents. Choose a different --name.",
         )
     if a.cmd == "install":
@@ -259,21 +271,43 @@ def lifecycle(a, cfg, target):
                     "Select one valid online edition or offline minimal",
                 )
             expected = BASE / "dist" / f"milklinux-{VERSION}-aarch64.tar.gz"
-            if not any(
+            explicit_source = any(
                 (
-                    a.offline,
-                    a.image,
+                    a.image is not None,
                     a.catalog,
                     a.channel,
                     a.trust,
                     a.sha256,
                     a.signature,
                     a.keyring,
-                    root.exists(),
-                    expected.exists(),
-                    expected.is_symlink(),
+                )
+            )
+            missing = not expected.exists() and not expected.is_symlink()
+            # A controller upgrade must not reinterpret a bare retry as a migration.
+            if (
+                root.exists()
+                and not explicit_source
+                and not any(
+                    (
+                        a.version,
+                        a.build,
+                        a.interactive,
+                        a.password,
+                        a.edition,
+                        a.profile != "minimal",
+                        a.user != "milk",
+                    )
                 )
             ):
+                installed_digest(root)
+                version = guest_version(root)
+                require(version != "unknown", "Unknown installed version")
+                if version != VERSION or missing:
+                    account(root, cfg["user"])
+                    print(f"{target.name} · MilkLinux {version}")
+                    print(tr("Existing installation preserved. No image installed or verified."))
+                    return print(f"./milk login --name {target.name}")
+            if missing and not (root.exists() or a.offline or explicit_source):
                 a.build = True
             if a.build:
                 from core.runtime import lock
