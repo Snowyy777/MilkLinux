@@ -1,0 +1,54 @@
+name: MilkLinux checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m compileall -q cli core installer builder desktop scripts tests
+          cc -Wall -Werror -fsyntax-only core/init.c
+          shellcheck branding/milk.sh desktop/session.sh
+          python3 -m unittest discover -s tests -v
+          python3 scripts/stage-package.py
+          bash -n dist/pkg/PKGBUILD
+          ./milk config show
+          ./milk profile list
+      - name: Screen Arch advisories
+        run: |
+          curl --proto '=https' -fsSL --retry 3 https://security.archlinux.org/all.json -o "$RUNNER_TEMP/advisories.json"
+          python3 scripts/audit.py "$RUNNER_TEMP/advisories.json" >> "$GITHUB_STEP_SUMMARY"
+  arm-image:
+    needs: linux
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: termux/proot
+          ref: 60df4f2af2497ca365502827ac1b43cbc459380c
+          path: .local/proot
+          persist-credentials: false
+      - name: Build native Termux PRoot fork for Linux
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libtalloc-dev gpgv
+          make -C .local/proot/src HAS_LOADER_32BIT= proot
+          echo "$PWD/.local/proot/src" >> "$GITHUB_PATH"
+      - run: python3 -m builder.build
+      - run: python3 -m tests.image_smoke
+      - run: python3 -m scripts.release
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: milk-arm64-candidate
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 7

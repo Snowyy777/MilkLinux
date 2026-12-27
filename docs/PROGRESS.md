@@ -43,3 +43,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 9 · Testes e segurança, revisão aberta
 - tests/*, scripts/audit.py, docs/AUDIT.md, core/runtime.py, cli/main.py, installer/* e branding/milk.sh. 14 testes passaram. Imagem produzida, banco de 114 pacotes validado. Smoke real inicial passou. Pacman -Syu, perfil lowmem, nano 9.4 e -Dk passaram em .local/stage. -Qk excedeu 90 s. Seis avisos por nome requerem triagem.
 - Ajustes de sysusers, permissões e logout interativo. Repetição em .local/smoke2.log. Próximo: CI ARM64 separada dos testes Termux e verificação final.
+
+## 10 · Automação local e CI preparada
+- .github/workflows/ci.yml, scripts/release.py, scripts/termux-smoke.sh. Pipeline Linux e disparo manual ARM com commits fixados, sem publicação. Termux smoke e ShellCheck passaram. GitHub Actions não executado.
+- Próximo: documentar uso e restrições em dois idiomas, acompanhar smoke2.log.
