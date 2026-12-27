@@ -39,3 +39,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 8 · Medições locais
 - scripts/benchmark.py, docs/PERFORMANCE.md, cli/main.py. Medianas de 766,0 e 658,3 ms na árvore mínima. Sem extrapolação. builder/build.py corrigido após Pacman rejeitar --nohooks. Hooks isolados por bind só durante o bootstrap com --dbonly.
 - Próximo: validar banco gerado e escrever testes de regressão e segurança.
+
+## 9 · Testes e segurança, revisão aberta
+- tests/*, scripts/audit.py, docs/AUDIT.md, core/runtime.py, cli/main.py, installer/* e branding/milk.sh. 14 testes passaram. Imagem produzida, banco de 114 pacotes validado. Smoke real inicial passou. Pacman -Syu, perfil lowmem, nano 9.4 e -Dk passaram em .local/stage. -Qk excedeu 90 s. Seis avisos por nome requerem triagem.
+- Ajustes de sysusers, permissões e logout interativo. Repetição em .local/smoke2.log. Próximo: CI ARM64 separada dos testes Termux e verificação final.

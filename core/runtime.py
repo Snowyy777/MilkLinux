@@ -109,7 +109,7 @@ def launch(root, cfg, args, *, user=None, binds=(), extra=None, **options):
         argv += ['-b', str(bind)]
     # The portable diagnostic PRoot uses a local library directory. Remove
     # loader settings before handing control to a guest program.
-    script = 'unset LD_LIBRARY_PATH PROOT_LOADER PROOT_TMP_DIR; exec "$@"'
+    script = 'unset LD_LIBRARY_PATH PROOT_LOADER PROOT_TMP_DIR; exec -- "$@"'
     return subprocess.run(argv + ['/bin/bash', '--noprofile', '--norc', '-c', script,
                                   'milk', *args], env=env, **options).returncode
 

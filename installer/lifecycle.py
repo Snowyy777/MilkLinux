@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import tempfile
 import time
+import tarfile
 from core import config
 from core.runtime import (ROOT, STATE, BASE, VERSION, account, atomic, inside,
                           launch, manage, proot, require, resolver)
@@ -55,7 +56,10 @@ def install(a,cfg,root=ROOT):
     with tempfile.TemporaryDirectory(prefix='.milk-install-',dir=root.parent) as work:
         stage = Path(work)/'tree'
         stage.mkdir(mode=0o700)
-        extract(image,stage)
+        try:
+            extract(image,stage)
+        except tarfile.TarError as e:
+            raise ValueError(f'Invalid archive: {e}') from e
         require((stage/'etc/os-release').is_file() and 'ID=milklinux' in
                 inside(stage,'etc/os-release').read_text().splitlines(), 'Not a MilkLinux image')
         if a.cmd == 'install':
@@ -63,6 +67,14 @@ def install(a,cfg,root=ROOT):
             require(f'VERSION_ID={VERSION}' in (stage/'etc/os-release').read_text().splitlines(),
                     'Incompatible image version')
             atomic(inside(stage,'etc/resolv.conf'),resolver(cfg['dns']))
+            from core.overlay import apply
+            apply(stage)
+            launch(stage,cfg,['systemd-sysusers'],user='root',check=True,timeout=180)
+            skel = inside(stage,'etc/skel/.bashrc')
+            if skel.exists():
+                rc = skel.read_text()
+                rc = '\n'.join(line for line in rc.splitlines() if not line.startswith('PS1='))
+                atomic(skel,rc+'\n')
             keys(stage,cfg)
             require(manage(stage,cfg,'add',a.name)==0, 'Could not create user')
             account(stage,a.name)

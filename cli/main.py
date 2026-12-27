@@ -61,6 +61,7 @@ def main():
             from core.doctor import doctor
             return doctor(a.network)
         cfg = config.read()
+        require(not ROOT.is_symlink(), 'Rootfs symlink refused')
         if cmd in ('update','upgrade','keys','history'):
             from core.packages import update, refresh, keys
             if cmd == 'keys':

@@ -40,6 +40,7 @@ def extract(path, root, package=False, limit=None):
     root = root.resolve()
     remaining = limit if limit is not None else shutil.disk_usage(root).free - 256*1024**2
     dirs = set()
+    links = []
     with tarfile.open(path, 'r:*') as tar:
         for i, member in enumerate(tar):
             require(i < 400000 and len(member.name) < 4096, 'Too many entries or long paths')
@@ -61,6 +62,8 @@ def extract(path, root, package=False, limit=None):
             require(not target.is_symlink(), 'Duplicate archive link')
             if member.isdir():
                 target.mkdir(exist_ok=True)
+                if name.parts[0]=='usr':
+                    target.chmod(0o755)
                 dirs.add(target)
                 continue
             require(not target.exists(), f'Duplicate file {name}')
@@ -70,6 +73,7 @@ def extract(path, root, package=False, limit=None):
                     link = os.path.relpath(root/link.lstrip('/'),target.parent)
                 require((target.parent/link).resolve().is_relative_to(root), f'Link escape {name}')
                 target.symlink_to(link)
+                links.append(target)
                 continue
             if member.islnk():
                 src = PurePosixPath(member.linkname)
@@ -87,3 +91,5 @@ def extract(path, root, package=False, limit=None):
                 with target.open('xb') as out:
                     shutil.copyfileobj(stream,out)
                 target.chmod(0o700 if member.mode & 0o111 else 0o600)
+    for link in links:
+        require(link.resolve().is_relative_to(root), 'Indirect symlink escape')

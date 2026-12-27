@@ -9,3 +9,13 @@ if [[ $- == *i* && -z ${MILK_WELCOME-} ]]; then
     fi
     cat /usr/share/milk/logo.txt /etc/motd
 fi
+if [[ $- == *i* ]]; then
+    milk() {
+        case ${1-} in
+            logout) exit ;;
+            version) printf '%s\n' "$MILK_VERSION" ;;
+            info) cat /etc/issue ;;
+            *) printf 'Guest commands: milk info, milk version, milk logout. Other commands run in Termux.\n' ;;
+        esac
+    }
+fi
