@@ -1,0 +1,22 @@
+from core.runtime import BASE, VERSION, atomic, inside, require
+
+FILES = {
+    'branding/issue': 'etc/issue', 'branding/motd': 'etc/motd',
+    'branding/milk.sh': 'etc/profile.d/milk.sh',
+    'branding/logo.txt': 'usr/share/milk/logo.txt',
+    'branding/fastfetch.jsonc': 'etc/xdg/fastfetch/config.jsonc',
+    'branding/os-release': 'etc/os-release',
+}
+
+
+def apply(root):
+    for src, dest in FILES.items():
+        content = (BASE/src).read_bytes()
+        if src.endswith('os-release'):
+            require(f'VERSION_ID={VERSION}\n'.encode() in content, 'Version mismatch')
+            # Preserve the upstream /usr/lib/os-release on Arch.
+            if (root/dest).is_symlink():
+                require((root/dest).readlink().as_posix() in ('../usr/lib/os-release', '/usr/lib/os-release'),
+                        'Unexpected os-release link')
+                (root/dest).unlink()
+        atomic(inside(root, dest), content, 0o644)

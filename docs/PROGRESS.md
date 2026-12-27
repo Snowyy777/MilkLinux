@@ -11,3 +11,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 - core/runtime.py, core/init.c, configs/{mirrorlist,pacman.conf}. Corrigido init.c local, sem substituir o ELF inativo. chmod u+x em bin e loader, sh relativo, hosts, nsswitch, resolv e configuração Pacman no rootfs. Sem LD_PRELOAD do Termux.
 - clang -Wall -Werror -fsyntax-only passou. PRoot local 5.1.107.106 abriu Bash 5.3.9 com UID 1000, locale C e propagou saída 23. DNS + TCP para archlinuxarm.org:443 passou. login sem TTY retornou 1, com PTY parou em /dev/pts e foi encerrado após 39s. Sem prova de causa histórica única. Bash direto seleciona identidade, não autentica.
 - Pendentes shadow, PAM, Pacman e tzdata ausentes na base privada. Próximo: identidade e shell interativo.
+
+## 2 · Identidade aplicada
+- branding/*, core/overlay.py, perfil local estendido sem remover o PATH. Bash -lc confirmou ID e versão. ShellCheck do tema. Fastfetch pendente por ausência do binário.
+- Próximo: CLI, configurações, diagnóstico e perfis.
