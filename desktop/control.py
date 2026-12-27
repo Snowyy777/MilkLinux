@@ -57,6 +57,13 @@ PAGES = {
         ("PulseAudio", "config set audio pulse"),
         ("Mute integration", "config set audio off"),
     ],
+    "Services": [
+        ("List", "service list"),
+        ("Start", "service start ?"),
+        ("Stop", "service stop ?"),
+        ("Health", "service health ?"),
+        ("Logs", "service logs ?"),
+    ],
     "Settings": [
         ("Configuration", "config show"),
         ("Time zone", "config set timezone ?"),

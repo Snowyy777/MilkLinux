@@ -1,0 +1,11 @@
+{
+ "python":{"port":8080,"package":"python","args":["python","-m","http.server","8080","--bind","127.0.0.1","--directory","/srv/milk/public"]},
+ "files":{"port":8081,"package":"python","args":["python","-m","http.server","8081","--bind","127.0.0.1","--directory","/srv/milk/public"]},
+ "node":{"port":3000,"package":"nodejs","args":["node","-e","require('http').createServer((q,r)=>r.end('MilkLinux')).listen(3000,'127.0.0.1')"]},
+ "go":{"port":8090,"package":"go","args":["go","run","/srv/milk/server.go"]},
+ "redis":{"port":6379,"package":"redis","args":["redis-server","--bind","127.0.0.1","--port","6379","--protected-mode","yes","--dir","/srv/milk/redis"]},
+ "postgres":{"port":5432,"package":"postgresql","args":["postgres","-D","/srv/milk/postgres","-h","127.0.0.1","-k","/srv/milk/postgres","-p","5432"]},
+ "mariadb":{"port":3306,"package":"mariadb","args":["mariadbd","--no-defaults","--datadir=/srv/milk/mysql","--bind-address=127.0.0.1","--port=3306","--socket=/srv/milk/mysql/local.sock","--pid-file=/srv/milk/mysql/server.pid"]},
+ "nginx":{"port":8082,"package":"nginx","args":["nginx","-p","/srv/milk/","-c","/srv/milk/nginx.conf","-g","daemon off;"]},
+ "apache":{"port":8083,"package":"apache","args":["httpd","-DFOREGROUND","-f","/srv/milk/httpd.conf"]}
+}

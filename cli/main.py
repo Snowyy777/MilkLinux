@@ -54,6 +54,23 @@ def parser(session_only=False):
     sub = command("audio")
     sub.add_argument("action", choices=["devices", "test", "volume", "select", "play"])
     sub.add_argument("value", nargs="?")
+    sub = command("service")
+    sub.add_argument(
+        "action",
+        choices=[
+            "list",
+            "status",
+            "health",
+            "logs",
+            "start",
+            "stop",
+            "restart",
+            "enable",
+            "disable",
+            "watch",
+        ],
+    )
+    sub.add_argument("key", nargs="?")
     command("control")
     from core.store import ACTIONS
 
@@ -206,6 +223,8 @@ def main():
         read_only = True
     if cmd == "audio":
         read_only = True
+    if cmd == "service":
+        read_only = True
     with lock(not read_only, state=target.state):
         if cmd == "auto-update":
             if a.policy != "status":
@@ -217,6 +236,12 @@ def main():
 
             return doctor(a.network, root=root, config_path=target.config)
         cfg = config.read(target.config)
+        if cmd == "service" or (cmd == "login" and (target.state / "services").exists()):
+            from core.services import service
+
+            if cmd == "service":
+                return service(target, cfg, a.action, a.key)
+            service(target, cfg, "boot")
         if cmd in ("store", "package"):
             from core.store import store
 

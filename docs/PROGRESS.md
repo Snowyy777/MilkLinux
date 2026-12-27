@@ -152,3 +152,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - 8bd2a40 e anteriores passaram no CI Linux 52122834508. core/development.py, cli/main.py e profiles/index.json adicionam perfis e 16 templates, tarefas explícitas de teste, formatação, lint e venv. Testes reais dev bash --new quickstart --task test e dev assembly --new helloarm --task test passaram no laboratório. Ruff, ShellCheck e 26 testes passaram.
 - Consulta ARM não encontrou code, code-server ou vscodium. Não há binário externo instalado. Perfil Android cobre JDK/Kotlin/Gradle, sem SDK. Próxima ação: criar o supervisor de serviços e testar com servidor Python de loopback.
+
+## 11 · Serviços
+
+- e052282 adicionou o gerador. configs/services.json, core/services.py, cli/main.py e desktop/control.py implementam processos em primeiro plano supervisionados, rotação, dependências, health check TCP, limite de reinício e opt-in para login. tests/test_controls.py cobre ciclos, rotação, sessões, Store e aparência.
+- 31 testes passaram. Teste real em árvore temporária: serviço Python ligado em 127.0.0.1:8080, HTTP 200, reinício, health e parada com porta indisponível depois. Dev Python executado. Bancos exigem inicialização explícita. Outros adaptadores pendentes. Próxima ação: testar makepkg, repo-add e assinaturas em laboratório.
