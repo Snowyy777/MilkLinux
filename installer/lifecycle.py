@@ -152,7 +152,8 @@ def install(a, cfg, root, *, config_path=None):
             from core.overlay import apply
 
             print(tr("Configuring system, keys and user..."), flush=True)
-            apply(stage)
+            if (getattr(a, "version", None) or VERSION) == VERSION:
+                apply(stage)
             launch(stage, cfg, ["systemd-sysusers"], user="root", check=True, timeout=180)
             skel = inside(stage, "etc/skel/.bashrc")
             if skel.exists():
@@ -257,7 +258,30 @@ def lifecycle(a, cfg, target):
                     and (not a.offline or a.edition == "minimal"),
                     "Select one valid online edition or offline minimal",
                 )
-            prepare(a, root)
+            expected = BASE / "dist" / f"milklinux-{VERSION}-aarch64.tar.gz"
+            if not any(
+                (
+                    a.offline,
+                    a.image,
+                    a.catalog,
+                    a.channel,
+                    a.trust,
+                    a.sha256,
+                    a.signature,
+                    a.keyring,
+                    root.exists(),
+                    expected.exists(),
+                    expected.is_symlink(),
+                )
+            ):
+                a.build = True
+            if a.build:
+                from core.runtime import lock
+
+                with lock(state=STATE / "builder"):
+                    prepare(a, root)
+            else:
+                prepare(a, root)
             resolve_image(a)
         install(a, cfg, root, config_path=target.config)
         return print(tr("Ready. Run") + f" ./milk login --name {target.name}")

@@ -102,7 +102,12 @@ def fetch(packages):
         return path
 
     with ThreadPoolExecutor(max_workers=3) as pool:
-        return list(pool.map(get, packages.values()))
+        paths = []
+        for i, path in enumerate(pool.map(get, packages.values()), 1):
+            paths.append(path)
+            if i % 10 == 0 or i == len(packages):
+                print(f"Verified packages {i}/{len(packages)}", flush=True)
+        return paths
 
 
 if __name__ == "__main__":

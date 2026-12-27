@@ -4,6 +4,8 @@ FILES = {
     "LICENSE": "usr/share/licenses/milklinux/LICENSE",
     "desktop/milk.svg": "usr/share/milk/wallpaper.svg",
     "desktop/session.sh": "usr/share/milk/session.sh",
+    "branding/milk.svg": "usr/share/milk/logo.svg",
+    "desktop/light.svg": "usr/share/milk/light.svg",
     "branding/issue": "etc/issue",
     "branding/motd": "etc/motd",
     "branding/milk.sh": "etc/profile.d/milk.sh",

@@ -54,3 +54,26 @@ class Delivery(unittest.TestCase):
             with self.assertRaises(ValueError):
                 download("https://example.org", folder / "x", "a" * 64)
             self.assertEqual((folder / "milk").read_text(), "keep")
+
+    def test_controller_preserves_installed_version(self):
+        from core.runtime import atomic, guest_version
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(guest_version(root), "unknown")
+            atomic(root / "etc/os-release", "ID=milklinux\nVERSION_ID=0.1.0-alpha\n")
+            self.assertEqual(guest_version(root), "0.1.0-alpha")
+            atomic(root / "etc/os-release", "ID=milklinux\nVERSION_ID=$(anything)\n")
+            self.assertEqual(guest_version(root), "unknown")
+
+    def test_global_link_invokes_real_cli(self):
+        from core.runtime import VERSION
+
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            link(directory)
+            link(directory)
+            version = subprocess.check_output(
+                [str(directory / "milk"), "version"], cwd=directory, text=True
+            )
+            self.assertEqual(version.strip(), VERSION)

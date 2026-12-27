@@ -244,8 +244,12 @@ def main():
         with inside(root, "var/log/pacman.log").open(errors="replace") as log:
             return print("".join(deque(log, maxlen=a.lines)), end="")
     if cmd == "info":
+        from core.runtime import guest_version
+
         return print(
             "MilkLinux",
+            guest_version(root),
+            "· CLI",
             VERSION,
             target.name,
             platform.machine(),

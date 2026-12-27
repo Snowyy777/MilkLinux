@@ -47,7 +47,7 @@ def select(data, channel, version, now):
     require(len(matches) == 1, "Version unavailable or ambiguous")
     row = matches[0]
     require(
-        row["arch"] == "aarch64" and re.fullmatch(r"0\.1\.\d+(-[a-z]+[0-9]*)?", row["version"]),
+        row["arch"] == "aarch64" and row["version"] in (VERSION, "0.1.0-alpha"),
         "Incompatible base image",
     )
     require(

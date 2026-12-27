@@ -7,7 +7,7 @@ from builder.build import DIST, IMAGE
 from builder.sources import LOCK
 from core.runtime import BASE, VERSION, atomic, require
 from installer.archive import digest
-from scripts.licenses import main as inventory
+from scripts.compliance import records
 
 name = f"milklinux-{VERSION}-source.tar.gz"
 require(
@@ -37,7 +37,8 @@ subprocess.run(
     cwd=BASE,
     check=True,
 )
-inventory()
+records()
+atomic(DIST / "bom.cdx.json", (DIST / "review/bom.cdx.json").read_bytes())
 atomic(DIST / "RELEASE.md", (BASE / "docs/RELEASE.md").read_bytes())
 atomic(DIST / "REVISION", subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=BASE))
 atomic(
@@ -48,6 +49,7 @@ atomic(
             IMAGE,
             "packages.tsv",
             "build.json",
+            "bom.cdx.json",
             "THIRD_PARTY.tsv",
             name,
             "REVISION",
@@ -57,22 +59,24 @@ atomic(
 )
 subprocess.run(["sha256sum", "-c", "SHA256SUMS"], cwd=DIST, check=True)
 
-# The local image stays in dist/. Only the explicit source release set is public.
-public = DIST / "public"
-require(not public.is_symlink(), "Unexpected publication directory symlink")
-public.mkdir(mode=0o700, exist_ok=True)
-assets = (name, "packages.tsv", "THIRD_PARTY.tsv", "REVISION", "RELEASE.md")
+# The image never enters the source candidate directory. Keep older releases intact.
+candidate = DIST / "candidates" / VERSION
+require(
+    not candidate.is_symlink() and not candidate.parent.is_symlink(), "Unexpected candidate link"
+)
+candidate.mkdir(mode=0o700, parents=True, exist_ok=True)
+assets = (name, "packages.tsv", "THIRD_PARTY.tsv", "bom.cdx.json", "REVISION", "RELEASE.md")
 require(
     all(
         p.name in (*assets, "SHA256SUMS") and p.is_file() and not p.is_symlink()
-        for p in public.iterdir()
+        for p in candidate.iterdir()
     ),
-    "Unexpected files in public staging area",
+    "Unexpected files in candidate directory. Preserve prior signatures separately.",
 )
 for filename in assets:
-    atomic(public / filename, (DIST / filename).read_bytes())
+    atomic(candidate / filename, (DIST / filename).read_bytes())
 atomic(
-    public / "SHA256SUMS",
-    "".join(f"{digest(public / f)}  {f}\n" for f in assets),
+    candidate / "SHA256SUMS",
+    "".join(f"{digest(candidate / f)}  {f}\n" for f in assets),
 )
-subprocess.run(["sha256sum", "-c", "SHA256SUMS"], cwd=public, check=True)
+subprocess.run(["sha256sum", "-c", "SHA256SUMS"], cwd=candidate, check=True)

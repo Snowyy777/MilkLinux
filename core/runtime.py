@@ -13,7 +13,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parents[1]
 ROOT = BASE / "rootfs"
 STATE = BASE / ".local"
-VERSION = "0.1.0-alpha"
+VERSION = "0.2.0-alpha.1"
 NAME = r"[A-Za-z_][A-Za-z0-9_-]{0,31}"
 
 
@@ -96,6 +96,19 @@ def resolver(dns):
     return "".join(f"nameserver {ipaddress.ip_address(ip)}\n" for ip in servers)
 
 
+def guest_version(root):
+    """Read data only. Never source an installation's shell metadata."""
+    path = inside(root, "etc/os-release")
+    if path.is_file() and path.stat().st_size < 16384:
+        lines = path.read_text(errors="replace").splitlines()
+        if "ID=milklinux" in lines:
+            for line in lines:
+                match = re.fullmatch(r"VERSION_ID=([0-9][A-Za-z0-9._-]{0,50})", line)
+                if match:
+                    return match[1]
+    return "unknown"
+
+
 def proot():
     prefix = os.environ.get("PREFIX", "/usr")
     local = STATE / "tools" / prefix.lstrip("/")
@@ -126,7 +139,8 @@ def launch(root, cfg, args, *, user=None, binds=(), extra=None, **options):
         TERM=os.environ.get("TERM", "xterm-256color"),
         PATH="/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin",
         TMPDIR="/tmp",
-        MILK_VERSION=VERSION,
+        MILK_VERSION=guest_version(root),
+        MILK_CLI_VERSION=VERSION,
     )
     if options.get("session_state"):
         from core.performance import env as settings

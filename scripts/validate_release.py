@@ -37,6 +37,22 @@ def main():
         == subprocess.check_output(["git", "rev-parse", "HEAD"], text=True, cwd=BASE).strip(),
         "Stale source",
     )
+    candidate = DIST / "candidates" / VERSION
+    files = {
+        source.name,
+        "REVISION",
+        "packages.tsv",
+        "THIRD_PARTY.tsv",
+        "bom.cdx.json",
+        "RELEASE.md",
+    }
+    require(
+        {p.name for p in candidate.iterdir()} == files | {"SHA256SUMS"},
+        "Unexpected candidate entries",
+    )
+    for f in files:
+        require(digest(DIST / f) == digest(candidate / f), "Candidate drift: " + f)
+    subprocess.run(["sha256sum", "-c", "SHA256SUMS"], cwd=candidate, check=True)
     print("SBOM, declared licenses and source archive validated. No redistribution grant.")
 
 

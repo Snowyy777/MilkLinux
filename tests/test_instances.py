@@ -141,3 +141,21 @@ class InstallationsTest(unittest.TestCase):
             self.cli("install", "--name", "broken")
         self.assertNotIn("broken", self.cli("list"))
         self.assertFalse(instances.select("broken").config.exists())
+
+    def test_first_install_builds_and_offline_never_builds(self):
+        self.image.unlink()
+        with patch("installer.catalog.subprocess.run") as run:
+            with self.assertRaisesRegex(ValueError, "Missing local"):
+                self.cli("install", "--offline")
+            run.assert_not_called()
+
+            def build(argv, **kwargs):
+                if argv[-1] == "builder.build":
+                    atomic(self.image, "fixture")
+
+            run.side_effect = build
+            self.cli("install")
+            self.assertEqual(
+                [call.args[0][-1] for call in run.call_args_list],
+                ["builder.build", "scripts.check_image"],
+            )

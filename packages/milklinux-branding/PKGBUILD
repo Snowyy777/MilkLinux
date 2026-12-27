@@ -1,6 +1,6 @@
 # Local staging recipe. Run scripts/stage-package.py in a clean checkout first.
 pkgname=milklinux-branding
-pkgver=0.1.0alpha
+pkgver=0.2.0alpha1
 pkgrel=1
 pkgdesc='MilkLinux monochrome identity assets'
 arch=('any')
