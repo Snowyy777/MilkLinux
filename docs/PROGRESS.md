@@ -182,3 +182,5 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - b84bd84 adicionou transferências. core/snapshots.py, installer/lifecycle.py, cli/main.py e tests/test_data.py adicionam cópias de home ou /etc, estimativa, exclusão de cache, SHA-256, snapshot de configurações e rollback com cópia anterior. Sem leitura de backups reais ou restauração nas instalações existentes. Cópias privadas e não criptografadas. Incrementais ainda pendentes.
 - O Python do Termux não expõe os.link. Reservamos o destino exclusivo antes da troca atômica. 36 testes passaram, incluindo adulteração, rollback temporário e preservação. Manager 52123795088 falhou por incompatibilidade entre alvos JVM 8 e 17. Próxima ação: alinhar os alvos, repetir build e criar edições.
+
+- Correção do CI Android em android/app/build.gradle.kts. Kotlin e Java configurados para JVM 17. Próxima ação: acompanhar a execução de assembleDebug e lintDebug. APK permanece privado.
