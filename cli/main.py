@@ -90,6 +90,9 @@ def parser(session_only=False):
     sub = command("edition")
     sub.add_argument("action", choices=["list", "show", "apply"])
     sub.add_argument("edition", nargs="?")
+    from core.performance import MODES as PERF
+
+    command("performance").add_argument("mode", choices=PERF, nargs="?")
     command("control")
     from core.store import ACTIONS
 
@@ -154,10 +157,17 @@ def parser(session_only=False):
 
 
 def main():
-    p = parser(sys.argv[1:2] in (["login"], ["shell"], ["run"]))
-    from cli.interface import choices, completion, menu, parse
+    # Preserve opaque guest argv without constructing an option parser on simple launches.
+    argv = sys.argv[1:]
+    if argv in (["login"], ["shell"]) or (
+        len(argv) > 1 and argv[0] == "run" and not argv[1].startswith("-")
+    ):
+        a = argparse.Namespace(cmd=argv[0], instance=None, user=None, args=argv[1:])
+    else:
+        p = parser(argv[:1] in (["login"], ["shell"], ["run"]))
+        from cli.interface import choices, completion, menu, parse
 
-    a = parse(p)
+        a = parse(p)
     if a is None:
         return
     if a.cmd == "completion":
@@ -349,6 +359,10 @@ def main():
             from core.editions import edition
 
             return edition(target, cfg, a)
+        if cmd == "performance":
+            from core.performance import set_mode
+
+            return set_mode(target.state, a.mode)
         if cmd == "gpu":
             from desktop.gpu import gpu
 

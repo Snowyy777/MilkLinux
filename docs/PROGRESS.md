@@ -189,3 +189,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - 39e0af6 adicionou snapshots. 6627f7a alinhou JVM. configs/editions.json, core/editions.py, cli/main.py e installer/lifecycle.py aplicam sete edições sobre a mesma base, deduplicam pacotes e geram configuração. Consulta de todas as edições passou, sem provisionar sete árvores. 36 testes passaram.
 - Antes da otimização scripts/benchmark.py na instância padrão full: mediana 708,9 ms em cinco chamadas, pico dos filhos 17436 KiB. O campo de espaço do script antigo apontava para a árvore original e não será usado para comparar full. Próxima ação: reduzir parsing e medir novamente.
+
+## 18 · Desempenho parcial
+
+- 2536bba definiu edições. cli/main.py, core/{runtime,performance}.py e desktop/__init__.py limitam paralelismo e evitam construir parser em comandos simples. Perfis balanced, lightweight, performance e battery-saver. Sem alterações de kernel. scripts/benchmark.py registrou 698,1 / 631,9 / 655,9 / 622,2 / 626,6 ms, mediana 631,9 ms e pico 17572 KiB. Amostra pequena, sem conclusão sobre economia de RAM ou energia. 36 testes passaram. Próxima ação: consolidar benchmarks e exportação.

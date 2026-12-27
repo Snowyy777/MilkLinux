@@ -127,6 +127,10 @@ def launch(root, cfg, args, *, user=None, binds=(), extra=None, **options):
         TMPDIR="/tmp",
         MILK_VERSION=VERSION,
     )
+    if options.get("session_state"):
+        from core.performance import env as settings
+
+        env.update(settings(options["session_state"]))
     env.update(extra or {})
     argv = [
         exe,
