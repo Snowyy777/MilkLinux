@@ -6,6 +6,7 @@ Use a trusted source checkout on native aarch64 with Python 3.11+, curl, gpgv, G
 
 ```sh
 python3 -m builder.build
+python3 -m scripts.check_image
 python3 -m tests.image_smoke
 python3 -m scripts.release
 (cd dist && sha256sum -c SHA256SUMS)

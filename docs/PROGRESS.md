@@ -59,3 +59,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 12 · Materiais preparados
 - .github/ISSUE_TEMPLATE/*, .github/PULL_REQUEST_TEMPLATE.md, docs/{COMMUNITY,MAINTENANCE}.md. Comunidades verificadas, proposta de descrição, demonstração e captura de telas reais. Nenhuma publicação ou contato. O smoke integrado com senha passou.
 - Próximo: conferir segurança e consistência, executar testes disponíveis e preparar os artefatos locais da fase 13.
+
+## 13 · Candidata em construção
+- builder/build.py, core, cli, installer, desktop, scripts/check_image.py, scripts/release.py, .github/workflows, .gitignore, ruff.toml e tests. Validação de identidade da imagem, manifesto, credenciais, lock, licença e checksums. Formatação Python revisada. 17 testes passaram, Ruff, ShellCheck, cc, actionlint via stdin e probes Termux passaram. doctor --network informa Pacman e senhas incompletos na base pessoal.
+- Reconstrução final a partir de cache assinado em .local/final-build.log. Teste após construção em .local/artifact-smoke.log. A árvore descartável anterior foi removida. Próximo: conferir ambos logs, rodar python3 -m scripts.check_image, registrar evidências e gerar pacote de fontes a partir de HEAD.

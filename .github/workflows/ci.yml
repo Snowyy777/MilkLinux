@@ -44,6 +44,7 @@ jobs:
           make -C .local/proot/src HAS_LOADER_32BIT= proot
           echo "$PWD/.local/proot/src" >> "$GITHUB_PATH"
       - run: python3 -m builder.build
+      - run: python3 -m scripts.check_image
       - run: python3 -m tests.image_smoke
       - run: python3 -m scripts.release
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

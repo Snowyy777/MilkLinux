@@ -3,6 +3,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cli.main import main
 
@@ -10,7 +11,7 @@ os.umask(0o077)
 try:
     sys.exit(main())
 except (ValueError, OSError, subprocess.SubprocessError) as error:
-    print(f'milk: {error}', file=sys.stderr)
+    print(f"milk: {error}", file=sys.stderr)
     sys.exit(1)
 except KeyboardInterrupt:
     sys.exit(130)
