@@ -147,3 +147,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - d802ac6 adicionou os diagnósticos Mesa. desktop/audio.py, desktop/__init__.py, profiles/index.json e cli/main.py usam PulseAudio por socket privado e cookie privado por instalação, sem TCP ou módulo de entrada. A configuração pulse da sessão abre o servidor quando necessário. mpv é opcional.
 - .local/audio-test.log registrou AAudio_sink estéreo 48 kHz e aceitação de PCM silencioso, com avisos D-Bus. Não se aferiu som audível, microfone, vídeo ou PipeWire. Ruff, ShellCheck e 26 testes passaram. Próxima ação: ampliar toolchains e templates, sem instalar conjuntos completos.
+
+## 10 · Milk Dev
+
+- 8bd2a40 e anteriores passaram no CI Linux 52122834508. core/development.py, cli/main.py e profiles/index.json adicionam perfis e 16 templates, tarefas explícitas de teste, formatação, lint e venv. Testes reais dev bash --new quickstart --task test e dev assembly --new helloarm --task test passaram no laboratório. Ruff, ShellCheck e 26 testes passaram.
+- Consulta ARM não encontrou code, code-server ou vscodium. Não há binário externo instalado. Perfil Android cobre JDK/Kotlin/Gradle, sem SDK. Próxima ação: criar o supervisor de serviços e testar com servidor Python de loopback.

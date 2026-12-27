@@ -109,12 +109,10 @@
   },
   "editors": {
     "packages": [
-      "nano",
-      "vim"
+      "neovim",
+      "emacs"
     ],
-    "env": {
-      "EDITOR": "nano"
-    }
+    "env": {}
   },
   "git": {
     "packages": [
@@ -289,6 +287,157 @@
     "packages": [
       "mpv",
       "libpulse"
+    ],
+    "env": {}
+  },
+  "c": {
+    "packages": [
+      "gcc",
+      "make"
+    ],
+    "env": {}
+  },
+  "clang": {
+    "packages": [
+      "clang",
+      "llvm",
+      "lld",
+      "gdb"
+    ],
+    "env": {}
+  },
+  "meson": {
+    "packages": [
+      "meson",
+      "ninja"
+    ],
+    "env": {}
+  },
+  "javascript": {
+    "packages": [
+      "nodejs",
+      "npm"
+    ],
+    "env": {}
+  },
+  "typescript": {
+    "packages": [
+      "nodejs",
+      "typescript"
+    ],
+    "env": {}
+  },
+  "kotlin": {
+    "packages": [
+      "kotlin",
+      "jdk-openjdk"
+    ],
+    "env": {}
+  },
+  "ruby": {
+    "packages": [
+      "ruby"
+    ],
+    "env": {}
+  },
+  "php": {
+    "packages": [
+      "php"
+    ],
+    "env": {}
+  },
+  "lua": {
+    "packages": [
+      "lua"
+    ],
+    "env": {}
+  },
+  "zig": {
+    "packages": [
+      "zig"
+    ],
+    "env": {}
+  },
+  "bash": {
+    "packages": [
+      "bash",
+      "shellcheck",
+      "shfmt"
+    ],
+    "env": {}
+  },
+  "github": {
+    "packages": [
+      "git",
+      "github-cli"
+    ],
+    "env": {}
+  },
+  "backend": {
+    "packages": [
+      "python",
+      "sqlite",
+      "postgresql-libs"
+    ],
+    "env": {}
+  },
+  "frontend": {
+    "packages": [
+      "nodejs",
+      "npm",
+      "typescript"
+    ],
+    "env": {}
+  },
+  "fullstack": {
+    "packages": [
+      "nodejs",
+      "npm",
+      "typescript",
+      "python",
+      "sqlite"
+    ],
+    "env": {}
+  },
+  "systems": {
+    "packages": [
+      "gcc",
+      "clang",
+      "gdb",
+      "make",
+      "cmake",
+      "ninja"
+    ],
+    "env": {}
+  },
+  "android": {
+    "packages": [
+      "jdk-openjdk",
+      "kotlin",
+      "gradle"
+    ],
+    "env": {}
+  },
+  "games": {
+    "packages": [
+      "gcc",
+      "cmake",
+      "ninja",
+      "sdl3"
+    ],
+    "env": {}
+  },
+  "lint": {
+    "packages": [
+      "ruff",
+      "shellcheck",
+      "shfmt"
+    ],
+    "env": {}
+  },
+  "sudo": {
+    "packages": [
+      "sudo"
     ],
     "env": {}
   }

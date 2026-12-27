@@ -101,6 +101,11 @@ def parser(session_only=False):
     sub = command("dev")
     sub.add_argument("profile")
     sub.add_argument("--apply", action="store_true")
+    sub.add_argument("--check", action="store_true")
+    sub.add_argument("--task", choices=["venv", "test", "lint", "format"])
+    group = sub.add_mutually_exclusive_group()
+    group.add_argument("--new")
+    group.add_argument("--project")
     for cmd in ("keys", "history", "update"):
         command(cmd)
     sub = command("upgrade")
@@ -288,6 +293,12 @@ def main():
             from core.development import setup
 
             require(a.profile in config.profiles(), "Unknown profile")
+            if a.new or a.task or a.check or a.project:
+                from core.development import project
+
+                if a.apply:
+                    setup(root, cfg, a.profile, True)
+                return project(root, cfg, a)
             return setup(root, cfg, a.profile, a.apply)
         if cmd == "profile":
             profiles = config.profiles()
