@@ -225,3 +225,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - c9144d8 ampliou os testes. .github/workflows/ci.yml, scripts/validate_release.py, tests/package_ci.sh e .gitignore adicionam cobertura, verificação de SBOM, licenças, fontes, variante de preparação manual e teste em contêiner Arch fixado por digest sem rede. Removido upload de artefatos. As chaves do ensaio são efêmeras. A comparação determinística é do arquivo de fontes, não do rootfs.
 - 47 testes locais, Ruff, ShellCheck e actionlint passaram. Próxima ação: acompanhar execuções Linux, pacotes e ARM64 no GitHub, corrigir eventuais falhas e construir a página estática sem ativar publicação.
+
+## 26 · Site
+
+- e9a6ba2 passou em 52125184968 e 52125186458. Linux com cobertura de ramos e linhas combinada de 43% na revisão avaliada, pacote em contêiner com instalação, upgrade de pkgrel=1 para 2 e remoção, ARM64 completo com smoke, SBOM e checksums. Nenhum upload.
+- scripts/site.py e site/ geram dist/site/{index,pt-BR}.html, tema claro/escuro, versão pública separada do preview, documentação, comparação, matriz e FAQ. dist/control-center.png capturado só da janela real em sessão isolada, conferido visualmente e incluído apenas na prévia privada. Sem publicação Pages. 47 testes passaram. Próxima ação: atualizar os guias bilíngues e validar referências.

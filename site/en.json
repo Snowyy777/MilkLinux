@@ -1,0 +1,10 @@
+{
+ "language":"English","other":"Português","hero":"Linux tools.\nIn your pocket.","tag":"Termux · ARM64 · No Android root","intro":"Keep a Bash shell, signed Arch Linux ARM packages and separate workspaces on your Android device. Start small and install only the tools you use.",
+ "install":"Install the public alpha","download":"Source & checksums","docs":"Documentation","requirements":"Use Termux on ARM64 with 3 GiB free in private app storage. The public alpha builds locally from 114 verified packages. Mirrors may retire pinned versions.",
+ "preview":"Development preview","caption":"Control Center on Termux:X11. Captured on a real device from the development branch. This window is not part of the published alpha.",
+ "editions":"Choose a starting point","editionIntro":"Seven development presets share a single base. Additional package size depends on the current mirror.","editionsText":["Shell and Pacman","Everyday tools and Git","GCC, Python and Meson","Openbox and XTerm","Local development servers","Single-job builds","Python and Bash for learning"],
+ "matrix":"Device checks","matrixText":"On one ARM64 Android API 35 device we tested Openbox, Python, SQLite and Mesa software rendering. Hardware acceleration and other desktops still need tests.",
+ "links":["Installation","Commands","Compatibility matrix","Roadmap","Changelog","Contributing","Security","Redistribution"],
+ "faq":[["Do I need root?","No. PRoot runs under the Termux app UID. Only use trusted software because PRoot does not isolate hostile code."],["Where is the rootfs download?","The prebuilt image is withheld pending source and licensing checks. Build locally from the tagged release."],["How do I open an instance?","From the project directory, run ./milk list then ./milk login --name full."]],
+ "copy":"Copy","copied":"Copied","theme":"Toggle appearance","footer":"Independent project · Original MilkLinux work under MIT"
+}

@@ -1,0 +1,10 @@
+{
+ "language":"Português","other":"English","hero":"Ferramentas Linux.\nNo seu bolso.","tag":"Termux · ARM64 · Sem root no Android","intro":"Tenha Bash, pacotes assinados do Arch Linux ARM e ambientes separados no Android. Comece com o essencial e escolha as ferramentas de que precisa.",
+ "install":"Instalar a alfa pública","download":"Fontes e checksums","docs":"Documentação","requirements":"Use o Termux em ARM64 com 3 GiB livres no armazenamento privado do aplicativo. A alfa pública constrói a imagem localmente com 114 pacotes verificados. Espelhos podem remover versões antigas.",
+ "preview":"Prévia de desenvolvimento","caption":"Control Center no Termux:X11. Captura real da versão em desenvolvimento. Essa tela ainda não integra a alfa publicada.",
+ "editions":"Escolha um ponto de partida","editionIntro":"Sete edições em desenvolvimento compartilham uma base. O tamanho adicional depende dos pacotes disponíveis.","editionsText":["Terminal e Pacman","Ferramentas diárias e Git","GCC, Python e Meson","Openbox e XTerm","Servidores locais","Compilação com um processo","Aprendizado de Python e Bash"],
+ "matrix":"Testes no aparelho","matrixText":"Testamos Openbox, Python, SQLite e renderização por software Mesa em um aparelho ARM64 com API 35. Aceleração por hardware e outros desktops ainda precisam de testes.",
+ "links":["Instalação","Comandos","Matriz de compatibilidade","Roteiro","Alterações","Como contribuir","Segurança","Redistribuição"],
+ "faq":[["Preciso de root?","Não. O PRoot compartilha o UID do Termux. Execute apenas programas confiáveis, pois o PRoot não isola código malicioso."],["Onde baixo o rootfs?","A imagem pronta aguarda revisão das fontes e licenças. Construa localmente com o código da tag publicada."],["Como entro em uma instância?","Na pasta do projeto, execute ./milk list e depois ./milk login --name full."]],
+ "copy":"Copiar","copied":"Copiado","theme":"Alternar aparência","footer":"Projeto independente · Componentes originais sob MIT"
+}
