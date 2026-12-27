@@ -126,6 +126,14 @@ def desktop(cfg, a, *, target):
                     if a.backend == "x11":
                         folder = stack.enter_context(xserver(display, cfg["dpi"], True, log))
                         binds.append(str(folder) + ":/tmp/.X11-unix")
+                        from desktop.gpu import BACKENDS, probe, setting
+
+                        renderer = setting(state)
+                        if renderer != "auto":
+                            if not probe(root, cfg, folder, renderer):
+                                print("Preferred renderer unavailable. Trying Mesa software.")
+                                renderer = "software"
+                            env.update(BACKENDS[renderer])
                     print(
                         f"MilkLinux {mode} {display} · milk desktop stop --name {target.name}",
                         flush=True,

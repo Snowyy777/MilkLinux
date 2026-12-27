@@ -137,3 +137,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - 7a7296d iniciou a central. core/store.py, core/packages.py, cli/main.py e desktop/control.py integram consultas, tamanho estimado, dependências, categorias, instalação completa e remoção explícita via Pacman. desktop/panel.conf corrigido após aviso do tint2. A sessão com painel e teclado confirmou Openbox e saída zero. Tint2 registrou falha de socket, funcionalidade total do painel pendente.
 - Em laboratório .local/lab-store.log: consulta de nano, estimativa 637652 bytes, instalação, nano --version 9.4, remoção e -Dk sem erros. 26 testes passaram. Próxima ação: investigar Mesa no Exynos 850 com mesa-utils, sem opções Adreno.
+
+## 08 · Gráficos
+
+- 5c6f7a2 integrou a Store. desktop/gpu.py, desktop/__init__.py, cli/main.py e profiles/index.json adicionam sondas e seleção Mesa com fallback. No Exynos 850, mesa-utils em laboratório confirmou llvmpipe (LLVM 23.1.7, 128 bits). glxgears no X11 deu 161,492 e 202,903 FPS em duas janelas de 5 s (.local/gpu-bench.log). Software, sem medida de jogos ou taxa do painel físico. O driver emitiu aviso sobre arquivo de parâmetros Mali inacessível. Sem Turnip, sem acesso privilegiado. VirGL, Zink e Vulkan sem validação.
+- 26 testes passaram. Próxima ação: testar servidor PulseAudio privado com saída Android, sem fonte de microfone ou porta TCP.

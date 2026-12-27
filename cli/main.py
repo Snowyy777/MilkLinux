@@ -46,6 +46,11 @@ def parser(session_only=False):
     command("completion").add_argument("shell", choices=["bash", "zsh", "fish"])
     command("menu")
     command("sessions")
+    from desktop.gpu import BACKENDS
+
+    sub = command("gpu")
+    sub.add_argument("action", choices=["info", "check", "set", "bench", "vulkan"])
+    sub.add_argument("backend", choices=list(BACKENDS), nargs="?")
     command("control")
     from core.store import ACTIONS
 
@@ -258,6 +263,10 @@ def main():
             from core.accounts import handle
 
             return handle(target, cfg, a)
+        if cmd == "gpu":
+            from desktop.gpu import gpu
+
+            return gpu(target, cfg, a)
         if cmd == "appearance":
             from desktop.style import set_style
 

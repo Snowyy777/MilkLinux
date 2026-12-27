@@ -270,5 +270,19 @@
       "tint2"
     ],
     "env": {}
+  },
+  "graphics": {
+    "packages": [
+      "mesa",
+      "mesa-utils"
+    ],
+    "env": {}
+  },
+  "vulkan": {
+    "packages": [
+      "vulkan-tools",
+      "vulkan-icd-loader"
+    ],
+    "env": {}
   }
 }
