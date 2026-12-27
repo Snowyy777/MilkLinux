@@ -21,3 +21,17 @@ A triagem de nomes em https://security.archlinux.org/all.json encontrou coreutil
 The second clean install passed with system users and groups. On a disposable ARM tree, a generated password was entered through a PTY into passwd, the shadow hash format was checked without logging it, and the test account was removed. A repeat of pacman -Qk completed with 115 packages and zero missing files, including nano. pacman -Si found every profile package after replacing the unavailable dotnet-sdk with Mono. SDK execution is still unverified.
 
 Na base privada foram acrescentados somente arquivos ausentes de shadow, glibc e tzdata verificados pelo lock e pela assinatura. Ferramentas de contas, C.UTF-8 e arquivos regulares de fuso foram incluídos. O loader ganhou um link relativo em usr/lib. useradd, id e userdel passaram com /etc e /home temporários, preservando o home de teste. O login interativo, UID 1000 e milk logout passaram. Não se criou shadow para contas legadas nem um banco Pacman fictício.
+
+## Advisory triage / Triagem por versão
+
+The six name matches in the [Arch feed](https://security.archlinux.org/all.json) correspond to nine CVEs. The pinned versions fall outside the affected upstream version ranges in the records reviewed below. This checks version metadata only. It cannot rule out other vulnerabilities, downstream changes or incomplete feeds.
+
+As seis correspondências por nome abrangem nove CVEs. As versões do lock estão fora das faixas upstream indicadas nos registros consultados. Trata-se de comparação de metadados. Ainda é necessário verificar alertas novos e alterações específicas do empacotamento.
+
+| Locked version / Versão | Reviewed records / Registros consultados |
+|---|---|
+|coreutils 9.12-3|[CVE-2025-5278](https://www.cve.org/CVERecord?id=CVE-2025-5278)|
+|pam 1.7.4-1|[CVE-2025-6020](https://www.cve.org/CVERecord?id=CVE-2025-6020)|
+|systemd 263-1|[CVE-2025-4598](https://www.cve.org/CVERecord?id=CVE-2025-4598)|
+|openssl 4.1.1-1|[CVE-2025-4575](https://www.cve.org/CVERecord?id=CVE-2025-4575), [CVE-2022-2068](https://www.cve.org/CVERecord?id=CVE-2022-2068)|
+|libxml2 2.15.4-1|[CVE-2025-6170](https://www.cve.org/CVERecord?id=CVE-2025-6170), [CVE-2025-49794](https://www.cve.org/CVERecord?id=CVE-2025-49794), [CVE-2025-49795](https://www.cve.org/CVERecord?id=CVE-2025-49795), [CVE-2025-49796](https://www.cve.org/CVERecord?id=CVE-2025-49796)|

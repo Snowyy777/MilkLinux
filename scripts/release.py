@@ -7,6 +7,7 @@ from builder.build import DIST, IMAGE
 from builder.sources import LOCK
 from core.runtime import BASE, VERSION, atomic, require
 from installer.archive import digest
+from scripts.licenses import main as inventory
 
 name = f"milklinux-{VERSION}-source.tar.gz"
 require(
@@ -36,13 +37,22 @@ subprocess.run(
     cwd=BASE,
     check=True,
 )
+inventory()
 atomic(DIST / "RELEASE.md", (BASE / "docs/RELEASE.md").read_bytes())
 atomic(DIST / "REVISION", subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=BASE))
 atomic(
     DIST / "SHA256SUMS",
     "".join(
         f"{digest(DIST / f)}  {f}\n"
-        for f in (IMAGE, "packages.tsv", "build.json", name, "REVISION", "RELEASE.md")
+        for f in (
+            IMAGE,
+            "packages.tsv",
+            "build.json",
+            "THIRD_PARTY.tsv",
+            name,
+            "REVISION",
+            "RELEASE.md",
+        )
     ),
 )
 subprocess.run(["sha256sum", "-c", "SHA256SUMS"], cwd=DIST, check=True)

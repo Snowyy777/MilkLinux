@@ -28,3 +28,9 @@ Use uma conta Arch sem privilégios com base-devel em ambiente descartável. A r
 A future repository is feasible with signed makepkg outputs, signed repo-add metadata, an independently distributed public keyring, HTTPS, revocation practice and rollback retention. Use a separate repository below upstream repos and require signed databases. No private repository is enabled.
 
 Para um repositório futuro, assine pacotes e banco repo-add, distribua o chaveiro público por canal independente e mantenha revogação, HTTPS e versões anteriores. Separe o repositório após os oficiais e exija assinatura do banco. Nenhum repositório próprio está ativo.
+
+## License inventory / Inventário de licenças
+
+`python3 -m scripts.licenses` reads .PKGINFO from cached inputs after verifying their pinned SHA-256 values. scripts.release runs this automatically. THIRD_PARTY.tsv records the declared license strings and upstream URLs. Check ambiguous identifiers and obligations for corresponding source, notices, modifications and attribution before redistribution. The MilkLinux source archive alone does not contain upstream sources.
+
+O inventário lê .PKGINFO dos pacotes em cache após conferir os resumos fixados. A preparação da versão gera THIRD_PARTY.tsv com licenças declaradas e URLs dos projetos. Revise identificadores ambíguos e obrigações de fornecimento de fontes, avisos e atribuição antes de redistribuir. As fontes do MilkLinux não incluem todo o código upstream.
