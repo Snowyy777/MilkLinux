@@ -6,3 +6,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 - AGENTS.md, .gitignore, docs/{AUDIT,ARCHITECTURE,ROADMAP,PROGRESS}.md. Git local iniciado. rootfs privado preservado.
 - df, du, file, readelf, inspeção PAM, PATH e contas. 4,4 GiB livres. Sem Pacman ou PRoot global. PRoot e ShellCheck locais verificados. Falha TLS no host os.
 - Próxima ação: reparar os bits de execução dos ELF identificados, testar login com e sem TTY e iniciar Bash via PRoot.
+
+## 1 · Core parcial
+- core/runtime.py, core/init.c, configs/{mirrorlist,pacman.conf}. Corrigido init.c local, sem substituir o ELF inativo. chmod u+x em bin e loader, sh relativo, hosts, nsswitch, resolv e configuração Pacman no rootfs. Sem LD_PRELOAD do Termux.
+- clang -Wall -Werror -fsyntax-only passou. PRoot local 5.1.107.106 abriu Bash 5.3.9 com UID 1000, locale C e propagou saída 23. DNS + TCP para archlinuxarm.org:443 passou. login sem TTY retornou 1, com PTY parou em /dev/pts e foi encerrado após 39s. Sem prova de causa histórica única. Bash direto seleciona identidade, não autentica.
+- Pendentes shadow, PAM, Pacman e tzdata ausentes na base privada. Próximo: identidade e shell interativo.
