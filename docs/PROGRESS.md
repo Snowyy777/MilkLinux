@@ -47,3 +47,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 10 · Automação local e CI preparada
 - .github/workflows/ci.yml, scripts/release.py, scripts/termux-smoke.sh. Pipeline Linux e disparo manual ARM com commits fixados, sem publicação. Termux smoke e ShellCheck passaram. GitHub Actions não executado.
 - Próximo: documentar uso e restrições em dois idiomas, acompanhar smoke2.log.
+
+## 9–10 · Reteste no dispositivo antes da documentação
+- docs/AUDIT.md, docs/PERFORMANCE.md, tests/{image_smoke,password_probe}.py, profiles/index.json e core/development.py. Segunda instalação passou. Senha em PTY verificada separadamente em conta descartável. -Qk passou com 115 pacotes. Mono substituiu dotnet-sdk indisponível. -Si confirmou todos os pacotes declarados.
+- Base pessoal agora com UTF-8, fusos e ferramentas useradd/usermod/userdel ausentes, sem substituir arquivos. UID e logout com TTY passaram. Próximo: concluir manuais bilíngues, repetir smoke integrado e preparar candidata.

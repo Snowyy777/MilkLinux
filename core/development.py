@@ -11,7 +11,7 @@ RECIPES = {
     'assembly': 'as -o main.o main.s && ld -o main main.o',
     'go': 'go mod init example.local/app',
     'rust': 'cargo new app',
-    'csharp': 'dotnet new console -o app',
+    'csharp': 'mcs Main.cs && mono Main.exe',
     'java': 'javac Main.java && java Main',
     'database': 'sqlite3 local.db',
 }

@@ -91,11 +91,9 @@
   },
   "csharp": {
     "packages": [
-      "dotnet-sdk"
+      "mono"
     ],
-    "env": {
-      "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
-    }
+    "env": {}
   },
   "assembly": {
     "packages": [

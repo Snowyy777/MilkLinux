@@ -7,6 +7,7 @@ from core.runtime import STATE, account, launch, manage, atomic, require
 from core.config import DEFAULT
 from builder.build import DIST, IMAGE
 from installer.lifecycle import install
+from tests.password_probe import probe
 
 
 def smoke():
@@ -22,6 +23,7 @@ def smoke():
         launch(root,cfg,['bash','-lc','test "$UID" = 1000 && test "$HOME" = "$PWD"'],check=True)
         require(manage(root,cfg,'add','milktest')==0,'useradd failed')
         account(root,'milktest')
+        probe(root,cfg)
         require('users:' in (root/'etc/group').read_text(), 'Missing default group')
         launch(root,cfg,['bash','-lc','test -n "$MILK_VERSION"'],check=True)
         sentinel = root/'home/milktest/keep'
