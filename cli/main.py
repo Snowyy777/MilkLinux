@@ -75,6 +75,14 @@ def parser(session_only=False):
     sub.add_argument("action", choices=["show", "enable", "disable"])
     sub.add_argument("channel", nargs="?", choices=["stable", "beta", "nightly"])
     sub.add_argument("url", nargs="?")
+    from core.android import TOOLS
+
+    sub = command("android")
+    sub.add_argument("action", choices=["status", *TOOLS])
+    sub.add_argument("value", nargs="?")
+    sub.add_argument(
+        "--pipe", nargs=argparse.REMAINDER, help="Feed the requested result once to a guest program"
+    )
     command("control")
     from core.store import ACTIONS
 
@@ -229,6 +237,8 @@ def main():
         read_only = True
     if cmd == "service":
         read_only = True
+    if cmd == "android" and a.action != "pick":
+        read_only = True
     with lock(not read_only, state=target.state):
         if cmd == "auto-update":
             if a.policy != "status":
@@ -310,6 +320,10 @@ def main():
             from core.repository import configure
 
             return configure(root, a)
+        if cmd == "android":
+            from core.android import bridge
+
+            return bridge(target, cfg, a)
         if cmd == "gpu":
             from desktop.gpu import gpu
 

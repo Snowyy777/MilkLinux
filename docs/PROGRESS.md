@@ -162,3 +162,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - 28665eb introduziu os serviços. scripts/{stage-package.py,repository.sh}, packages/, core/{packages,repository}.py, cli/main.py e tests/test_controls.py. Canal HTTPS opcional com SigLevel Required e validação estrita. Sem servidor público ou chave permanente.
 - Teste ARM em ambiente temporário: makepkg construiu branding e themes, gpg assinou, repo-add indexou e assinou, SHA-256 conferiu, Pacman com banco assinado instalou, -Qk 10 e 16 arquivos sem ausências, consulta de atualização sem nova versão, remoção e -Dk passaram. .local/{repo-test,repo-smoke}.log. 32 testes passaram. Pendem upgrade entre versões e infraestrutura de confiança pública. Próxima ação: integrar Termux:API por solicitações explícitas.
+
+## 13 · Android Bridge
+
+- 14938e0 preparou a política de pacotes. core/android.py e cli/main.py implementam operações explícitas e passagem única de resultado ao stdin de programa convidado. status detectou apenas getprop e abertura de URL, sem Termux:API neste aparelho. device --pipe validou os três campos públicos em Python na instância full. Nenhuma área de transferência ou rede pessoal lida. 32 testes passaram.
+- Próxima ação: construir o cliente Kotlin de comandos fixos com permissão RUN_COMMAND opcional e teste de compilação em CI, sem upload.
