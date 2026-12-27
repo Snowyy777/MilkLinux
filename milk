@@ -11,7 +11,8 @@ os.umask(0o077)
 try:
     sys.exit(main())
 except (ValueError, OSError, subprocess.SubprocessError) as error:
-    print(f"milk: {error}", file=sys.stderr)
+    from core.i18n import tr
+    print(f"milk: {tr(str(error))}", file=sys.stderr)
     sys.exit(1)
 except KeyboardInterrupt:
     sys.exit(130)

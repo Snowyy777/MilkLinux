@@ -4,6 +4,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from core.i18n import tr
 from core.runtime import ROOT, STATE, require
 
 DEFAULT = "full"
@@ -69,7 +70,7 @@ def list_instances():
         if instance.root.is_dir():
             rows.append((name, (instance.root / "usr/bin/pacman").is_file()))
     if not rows:
-        print("No installations. Run ./milk install")
+        print(tr("No installations. Run ./milk install"))
         return
     print("  NAME                              PACMAN")
     for name, pacman in rows:

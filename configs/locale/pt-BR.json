@@ -1,0 +1,22 @@
+{
+ "MilkLinux · Termux host controller":"MilkLinux · Gerenciador no Termux",
+ "MilkLinux installation (see milk list)":"Instância do MilkLinux (consulte milk list)",
+ "Parse only. No state changes.":"Apenas analisar os argumentos, sem alterar dados.",
+ "Instance":"Instância","Account":"Conta","Profile":"Perfil","Set password? [y/N] ":"Definir senha? [s/N] ",
+ "Checking SHA-256 for":"Verificando SHA-256 de","Ready. Run":"Tudo pronto. Execute",
+ "Image already installed. Existing users and files preserved.":"Imagem já instalada. Contas e arquivos preservados.",
+ "Verified. Extracting rootfs...":"Verificação concluída. Extraindo o rootfs…",
+ "Configuring system, keys and user...":"Configurando sistema, chaves e conta…",
+ "No installations. Run ./milk install":"Nenhuma instalação. Execute ./milk install",
+ "Overview":"Visão geral","Store":"Loja","Accounts":"Contas","Desktop":"Desktop","Settings":"Ajustes","Services":"Serviços","Instances":"Instâncias",
+ "System":"Sistema","Diagnostics":"Diagnóstico","Sessions":"Sessões","Logs":"Registros","Versions":"Versões","List":"Listar","Back up":"Criar cópia","Create from image":"Criar com imagem","Inspect":"Inspecionar",
+ "Users":"Contas","New user":"Nova conta","Default user":"Conta padrão","Groups":"Grupos","Search":"Pesquisar","Package":"Pacote","Installed":"Instalados","Download size":"Tamanho","Categories":"Categorias","Dependencies":"Dependências","Install":"Instalar","Remove":"Remover","Update":"Atualizar","History":"Histórico",
+ "Status":"Estado","Start":"Iniciar","Stop":"Encerrar","Health":"Saúde","Session log":"Log da sessão","Resolution":"Resolução","Mute integration":"Desativar áudio","Configuration":"Configuração","Time zone":"Fuso horário","Profiles":"Perfis","Install profile":"Aplicar perfil","Updates on":"Ativar atualizações","Updates off":"Desativar atualizações",
+ "Package or search term":"Pacote ou termo de busca","Value for actions marked +":"Valor para as ações com +","Running…":"Executando…","Enter one value":"Informe um valor","INSTANCE":"INSTÂNCIA","RAM · USED":"RAM · USADA","DISK · FREE":"DISCO · LIVRE",
+ "Estimated package bytes including unresolved dependencies:":"Estimativa em bytes com dependências pendentes",
+ "Compatibility: untested for this version. Graphics:":"Versão sem teste de compatibilidade. Gráficos",
+ "desktop profile":"perfil gráfico","unknown":"desconhecido",
+ "FAILED":"FALHOU","OPTIONAL":"OPCIONAL","configuration":"configuração","resolver":"resolução DNS","login account":"conta de entrada","free space":"espaço livre","signature policy":"política de assinatura","transaction":"transação","keyring":"chaveiro","shell launch":"inicialização","appearance":"aparência","service manifest":"manifesto dos serviços","mount policy":"montagem","editions":"edições","profiles":"perfis","native ARM64":"ARM64 nativo","PAM password stack":"senha via PAM",
+ "Busy. Close sessions and finish other operations first.":"Instância ocupada. Encerre as sessões e aguarde as operações em andamento.",
+ "Invalid package":"Pacote inválido","Unknown profile":"Perfil desconhecido","No rootfs":"Rootfs ausente"
+}

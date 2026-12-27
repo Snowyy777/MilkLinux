@@ -238,3 +238,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 27b · Referência de tradução
 
 - d3290bd consolidou os guias. docs/TRANSLATING.md descreve catálogos e testes para novas línguas, sem modificar os protocolos de máquina. Próxima ação: acompanhar a validação local dos catálogos.
+
+## 28 · Internacionalização
+
+- 637c791 documentou tradução. core/i18n.py, configs/locale/pt-BR.json, milk, CLI, instalador, Store, Doctor e central usam mensagens-fonte e catálogo opcional. Site e Android têm recursos independentes. Testes manuais de ajuda e Doctor em pt-BR passaram. 47 testes passaram. Cobertura parcial dos textos técnicos e erros de ferramentas externas. Próxima ação: extensões locais com validação explícita e versão.

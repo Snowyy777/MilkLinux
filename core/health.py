@@ -7,6 +7,7 @@ import shutil
 import subprocess
 
 from core import config, packages
+from core.i18n import tr
 from core.runtime import BASE, VERSION, account, atomic, inside, launch, proot, require, resolver
 
 SCOPES = (
@@ -192,7 +193,7 @@ def report(target, a):
         print(json.dumps({"version": VERSION, "checks": rows}, ensure_ascii=False))
     else:
         for row in rows:
-            print(row["status"].upper(), row["section"], row["check"], row["hint"])
+            print(tr(row["status"].upper()), tr(row["section"]), tr(row["check"]), tr(row["hint"]))
     return int(any(r["status"] == "failed" for r in rows))
 
 

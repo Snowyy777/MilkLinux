@@ -4,6 +4,7 @@ import re
 import tempfile
 
 from core import config, packages
+from core.i18n import tr
 from core.runtime import inside, launch, require
 
 ACTIONS = (
@@ -82,21 +83,21 @@ def store(target, cfg, a):
             f.seek(0)
             result = [row.decode().split() for row in f]
         print(
-            "Estimated package bytes including unresolved dependencies:",
+            tr("Estimated package bytes including unresolved dependencies:"),
             sum(int(size) for _, size in result),
         )
         return
     if action == "dependencies" and inside(root, "usr/bin/pactree").is_file():
         return launch(root, cfg, ["pactree", "-s", pkg])
     print(
-        "Compatibility: untested for this version. Graphics:",
-        "desktop profile"
+        tr("Compatibility: untested for this version. Graphics:"),
+        tr("desktop profile")
         if any(
             pkg in spec["packages"]
             for name, spec in config.profiles().items()
             if name in ("desktop", "mate", "xfce", "i3", "lxqt", "icewm", "fluxbox")
         )
-        else "unknown",
+        else tr("unknown"),
         flush=True,
     )
     return launch(root, cfg, ["pacman", "-Si", "--", pkg])

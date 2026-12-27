@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 
 from core import config, instances
+from core.i18n import tr
 from core.runtime import BASE
 from desktop import xserver
 from desktop.style import read
@@ -112,7 +113,7 @@ def arguments(template, value, name):
     args = template.split()
     if "?" in args:
         if not value.strip() or value.startswith("-"):
-            raise ValueError("Enter one value")
+            raise ValueError(tr("Enter one value"))
         args[args.index("?")] = value.strip()
     if args[0] != "list":
         args[1:1] = ["--name", name]
@@ -206,7 +207,7 @@ class Center:
     def label(self, parent, text, size, bold=False):
         return self.tk.Label(
             parent,
-            text=text,
+            text=tr(text),
             bg=parent["bg"],
             fg=self.fg if bold else self.dim,
             font=("sans", size, "bold" if bold else "normal"),
@@ -215,7 +216,7 @@ class Center:
     def button(self, parent, text, fn):
         return self.tk.Button(
             parent,
-            text=text,
+            text=tr(text),
             command=fn,
             relief="flat",
             bg=self.card,
@@ -229,13 +230,13 @@ class Center:
         )
 
     def show(self, page):
-        self.title.config(text=page)
+        self.title.config(text=tr(page))
         for key, b in self.nav.items():
             b.config(
                 bg=self.fg if key == page else self.card, fg=self.card if key == page else self.fg
             )
         self.hint.config(
-            text="Package or search term" if page == "Store" else "Value for actions marked +"
+            text=tr("Package or search term" if page == "Store" else "Value for actions marked +")
         )
         for old in self.tools.winfo_children():
             old.destroy()
@@ -243,7 +244,7 @@ class Center:
             self.tools.columnconfigure(n % 3, weight=1, uniform="group")
             self.button(
                 self.tools,
-                label + (" +" if "?" in command else ""),
+                tr(label) + (" +" if "?" in command else ""),
                 lambda c=command: self.execute(c),
             ).grid(row=n // 3, column=n % 3, sticky="ew", padx=2, pady=2)
 
@@ -264,7 +265,7 @@ class Center:
             "MilkLinux", "milk " + " ".join(argv[2:])
         ):
             return
-        self.report("Running…")
+        self.report(tr("Running…"))
 
         def job():
             try:

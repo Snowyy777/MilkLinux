@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 from core import config
+from core.i18n import tr
 from core.runtime import (
     BASE,
     ROOT,
@@ -115,7 +116,7 @@ def install(a, cfg, root, *, config_path=None):
         image = download(a.image, root.parent / (a.sha256 + ".tar.gz"), a.sha256, progress=True)
     else:
         image = Path(a.image).resolve(strict=True)
-    print(f"Checking SHA-256 for {image.name}...", flush=True)
+    print(tr("Checking SHA-256 for") + f" {image.name}...", flush=True)
     require(image.is_file() and digest(image) == a.sha256, "Invalid image checksum")
     sig = a.signature or Path(str(image) + ".sig")
     if sig.exists() or a.signature or a.keyring:
@@ -123,8 +124,8 @@ def install(a, cfg, root, *, config_path=None):
         verify(image, sig, a.keyring)
     if already_installed:
         account(root, cfg["user"])
-        return print("Image already installed. Existing users and files preserved.")
-    print("Verified. Extracting rootfs...", flush=True)
+        return print(tr("Image already installed. Existing users and files preserved."))
+    print(tr("Verified. Extracting rootfs..."), flush=True)
     with tempfile.TemporaryDirectory(
         prefix=".milk-install-", dir=STATE if config_path else root.parent
     ) as work:
@@ -150,7 +151,7 @@ def install(a, cfg, root, *, config_path=None):
             atomic(inside(stage, "etc/resolv.conf"), resolver(cfg["dns"]))
             from core.overlay import apply
 
-            print("Configuring system, keys and user...", flush=True)
+            print(tr("Configuring system, keys and user..."), flush=True)
             apply(stage)
             launch(stage, cfg, ["systemd-sysusers"], user="root", check=True, timeout=180)
             skel = inside(stage, "etc/skel/.bashrc")
@@ -259,7 +260,7 @@ def lifecycle(a, cfg, target):
             prepare(a, root)
             resolve_image(a)
         install(a, cfg, root, config_path=target.config)
-        return print(f"Ready. Run ./milk login --name {target.name}")
+        return print(tr("Ready. Run") + f" ./milk login --name {target.name}")
     if a.cmd == "backup":
         return backup(
             root,

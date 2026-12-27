@@ -4,6 +4,7 @@ import platform
 import sys
 
 from core import config, instances
+from core.i18n import tr
 from core.runtime import (
     VERSION,
     account,
@@ -17,9 +18,9 @@ from core.runtime import (
 
 
 def parser(session_only=False):
-    p = argparse.ArgumentParser(prog="milk", description="MilkLinux · Termux host controller")
+    p = argparse.ArgumentParser(prog="milk", description=tr("MilkLinux · Termux host controller"))
     p.add_argument("--json", dest="as_json", action="store_true")
-    p.add_argument("--dry-run", action="store_true", help="Parse only. No state changes.")
+    p.add_argument("--dry-run", action="store_true", help=tr("Parse only. No state changes."))
     p.add_argument("--verbose", "-v", action="store_true")
     subs = p.add_subparsers(dest="cmd")
 
@@ -30,7 +31,7 @@ def parser(session_only=False):
                 "--name",
                 dest="instance",
                 metavar="NAME",
-                help="MilkLinux installation (see milk list)",
+                help=tr("MilkLinux installation (see milk list)"),
             )
         return sub
 
@@ -204,10 +205,13 @@ def main():
     if cmd == "install":
         if a.interactive:
             require(sys.stdin.isatty(), "Interactive mode needs a terminal")
-            a.instance = input(f"Instance [{a.instance or 'full'}] ").strip() or a.instance
-            a.user = input(f"Account [{a.user}] ").strip() or a.user
-            a.profile = input(f"Profile [{a.profile}] ").strip() or a.profile
-            a.password = a.password or input("Set password? [y/N] ").strip().lower() == "y"
+            a.instance = input(tr("Instance") + f" [{a.instance or 'full'}] ").strip() or a.instance
+            a.user = input(tr("Account") + f" [{a.user}] ").strip() or a.user
+            a.profile = input(tr("Profile") + f" [{a.profile}] ").strip() or a.profile
+            a.password = a.password or input(tr("Set password? [y/N] ")).strip().lower() in (
+                "y",
+                "s",
+            )
         require(
             not a.password or (not a.non_interactive and sys.stdin.isatty()),
             "Password requires interactive TTY",
