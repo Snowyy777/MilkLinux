@@ -83,6 +83,10 @@ def parser(session_only=False):
     sub.add_argument(
         "--pipe", nargs=argparse.REMAINDER, help="Feed the requested result once to a guest program"
     )
+    sub = command("files")
+    sub.add_argument("action", choices=["status", "mount", "unmount", "import", "export", "usage"])
+    sub.add_argument("path", nargs="?")
+    sub.add_argument("--to")
     command("control")
     from core.store import ACTIONS
 
@@ -284,7 +288,11 @@ def main():
             if args[:1] == ["--"]:
                 args = args[1:]
             require(args, "Provide a command")
-            return launch(root, cfg, args, user=a.user, session_state=target.state)
+            from core.files import binds
+
+            return launch(
+                root, cfg, args, user=a.user, session_state=target.state, binds=binds(target)
+            )
         if cmd == "config":
             if a.action == "set":
                 require(
@@ -324,6 +332,10 @@ def main():
             from core.android import bridge
 
             return bridge(target, cfg, a)
+        if cmd == "files":
+            from core.files import files
+
+            return files(target, cfg, a)
         if cmd == "gpu":
             from desktop.gpu import gpu
 

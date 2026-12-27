@@ -172,3 +172,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - android/ e .github/workflows/android.yml adicionam Activity Kotlin bilíngue com ações fixas, instância validada, resultados no terminal e permissão explícita com.termux.permission.RUN_COMMAND. .gitignore exclui APK, SDK e chaves. XML e actionlint locais passaram. Não há SDK Android local.
 - Próxima ação: verificar assembleDebug e lint no CI. Nenhum upload. A abertura no aparelho requer consentimento no Termux, não modificado aqui. Sem notificações automáticas de atualização nesta etapa.
+
+## 15 · Arquivos
+
+- Manager feb7290 em compilação. core/files.py, cli/main.py e tests/test_data.py implementam diretório compartilhado explícito por instância nas próximas sessões, importação/exportação sem sobrescrever e relatório de uso. Nenhum acesso a armazenamento pessoal foi solicitado. Testes em pastas temporárias com links, traversal e preservação passaram, total 34. CI Linux 52123795046 passou.
+- Próxima ação: snapshots de configurações e cópias parciais, somente em ambiente temporário. Acompanhar Manager 52123795088.
