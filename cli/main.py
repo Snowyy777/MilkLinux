@@ -336,6 +336,10 @@ def main():
             from core.files import files
 
             return files(target, cfg, a)
+        if cmd == "snapshot":
+            from core.snapshots import snapshot
+
+            return snapshot(target, a.action, a.id)
         if cmd == "gpu":
             from desktop.gpu import gpu
 

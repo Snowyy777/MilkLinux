@@ -47,7 +47,14 @@ def register(command):
             p.add_argument("--trust", type=Path)
             p.add_argument("--channel", choices=("stable", "beta", "nightly"))
             p.add_argument("--version")
-    command("backup")
+    p = command("backup")
+    p.add_argument("--scope", choices=["full", "home", "config"], default="full")
+    p.add_argument("--estimate", action="store_true")
+    p.add_argument("--exclude-cache", action="store_true")
+    p.add_argument("--verify", type=Path)
+    p = command("snapshot")
+    p.add_argument("action", choices=["list", "create", "verify", "rollback"])
+    p.add_argument("id", nargs="?")
     command("uninstall").add_argument("--deactivate", action="store_true")
     command("clean").add_argument("--apply", action="store_true")
 
@@ -168,30 +175,57 @@ def install(a, cfg, root, *, config_path=None):
             config.save(cfg, config_path)
 
 
-def backup(root=ROOT, *, state=None):
+def backup(
+    root=ROOT, *, state=None, scope="full", estimate=False, exclude_cache=False, verify_file=None
+):
     state = STATE if state is None else state
-    require(root.is_dir() and not root.is_symlink(), "No rootfs")
-    size = sum(p.lstat().st_size for p in root.rglob("*") if not p.is_symlink())
-    require(shutil.disk_usage(state).free > size + 256 * 1024**2, "Insufficient backup space")
-    target = state / f"private-{time.time_ns()}.tar.gz"
-    with target.open("xb") as f:
-        subprocess.run(
-            [
-                "tar",
-                "-C",
-                str(root),
-                "--exclude=./tmp/*",
-                "--exclude=./run/*",
-                "--exclude=./dev/*",
-                "--exclude=./proc/*",
-                "-czf",
-                "-",
-                ".",
-            ],
-            stdout=f,
-            check=True,
+    if verify_file:
+        path = verify_file.resolve(strict=True)
+        require(
+            path.parent == state.resolve()
+            and re.fullmatch(r"private-(?:home-|config-)?[0-9]+\.tar\.gz", path.name),
+            "Select an archive in this instance",
         )
-    print("Private, unencrypted:", target, digest(target))
+        require(
+            digest(path) == path.with_suffix(".sha256").read_text().strip(),
+            "Backup digest mismatch",
+        )
+        return print("OK")
+    require(root.is_dir() and not root.is_symlink(), "No rootfs")
+    from core.files import usage
+
+    selected = {"home": "./home", "config": "./etc", "full": "."}[scope]
+    size, _ = usage(inside(root, selected))
+    required = size + 256 * 1024**2
+    if estimate:
+        return print("Uncompressed data", size, "recommended free", required)
+    require(shutil.disk_usage(state).free > required, "Insufficient backup space")
+    prefix = "" if scope == "full" else scope + "-"
+    target = state / f"private-{prefix}{time.time_ns()}.tar.gz"
+    excludes = ["./tmp/*", "./run/*", "./dev/*", "./proc/*", "./sys/*"]
+    if exclude_cache:
+        excludes += ["./var/cache/*", "./home/*/.cache/*"]
+    with tempfile.TemporaryDirectory(dir=state) as tmp:
+        stage = Path(tmp) / "archive"
+        with stage.open("xb") as f:
+            subprocess.run(
+                [
+                    "tar",
+                    "-C",
+                    str(root),
+                    *["--exclude=" + p for p in excludes],
+                    "-czf",
+                    "-",
+                    selected,
+                ],
+                stdout=f,
+                check=True,
+            )
+        sha = digest(stage)
+        target.touch(mode=0o600, exist_ok=False)
+        stage.replace(target)
+        atomic(target.with_suffix(".sha256"), sha + "\n")
+    print("Private, unencrypted:", target, sha)
 
 
 def lifecycle(a, cfg, target):
@@ -205,7 +239,14 @@ def lifecycle(a, cfg, target):
         install(a, cfg, root, config_path=target.config)
         return print(f"Ready. Run ./milk login --name {target.name}")
     if a.cmd == "backup":
-        return backup(root, state=target.state)
+        return backup(
+            root,
+            state=target.state,
+            scope=a.scope,
+            estimate=a.estimate,
+            exclude_cache=a.exclude_cache,
+            verify_file=a.verify,
+        )
     if a.cmd == "uninstall":
         require(
             a.deactivate and root.is_dir() and not root.is_symlink(),

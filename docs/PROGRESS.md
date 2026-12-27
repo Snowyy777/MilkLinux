@@ -177,3 +177,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - Manager feb7290 em compilação. core/files.py, cli/main.py e tests/test_data.py implementam diretório compartilhado explícito por instância nas próximas sessões, importação/exportação sem sobrescrever e relatório de uso. Nenhum acesso a armazenamento pessoal foi solicitado. Testes em pastas temporárias com links, traversal e preservação passaram, total 34. CI Linux 52123795046 passou.
 - Próxima ação: snapshots de configurações e cópias parciais, somente em ambiente temporário. Acompanhar Manager 52123795088.
+
+## 16 · Cópias e snapshots
+
+- b84bd84 adicionou transferências. core/snapshots.py, installer/lifecycle.py, cli/main.py e tests/test_data.py adicionam cópias de home ou /etc, estimativa, exclusão de cache, SHA-256, snapshot de configurações e rollback com cópia anterior. Sem leitura de backups reais ou restauração nas instalações existentes. Cópias privadas e não criptografadas. Incrementais ainda pendentes.
+- O Python do Termux não expõe os.link. Reservamos o destino exclusivo antes da troca atômica. 36 testes passaram, incluindo adulteração, rollback temporário e preservação. Manager 52123795088 falhou por incompatibilidade entre alvos JVM 8 e 17. Próxima ação: alinhar os alvos, repetir build e criar edições.
