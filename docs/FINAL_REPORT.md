@@ -1,6 +1,14 @@
 # MilkLinux v0.1.0-alpha · Relatório técnico / Technical report
 
-This report records the earlier local candidate. For current distribution terms see [release notes](RELEASE.md). Este relatório documenta a candidata local anterior. Consulte as [notas de lançamento](RELEASE.md) para a situação atual.
+## Publicação / Publication
+
+[GitHub pre-release v0.1.0-alpha](https://github.com/Snowyy777/MilkLinux/releases/tag/v0.1.0-alpha) · [94a4941](https://github.com/Snowyy777/MilkLinux/commit/94a4941c9221244aecd5a67653245d7e22ff6623) · [Linux](https://github.com/Snowyy777/MilkLinux/actions/runs/52119275365) · [Linux + ARM64](https://github.com/Snowyy777/MilkLinux/actions/runs/52119276206) · [Tag](https://github.com/Snowyy777/MilkLinux/actions/runs/52119593404)
+
+**Português.** A pré-release distribui o código sob MIT e os metadados dos 114 pacotes. Os três workflows acima passaram. A reconstrução no Termux e o CI ARM64 passaram pela instalação temporária, Pacman, senha, grupos, remoção de conta e preservação do home. Os 23 testes passaram no projeto e no arquivo de fontes extraído. Os seis anexos públicos foram idênticos entre o aparelho, o CI e o download pelo GitHub. O SHA-256 do arquivo de fontes é `225cc90d44d7c0524632e9580cea5f148f7d298ca8ff1978592d515453602c7e`. A imagem local reconstruída teve resumo diferente da candidata anterior. Não há garantia de reprodução binária. A [revisão de redistribuição](REDISTRIBUTION.md) mantém o rootfs fora da publicação. Assinatura do projeto, gráficos e áudio continuam pendentes.
+
+**English.** The source pre-release ships original MIT material and metadata for 114 packages. All three linked runs passed. Temporary installation, Pacman, password, group, account removal and home preservation checks passed on Termux and on ARM64 CI. All 23 tests passed in the checkout and from the extracted source archive. All six attachments matched across device, CI and public downloads. The local image hash differed from the earlier candidate. Byte-for-byte image reproducibility is unproven. The [redistribution review](REDISTRIBUTION.md) excludes the rootfs. Project signing, graphics and audio validation remain open.
+
+## Candidata anterior / Earlier local candidate
 
 **Registro histórico da validação local anterior à publicação.** Não houve push, publicação, tag, reinstalação ou substituição da base privada. Os commits registram as etapas de trabalho. Um commit não certifica todos os critérios de uma fase.
 

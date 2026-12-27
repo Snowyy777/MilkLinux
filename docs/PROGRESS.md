@@ -96,3 +96,9 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - Em 52118887518 o PRoot compilado com Clang passou pelo Bash, construção, inspeção da imagem, instalação, Pacman e senha. A remoção da conta descartável falhou porque userdel encontrou um processo com o mesmo UID em /proc. O PRoot compartilha essa informação do host.
 - tests/image_smoke.py reserva o UID do executor em uma conta auxiliar se coincidir com o próximo UID na árvore temporária. O teste continua exigindo userdel sem força, verificação do home e UID distinto. Sem alteração no gerenciador de contas. docs/COMPATIBILITY.md atualizado. Ruff passou. Próxima ação: comparar os testes no Termux e no runner ARM64 e verificar os seis arquivos públicos antes da publicação autorizada.
+
+## Publicação / Publication · v0.1.0-alpha
+
+- [Pré-release pública de fontes](https://github.com/Snowyy777/MilkLinux/releases/tag/v0.1.0-alpha) na revisão 94a4941. CI Linux 52119275365, Linux e ARM64 52119276206 e tag 52119593404 passaram. Instalação temporária no Android repetida com sucesso. As 21 revisões da tag foram auditadas. O pacote de fontes contém os 79 arquivos rastreados e passou nos 23 testes em extração limpa.
+- Clone da tag e downloads públicos verificados. Os seis anexos conferiram com Termux e Actions. docs/FINAL_REPORT.md e este registro documentam o resultado após a tag. dist/public/REVISION identifica a tag publicada e deve permanecer nessa revisão. O histórico de 17 commits anteriores à preparação foi preservado. Sem migração de dados ou substituição de instâncias.
+- Próxima ação para uma futura versão binária: reunir as fontes exatas, receitas, patches e avisos por versão de pacote em THIRD_PARTY.tsv conforme docs/REDISTRIBUTION.md. Manter a imagem privada enquanto faltar comprovação. X11 e áudio exigem testes separados. A publicação desta alfa de fontes foi concluída.
