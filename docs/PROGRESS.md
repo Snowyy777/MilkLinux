@@ -167,3 +167,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - 14938e0 preparou a política de pacotes. core/android.py e cli/main.py implementam operações explícitas e passagem única de resultado ao stdin de programa convidado. status detectou apenas getprop e abertura de URL, sem Termux:API neste aparelho. device --pipe validou os três campos públicos em Python na instância full. Nenhuma área de transferência ou rede pessoal lida. 32 testes passaram.
 - Próxima ação: construir o cliente Kotlin de comandos fixos com permissão RUN_COMMAND opcional e teste de compilação em CI, sem upload.
+
+## 14 · Manager Android experimental
+
+- android/ e .github/workflows/android.yml adicionam Activity Kotlin bilíngue com ações fixas, instância validada, resultados no terminal e permissão explícita com.termux.permission.RUN_COMMAND. .gitignore exclui APK, SDK e chaves. XML e actionlint locais passaram. Não há SDK Android local.
+- Próxima ação: verificar assembleDebug e lint no CI. Nenhum upload. A abertura no aparelho requer consentimento no Termux, não modificado aqui. Sem notificações automáticas de atualização nesta etapa.

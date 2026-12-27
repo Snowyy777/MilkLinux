@@ -1,0 +1,18 @@
+<resources>
+    <string name="notice">Commands open in Termux. Only grant command access to trusted builds. Review the Termux external-app setting first.</string>
+    <string name="instance">Use a lowercase instance name</string>
+    <string name="list">Instances</string>
+    <string name="connect">Request Termux access</string>
+    <string name="login">Start shell</string>
+    <string name="sessions">Sessions</string>
+    <string name="info">System</string>
+    <string name="desktop">Open Openbox</string>
+    <string name="stop">Stop desktop</string>
+    <string name="profiles">Profiles</string>
+    <string name="logs">Pacman logs</string>
+    <string name="integration">Integration status</string>
+    <string name="doctor">Diagnostics</string>
+    <string name="docs">Documentation</string>
+    <string name="failed">Check Termux installation and permissions</string>
+    <string name="sent">Request sent. Check Termux for the result.</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="notice">Os comandos abrem no Termux. Autorize apenas builds confiáveis. Revise o acesso externo no Termux antes de continuar.</string>
+    <string name="instance">Use o nome da instância em minúsculas</string>
+    <string name="list">Instâncias</string>
+    <string name="connect">Solicitar acesso ao Termux</string>
+    <string name="login">Abrir terminal</string>
+    <string name="sessions">Sessões</string>
+    <string name="info">Sistema</string>
+    <string name="desktop">Abrir Openbox</string>
+    <string name="stop">Encerrar desktop</string>
+    <string name="profiles">Perfis</string>
+    <string name="logs">Logs do Pacman</string>
+    <string name="integration">Estado da integração</string>
+    <string name="doctor">Diagnóstico</string>
+    <string name="docs">Documentação</string>
+    <string name="failed">Verifique a instalação e as permissões do Termux</string>
+    <string name="sent">Solicitação enviada. Confira o resultado no Termux.</string>
+</resources>
