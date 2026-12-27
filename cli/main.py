@@ -29,6 +29,8 @@ def parser():
     sub = subs.add_parser('profile')
     sub.add_argument('action', choices=['list','show','apply'], default='list', nargs='?')
     sub.add_argument('name',nargs='?')
+    from installer.lifecycle import register
+    register(subs)
     return p
 
 
@@ -48,6 +50,9 @@ def main():
         if cmd == 'doctor':
             return doctor(a.network)
         cfg = config.read()
+        if cmd in ("install","restore","uninstall","backup","clean"):
+            from installer.lifecycle import lifecycle
+            return lifecycle(a,cfg)
         if cmd in ('run','login','shell'):
             args = a.args if cmd == 'run' else ['/bin/bash','--login','-i']
             if args[:1] == ['--']:

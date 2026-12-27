@@ -19,3 +19,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 3 · CLI parcial
 - milk, cli/*, core/{config,doctor}.py, configs/default.json, profiles/index.json. Migração 1→2. doctor --network confirmou DNS, inicialização e ambos espelhos HTTPS. Retorno 1 esperado por falta de Pacman, useradd e keyring. printf é apenas builtin nesta base, bash -c preservou argumento literal.
 - Perfil apply e ciclo de vida dependem das fases 4–5. Próximo: construir imagem separada a partir do core assinado, sem copiar rootfs.
+
+## 4 · Construção em validação
+- builder/* e installer/*, cli/main.py. 114 pacotes (107 MiB de cache) obtidos de fl.us por HTTPS, validados por SHA-256 e gpgv com fingerprint oficial. Core/extra consultados separadamente. Chave ASCII verificada antes de converter para gpgv. .local/stage é área de teste limpa, .local/build.log registra execução. Tentativa de install com arquivo inexistente recusada antes da leitura pela presença do rootfs.
+- Imagem só aceita após bootstrap e teste de instalação. Próximo: implementar transações Pacman e resolver eventuais erros de bootstrap.
