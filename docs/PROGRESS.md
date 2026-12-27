@@ -15,3 +15,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 2 · Identidade aplicada
 - branding/*, core/overlay.py, perfil local estendido sem remover o PATH. Bash -lc confirmou ID e versão. ShellCheck do tema. Fastfetch pendente por ausência do binário.
 - Próximo: CLI, configurações, diagnóstico e perfis.
+
+## 3 · CLI parcial
+- milk, cli/*, core/{config,doctor}.py, configs/default.json, profiles/index.json. Migração 1→2. doctor --network confirmou DNS, inicialização e ambos espelhos HTTPS. Retorno 1 esperado por falta de Pacman, useradd e keyring. printf é apenas builtin nesta base, bash -c preservou argumento literal.
+- Perfil apply e ciclo de vida dependem das fases 4–5. Próximo: construir imagem separada a partir do core assinado, sem copiar rootfs.
