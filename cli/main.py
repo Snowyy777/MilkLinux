@@ -93,6 +93,9 @@ def parser(session_only=False):
     from core.performance import MODES as PERF
 
     command("performance").add_argument("mode", choices=PERF, nargs="?")
+    sub = command("benchmark")
+    sub.add_argument("--samples", type=int, default=5)
+    sub.add_argument("--machine", action="store_true")
     command("control")
     from core.store import ACTIONS
 
@@ -258,6 +261,8 @@ def main():
         read_only = True
     if cmd == "edition" and a.action != "apply":
         read_only = True
+    if cmd == "benchmark":
+        read_only = True
     with lock(not read_only, state=target.state):
         if cmd == "auto-update":
             if a.policy != "status":
@@ -363,6 +368,10 @@ def main():
             from core.performance import set_mode
 
             return set_mode(target.state, a.mode)
+        if cmd == "benchmark":
+            from core.benchmark import report
+
+            return report(target, cfg, a)
         if cmd == "gpu":
             from desktop.gpu import gpu
 

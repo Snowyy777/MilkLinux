@@ -193,3 +193,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 18 · Desempenho parcial
 
 - 2536bba definiu edições. cli/main.py, core/{runtime,performance}.py e desktop/__init__.py limitam paralelismo e evitam construir parser em comandos simples. Perfis balanced, lightweight, performance e battery-saver. Sem alterações de kernel. scripts/benchmark.py registrou 698,1 / 631,9 / 655,9 / 622,2 / 626,6 ms, mediana 631,9 ms e pico 17572 KiB. Amostra pequena, sem conclusão sobre economia de RAM ou energia. 36 testes passaram. Próxima ação: consolidar benchmarks e exportação.
+
+## 19 · Milk Benchmark
+
+- 3210534 simplificou inicialização. core/benchmark.py, scripts/benchmark.py e cli/main.py medem a instância escolhida com exportação JSON. Bench --name full em modo balanced com três execuções via parser completo: mediana 721,72 ms, Python convidado 375,81 ms incluindo PRoot, escrita e fsync de 4 MiB no host 501,78 ms. Compiladores convidados ausentes. Não comparar a amostra nomeada com a rota curta anterior. Gráficos em gpu bench. 36 testes passaram. Manager assembleDebug e lintDebug passaram em 52124097803 sem upload de APK.
+- Próxima ação: registrar resultados reais por aplicação e separar suporte nativo de emulação.
