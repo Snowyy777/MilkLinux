@@ -91,3 +91,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - Linux passou em 52118603806 e 52118604524. Na execução ARM64 o download e a verificação dos 114 pacotes passaram, mas o primeiro comando do convidado terminou com sinal 7 no PRoot compilado com GCC. O mesmo teste no aparelho passou. Os 79 arquivos no pacote de fontes conferiram com o Git e os 23 testes passaram em extração temporária.
 - .github/workflows/ci.yml passa a compilar o PRoot com Clang, como nos testes ARM64 do próprio Termux, e testa a execução de Bash e a identidade simulada antes do download. Próxima ação: conferir o bootstrap, a instalação temporária e os anexos no runner ARM64.
+
+## CI · UID e /proc
+
+- Em 52118887518 o PRoot compilado com Clang passou pelo Bash, construção, inspeção da imagem, instalação, Pacman e senha. A remoção da conta descartável falhou porque userdel encontrou um processo com o mesmo UID em /proc. O PRoot compartilha essa informação do host.
+- tests/image_smoke.py reserva o UID do executor em uma conta auxiliar se coincidir com o próximo UID na árvore temporária. O teste continua exigindo userdel sem força, verificação do home e UID distinto. Sem alteração no gerenciador de contas. docs/COMPATIBILITY.md atualizado. Ruff passou. Próxima ação: comparar os testes no Termux e no runner ARM64 e verificar os seis arquivos públicos antes da publicação autorizada.

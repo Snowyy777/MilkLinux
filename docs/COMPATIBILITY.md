@@ -5,12 +5,16 @@
 |Android API 35, aarch64, 4 KiB|Real Termux shell, network and temporary image tests / sessão, rede e imagem testadas|
 |Other Android versions, 16 KiB pages|Unverified / sem validação|
 |ARMv7, x86, x86_64|No native image / sem imagem nativa|
-|Ubuntu ARM64|Workflow prepared, unrun / CI preparada, sem execução|
+|Ubuntu ARM64|Native image built and checked in CI / imagem construída e verificada em CI nativa|
 |Termux:X11, PulseAudio, GPU|Integration code only / integração sem teste visual|
 
 PRoot translates paths and simulates uid/gid using tracing. Android can restrict ptrace, /proc, netlink, seccomp and background processes. Supplementary groups in /etc/group do not grant Android permissions. There is no kernel replacement, daemon supervisor, Docker host or service manager. Use foreground programs. Large package operations and many small files incur overhead. Avoid Android shared storage. Database durability depends on free space and process survival.
 
 O PRoot traduz caminhos e simula identidades. Android pode limitar ptrace, /proc, netlink, seccomp e processos em segundo plano. Grupos Linux não concedem permissões Android. Não há troca de kernel, Docker como host nem gerenciador de serviços. Use programas em primeiro plano. Operações com muitos arquivos são custosas. Verifique espaço antes de compilar ou atualizar.
+
+The guest shares the host's /proc. If a guest UID matches an active host process, userdel can refuse removal. Avoid forced deletion. The CI test uses a separate account in its disposable tree to avoid this collision.
+
+O convidado compartilha /proc com o host. Se o UID coincidir com o de um processo ativo no host, userdel pode recusar a remoção. Evite remoção forçada. O teste de CI reserva o UID em uma conta separada na árvore descartável quando necessário.
 
 ## X11
 

@@ -1,5 +1,6 @@
 """Exercise the installer only in a new temporary directory."""
 
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -31,8 +32,13 @@ def smoke():
         launch(
             root, cfg, ["bash", "-lc", 'test "$UID" = 1000 && test "$HOME" = "$PWD"'], check=True
         )
+        # The guest sees host processes via /proc. Reserve the runner's UID
+        # in this disposable tree if useradd would assign it to the deletion test.
+        if os.getuid() == int(account(root, "milk")[1]) + 1:
+            require(manage(root, cfg, "add", "milkpeer") == 0, "Could not reserve host UID")
+            require(int(account(root, "milkpeer")[1]) == os.getuid(), "Unexpected peer UID")
         require(manage(root, cfg, "add", "milktest") == 0, "useradd failed")
-        account(root, "milktest")
+        require(int(account(root, "milktest")[1]) != os.getuid(), "Host UID collision")
         probe(root, cfg)
         require("users:" in (root / "etc/group").read_text(), "Missing default group")
         launch(root, cfg, ["bash", "-lc", 'test -n "$MILK_VERSION"'], check=True)
