@@ -45,6 +45,7 @@ def parser(session_only=False):
         return p
     command("completion").add_argument("shell", choices=["bash", "zsh", "fish"])
     command("menu")
+    command("sessions")
     subs.choices["help"].add_argument("topic", nargs="?")
     from pathlib import Path
 
@@ -52,7 +53,9 @@ def parser(session_only=False):
     command("auto-update").add_argument("policy", choices=("off", "daily", "status"))
     command("doctor").add_argument("--network", action="store_true")
     sub = command("user")
-    sub.add_argument("action", choices=["add", "remove", "passwd", "groups", "list", "default"])
+    sub.add_argument(
+        "action", choices=["add", "remove", "passwd", "groups", "list", "default", "sudo", "unsudo"]
+    )
     sub.add_argument("name", nargs="?")
     sub.add_argument("groups", nargs="?")
     sub.add_argument("--password", action="store_true")
@@ -126,6 +129,10 @@ def main():
     root = target.root
     if a.instance is not None and not creating:
         require(root.is_dir(), f"Unknown installation {target.name}. Use ./milk list")
+    if cmd == "sessions":
+        from core.session import sessions
+
+        return sessions(target.state)
     if cmd == "logs":
         require(1 <= a.lines <= 500, "Expected 1–500 lines")
         from collections import deque
@@ -189,7 +196,7 @@ def main():
             if args[:1] == ["--"]:
                 args = args[1:]
             require(args, "Provide a command")
-            return launch(root, cfg, args, user=a.user)
+            return launch(root, cfg, args, user=a.user, session_state=target.state)
         if cmd == "config":
             if a.action == "set":
                 require(

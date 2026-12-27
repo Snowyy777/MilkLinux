@@ -112,3 +112,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - 1ae7ba2 iniciou a entrega. cli/{main,interface}.py, core/accounts.py implementam menu, sugestões, ajuda por tópico, completions dos comandos, JSON, verbose, simulação de parsing, logs, listagem de contas, grupos e seleção de usuário por instância. Senha opcional por TTY na criação. Sem expansão pelo shell.
 - 26 testes, Ruff e ShellCheck passaram. Consultas locais JSON, ajuda e completions executadas. Próxima ação: testar contas e auditoria PAM no laboratório temporário iniciado por .local/lab.py. Comandos adicionais entram nas fases dos respectivos componentes.
+
+## 03 · Sessões e PAM (parcial)
+
+- 78490f8 adicionou controles de contas. Instalação offline em diretório temporário concluída. .local/lab-check.log confirma PTY, duas entradas de senha, retorno zero sem erro de auditoria, grupo, conta padrão, home 700 UID 1001 e remoção. Erro anterior não reproduzido. PAM intacto. /etc/sudoers atual passou visudo -cf. core/accounts.py requer hash de senha e valida novas regras via visudo. core/{runtime,session}.py e cli/main.py acompanham sessões por trava e encaminham sinais. 26 testes passaram.
+- Próxima ação: instalar apenas Openbox e utilitários de teste na árvore temporária indicada por .local/next-lab. Validar o servidor X11 e o controle de sessão. Sem alterações nas instâncias pessoais. systemd como PID 1 permanece indisponível.

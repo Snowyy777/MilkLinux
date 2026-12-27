@@ -150,8 +150,14 @@ def launch(root, cfg, args, *, user=None, binds=(), extra=None, **options):
     # The portable diagnostic PRoot uses a local library directory. Remove
     # loader settings before handing control to a guest program.
     script = 'unset LD_LIBRARY_PATH PROOT_LOADER PROOT_TMP_DIR; exec -- "$@"'
+    argv += ["/bin/bash", "--noprofile", "--norc", "-c", script, "milk", *args]
+    state = options.pop("session_state", None)
+    if state is not None:
+        from core.session import foreground
+
+        return foreground(state, argv, env)
     return subprocess.run(
-        argv + ["/bin/bash", "--noprofile", "--norc", "-c", script, "milk", *args],
+        argv,
         env=env,
         check=options.pop("check", False),
         **options,

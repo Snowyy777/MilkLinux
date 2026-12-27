@@ -34,6 +34,47 @@ def handle(target, cfg, a):
                 require(a.member and int(account(root, a.member)[1]) >= 1000, "Invalid member")
                 args = ["gpasswd", "-a" if a.action == "join" else "-d", a.member, a.name]
         return launch(root, cfg, args, user="root")
+    rule = root / "etc/sudoers.d" / ("milk-" + a.name)
+    if a.action in ("sudo", "unsudo"):
+        require(1000 <= int(account(root, a.name)[1]) < 60000, "Select an ordinary account")
+        require(
+            rule == inside(root, rule.relative_to(root).as_posix()) and not rule.is_symlink(),
+            "Invalid sudoers path",
+        )
+        text = f"{a.name} ALL=(ALL:ALL) PASSWD: ALL\n"
+        if a.action == "unsudo":
+            require(rule.read_text() == text, "Only managed rules can be removed")
+            rule.unlink()
+            return
+        require(
+            any(
+                line.startswith(a.name + ":$")
+                for line in inside(root, "etc/shadow").read_text().splitlines()
+            ),
+            "Set a password first",
+        )
+        require(
+            inside(root, "usr/bin/visudo").is_file()
+            and "@includedir /etc/sudoers.d"
+            in inside(root, "etc/sudoers").read_text().splitlines(),
+            "Install sudo and check includedir",
+        )
+        import os
+
+        with rule.open("x") as f:
+            os.fchmod(f.fileno(), 0o440)
+            f.write(text)
+        try:
+            launch(root, cfg, ["visudo", "-cf", "/etc/sudoers"], user="root", check=True)
+        except BaseException:
+            rule.unlink()
+            raise
+        return
+    if a.action in ("add", "remove"):
+        require(
+            not rule.exists() and not rule.is_symlink(),
+            "Review sudo privileges or use user unsudo first",
+        )
     if a.action == "default":
         require(int(account(root, a.name)[1]) >= 1000, "Choose a normal account")
         return config.save(dict(cfg, user=a.name), target.config)
