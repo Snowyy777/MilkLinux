@@ -87,6 +87,9 @@ def parser(session_only=False):
     sub.add_argument("action", choices=["status", "mount", "unmount", "import", "export", "usage"])
     sub.add_argument("path", nargs="?")
     sub.add_argument("--to")
+    sub = command("edition")
+    sub.add_argument("action", choices=["list", "show", "apply"])
+    sub.add_argument("edition", nargs="?")
     command("control")
     from core.store import ACTIONS
 
@@ -243,6 +246,8 @@ def main():
         read_only = True
     if cmd == "android" and a.action != "pick":
         read_only = True
+    if cmd == "edition" and a.action != "apply":
+        read_only = True
     with lock(not read_only, state=target.state):
         if cmd == "auto-update":
             if a.policy != "status":
@@ -340,6 +345,10 @@ def main():
             from core.snapshots import snapshot
 
             return snapshot(target, a.action, a.id)
+        if cmd == "edition":
+            from core.editions import edition
+
+            return edition(target, cfg, a)
         if cmd == "gpu":
             from desktop.gpu import gpu
 

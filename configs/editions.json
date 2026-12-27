@@ -1,0 +1,9 @@
+{
+  "minimal":{"profiles":["minimal"],"screen":"balanced","performance":"balanced","goal":"Shell and Pacman"},
+  "standard":{"profiles":["minimal","git","fetch"],"screen":"balanced","performance":"balanced","goal":"Everyday terminal"},
+  "developer":{"profiles":["developer","python","meson"],"screen":"balanced","performance":"balanced","goal":"Local builds and Python"},
+  "desktop":{"profiles":["desktop"],"screen":"balanced","performance":"balanced","goal":"Openbox on a local display"},
+  "server":{"profiles":["server"],"screen":"balanced","performance":"lightweight","goal":"Loopback services, opt-in only"},
+  "lightweight":{"profiles":["lowmem"],"screen":"phone","performance":"battery-saver","goal":"Small screens and single-job builds"},
+  "education":{"profiles":["python","bash","lowmem"],"screen":"phone","performance":"lightweight","goal":"Learn Python and shell scripting"}
+}

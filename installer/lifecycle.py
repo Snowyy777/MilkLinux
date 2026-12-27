@@ -38,6 +38,7 @@ def register(command):
         if name == "install":
             p.add_argument("--user", "-u", default="milk", help="Initial Linux account")
             p.add_argument("--profile", default="minimal")
+            p.add_argument("--edition")
             for flag in ("offline", "build", "password"):
                 p.add_argument("--" + flag, action="store_true")
             prompt = p.add_mutually_exclusive_group()
@@ -162,6 +163,10 @@ def install(a, cfg, root, *, config_path=None):
             account(stage, a.user)
             if getattr(a, "password", False):
                 require(manage(stage, cfg, "passwd", a.user) == 0, "Password setup failed")
+            if getattr(a, "edition", None):
+                from core.editions import apply as apply_edition
+
+                apply_edition(stage, cfg, a.edition)
             if a.profile != "minimal":
                 apply_profile(stage, cfg, a.profile)
             atomic(stage / ".milk-image", a.sha256 + "\n")
@@ -173,6 +178,10 @@ def install(a, cfg, root, *, config_path=None):
         stage.rename(root)
         if a.cmd == "install" and config_path is not None:
             config.save(cfg, config_path)
+            if getattr(a, "edition", None):
+                from core.editions import defaults
+
+                defaults(config_path.parent, a.edition)
 
 
 def backup(
@@ -234,6 +243,15 @@ def lifecycle(a, cfg, target):
         if a.cmd == "install":
             from installer.catalog import prepare
 
+            if a.edition:
+                from core.editions import manifests
+
+                require(
+                    a.edition in manifests()
+                    and a.profile == "minimal"
+                    and (not a.offline or a.edition == "minimal"),
+                    "Select one valid online edition or offline minimal",
+                )
             prepare(a, root)
             resolve_image(a)
         install(a, cfg, root, config_path=target.config)

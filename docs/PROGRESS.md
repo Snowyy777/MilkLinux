@@ -184,3 +184,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 - O Python do Termux não expõe os.link. Reservamos o destino exclusivo antes da troca atômica. 36 testes passaram, incluindo adulteração, rollback temporário e preservação. Manager 52123795088 falhou por incompatibilidade entre alvos JVM 8 e 17. Próxima ação: alinhar os alvos, repetir build e criar edições.
 
 - Correção do CI Android em android/app/build.gradle.kts. Kotlin e Java configurados para JVM 17. Próxima ação: acompanhar a execução de assembleDebug e lintDebug. APK permanece privado.
+
+## 17 · Edições
+
+- 39e0af6 adicionou snapshots. 6627f7a alinhou JVM. configs/editions.json, core/editions.py, cli/main.py e installer/lifecycle.py aplicam sete edições sobre a mesma base, deduplicam pacotes e geram configuração. Consulta de todas as edições passou, sem provisionar sete árvores. 36 testes passaram.
+- Antes da otimização scripts/benchmark.py na instância padrão full: mediana 708,9 ms em cinco chamadas, pico dos filhos 17436 KiB. O campo de espaço do script antigo apontava para a árvore original e não será usado para comparar full. Próxima ação: reduzir parsing e medir novamente.
