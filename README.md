@@ -38,7 +38,7 @@ Use `milk logout` in Bash. If you already built the matching image in dist/, run
 | `./milk update --name full` | Synchronize repositories and upgrade packages |
 | `./milk login --name original` | Return to a pre-existing rootfs, if present |
 
-## Alpha limitations
+## Published v0.1.0-alpha limitations
 
 Local login selects a simulated identity without a password. PRoot shares the Termux application UID and offers no security isolation. Only run trusted software. Android supplies the kernel and controls background processes. No systemd boot. Device tests covered one API 35 phone with 4 KiB pages. Other Android versions, 16 KiB page devices, graphical sessions, GPU and audio remain unverified. The optional C# profile uses Mono.
 

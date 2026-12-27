@@ -38,7 +38,7 @@ Para sair do Bash, use `milk logout`. Se a imagem correspondente já estiver em 
 | `./milk update --name full` | Sincroniza repositórios e atualiza pacotes |
 | `./milk login --name original` | Abre a árvore anterior, quando disponível |
 
-## Limitações da alfa
+## Limitações da versão publicada v0.1.0-alpha
 
 O login local seleciona uma identidade simulada sem senha. O PRoot compartilha o UID do Termux e não oferece isolamento de segurança. Execute apenas software confiável. O Android fornece o kernel e controla processos em segundo plano. Não há boot systemd. Os testes reais cobrem um aparelho com API 35 e páginas de 4 KiB. Outras versões do Android, páginas de 16 KiB, sessões gráficas, GPU e áudio continuam sem validação. O perfil C# opcional usa Mono.
 

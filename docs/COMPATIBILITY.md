@@ -8,9 +8,9 @@
 |Ubuntu ARM64|Native image built and checked in CI / imagem construída e verificada em CI nativa|
 |Termux:X11|Openbox confirmed by EWMH on API 35 / Openbox identificado por EWMH na API 35|
 
-PRoot translates paths and simulates uid/gid using tracing. Android can restrict ptrace, /proc, netlink, seccomp and background processes. Supplementary groups in /etc/group do not grant Android permissions. There is no kernel replacement, daemon supervisor, Docker host or service manager. Use foreground programs. Large package operations and many small files incur overhead. Avoid Android shared storage. Database durability depends on free space and process survival.
+PRoot translates paths and simulates uid/gid using tracing. Android can restrict ptrace, /proc, netlink, seccomp and background processes. Supplementary groups in /etc/group do not grant Android permissions. Android supplies the kernel. Docker hosting and systemd boot are unsupported. Use foreground programs or the opt-in [Milk service supervisor](NEXT.md). Large package operations and many small files incur overhead. Avoid Android shared storage. Database durability depends on free space and process survival.
 
-O PRoot traduz caminhos e simula identidades. Android pode limitar ptrace, /proc, netlink, seccomp e processos em segundo plano. Grupos Linux não concedem permissões Android. Não há troca de kernel, Docker como host nem gerenciador de serviços. Use programas em primeiro plano. Operações com muitos arquivos são custosas. Verifique espaço antes de compilar ou atualizar.
+O PRoot traduz caminhos e simula identidades. Android pode limitar ptrace, /proc, netlink, seccomp e processos em segundo plano. Grupos Linux não concedem permissões Android. O kernel é do Android. Não há boot com systemd nem suporte a Docker como host. Use programas em primeiro plano ou o [supervisor opcional](NEXT.md). Operações com muitos arquivos são custosas. Verifique espaço antes de compilar ou atualizar.
 
 The guest shares the host's /proc. If a guest UID matches an active host process, userdel can refuse removal. Avoid forced deletion. The CI test uses a separate account in its disposable tree to avoid this collision.
 
@@ -23,16 +23,15 @@ Install both the [Termux:X11 Android app and companion command](https://github.c
 Instale o aplicativo e o comando do Termux:X11. Feche shells antes de aplicar um perfil. Abra o aplicativo Android. Para XFCE ou LXQt use xfce ou lxqt nos dois comandos de perfil e sessão. Saia pelo menu ou Ctrl-C. Um servidor existente é preservado. Escolha o display correspondente e use desktop check com servidor ativo. Configure teclado, mouse e toque no Android e no aplicativo.
 
 ```sh
-./milk profile apply desktop
-./milk config set display :1
+./milk desktop install openbox
 ./milk config set dpi 120
 ./milk config set resolution 1280x720
 ./milk desktop openbox
 ```
 
-The launcher binds the X11 socket directory only. Unsupported modes fall back with a warning. Openbox requests the original wallpaper. Other desktops may use their own settings. Optional audio needs the audio profile and an authorized local PulseAudio Unix socket at $TMPDIR/milk-pulse. Enable with `./milk config set audio pulse`. Disable with off. No TCP audio server. Software rendering is the baseline. VirGL/Turnip require compatible device drivers, Mesa and separate device-specific validation.
+The launcher binds the X11 socket directory only. Unsupported modes fall back with a warning. Openbox requests the original wallpaper. Other desktops may use their own settings. Optional audio needs the audio profile and Termux PulseAudio. The launcher binds the private socket at /tmp/milk-pulse inside the guest. Enable with `./milk config set audio pulse`. Disable with off. No TCP audio server. Software rendering is the baseline. VirGL/Turnip require compatible device drivers, Mesa and separate device-specific validation.
 
-Apenas o diretório dos sockets X11 é compartilhado para vídeo. Modo indisponível gera aviso. Openbox solicita o papel de parede original. Outros ambientes podem manter ajustes próprios. Áudio opcional usa o perfil audio e socket Unix autorizado em $TMPDIR/milk-pulse. Selecione pulse ou off. Não há servidor de áudio TCP. Aceleração VirGL ou Turnip depende de drivers e Mesa compatíveis e exige teste específico.
+Apenas o diretório dos sockets X11 é compartilhado para vídeo. Modo indisponível gera aviso. Openbox solicita o papel de parede original. Outros ambientes podem manter ajustes próprios. O áudio opcional usa o perfil audio e PulseAudio no Termux. A sessão mapeia o socket privado em /tmp/milk-pulse no convidado. Selecione pulse ou off. Não há servidor de áudio TCP. Aceleração VirGL ou Turnip depende de drivers e Mesa compatíveis e exige teste específico.
 
 ## Observed application matrix / Matriz de aplicações
 
@@ -46,6 +45,7 @@ Scope is one ARM64 Termux device and a disposable installation. Working covers t
 |GNU as, ld|Working|AArch64 program assembled, linked and run / programa montado e executado|
 |Nano 9.4|Partially working|Install, version, removal only / instalação, versão e remoção|
 |Openbox, Termux:X11|Working|1280×1024, X11 query, EWMH and stop / identificação X11 e encerramento|
+|Control Center, Store|Working|Tk in Portuguese on Termux:X11, system info and Pacman search for Bash / central e loja em português, informações e busca real por Bash|
 |tint2|Partially working|Panel loaded, socket error logged / painel carregou com erro de socket|
 |Mesa GLX llvmpipe|Working|Software OpenGL, two glxgears samples / OpenGL por software|
 |PulseAudio|Partially working|Silent PCM accepted, D-Bus warnings / PCM silencioso aceito, avisos de D-Bus|
