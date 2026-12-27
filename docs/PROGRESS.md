@@ -198,3 +198,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - 3210534 simplificou inicialização. core/benchmark.py, scripts/benchmark.py e cli/main.py medem a instância escolhida com exportação JSON. Bench --name full em modo balanced com três execuções via parser completo: mediana 721,72 ms, Python convidado 375,81 ms incluindo PRoot, escrita e fsync de 4 MiB no host 501,78 ms. Compiladores convidados ausentes. Não comparar a amostra nomeada com a rota curta anterior. Gráficos em gpu bench. 36 testes passaram. Manager assembleDebug e lintDebug passaram em 52124097803 sem upload de APK.
 - Próxima ação: registrar resultados reais por aplicação e separar suporte nativo de emulação.
+
+## 20 · Aplicações
+
+- 080c8d3 adicionou benchmark. docs/COMPATIBILITY.md registra operações e versões observadas. SQL em memória retornou 42. .local/test-sudo.log confirma conta nova com senha por PTY, visudo, sudo autenticado com UID simulado zero, revogação, troca da conta padrão e remoção em árvore descartável. Nenhum aviso de auditoria nessa execução. Próxima ação: documentar requisitos para outras arquiteturas.

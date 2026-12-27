@@ -6,7 +6,7 @@
 |Other Android versions, 16 KiB pages|Unverified / sem validação|
 |ARMv7, x86, x86_64|No native image / sem imagem nativa|
 |Ubuntu ARM64|Native image built and checked in CI / imagem construída e verificada em CI nativa|
-|Termux:X11, PulseAudio, GPU|Integration code only / integração sem teste visual|
+|Termux:X11|Openbox confirmed by EWMH on API 35 / Openbox identificado por EWMH na API 35|
 
 PRoot translates paths and simulates uid/gid using tracing. Android can restrict ptrace, /proc, netlink, seccomp and background processes. Supplementary groups in /etc/group do not grant Android permissions. There is no kernel replacement, daemon supervisor, Docker host or service manager. Use foreground programs. Large package operations and many small files incur overhead. Avoid Android shared storage. Database durability depends on free space and process survival.
 
@@ -33,3 +33,25 @@ Instale o aplicativo e o comando do Termux:X11. Feche shells antes de aplicar um
 The launcher binds the X11 socket directory only. Unsupported modes fall back with a warning. Openbox requests the original wallpaper. Other desktops may use their own settings. Optional audio needs the audio profile and an authorized local PulseAudio Unix socket at $TMPDIR/milk-pulse. Enable with `./milk config set audio pulse`. Disable with off. No TCP audio server. Software rendering is the baseline. VirGL/Turnip require compatible device drivers, Mesa and separate device-specific validation.
 
 Apenas o diretório dos sockets X11 é compartilhado para vídeo. Modo indisponível gera aviso. Openbox solicita o papel de parede original. Outros ambientes podem manter ajustes próprios. Áudio opcional usa o perfil audio e socket Unix autorizado em $TMPDIR/milk-pulse. Selecione pulse ou off. Não há servidor de áudio TCP. Aceleração VirGL ou Turnip depende de drivers e Mesa compatíveis e exige teste específico.
+
+## Observed application matrix / Matriz de aplicações
+
+Scope is one ARM64 Termux device and a disposable installation. Working covers the operation shown. A classificação vale apenas para a operação observada em um aparelho.
+
+|Application|Status|Probe / Evidência|
+|---|---|---|
+|Bash 5.3.20, Pacman 7.1|Working|Login, package operations and local database check / login, pacotes e banco|
+|passwd, sudo|Working|PTY prompts, password-required rule checked by visudo, sudo id -u returned simulated 0, rule revoked / senha, validação, UID simulado e revogação|
+|Python 3.14.10, SQLite|Working|Template launch and in-memory SQL returned 42 / template e SQL em memória|
+|GNU as, ld|Working|AArch64 program assembled, linked and run / programa montado e executado|
+|Nano 9.4|Partially working|Install, version, removal only / instalação, versão e remoção|
+|Openbox, Termux:X11|Working|1280×1024, X11 query, EWMH and stop / identificação X11 e encerramento|
+|tint2|Partially working|Panel loaded, socket error logged / painel carregou com erro de socket|
+|Mesa GLX llvmpipe|Working|Software OpenGL, two glxgears samples / OpenGL por software|
+|PulseAudio|Partially working|Silent PCM accepted, D-Bus warnings / PCM silencioso aceito, avisos de D-Bus|
+|Manager Android|Partially working|Debug build and lint on CI only / compilação e lint, sem teste no aparelho|
+|VNC, XFCE, LXQt, MATE, IceWM, i3, Fluxbox|Not tested|Optional / opcionais|
+|Firefox, Chromium, LibreOffice, mpv, GCC, Clang, VSCodium, code-server|Not tested|No runtime claim / sem validação de execução|
+|systemd PID 1|Unsupported|Android kernel and PRoot. Use foreground services / serviços em primeiro plano|
+
+The Android supervisor can terminate background processes. The graphical probe does not establish touch, TV, physical input, 3D hardware or audio compatibility. A sonda gráfica não comprova entrada física, toque, TV, aceleração ou reprodução audível.
