@@ -46,6 +46,7 @@ def atomic(path, data, mode=0o600):
 def lock(exclusive=True, *, state=None):
     state = STATE if state is None else state
     state.mkdir(parents=True, exist_ok=True, mode=0o700)
+    require(not (state / "operation.lock").is_symlink(), "Refusing lock link")
     with (state / "operation.lock").open("a") as f:
         try:
             fcntl.flock(f, (fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH) | fcntl.LOCK_NB)
@@ -171,7 +172,9 @@ def launch(root, cfg, args, *, user=None, binds=(), extra=None, **options):
 
 
 def manage(root, cfg, action, name, groups=None):
-    require(re.fullmatch(NAME, name) and name != "auto", "Invalid username")
+    require(
+        re.fullmatch(NAME, name) and name != "auto" and not name.startswith("-"), "Invalid username"
+    )
     if action == "add":
         require(re.fullmatch("[a-z_][a-z0-9_-]{0,30}", name), "Use lowercase names")
         require(not inside(root, "home/" + name).exists(), "Home already exists")

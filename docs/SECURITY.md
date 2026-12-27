@@ -9,3 +9,11 @@ The installer restricts paths, links, member count, byte budget and target activ
 O instalador restringe caminhos, links, quantidade, tamanho e ativação. Arquivos assinados ainda podem conter programas maliciosos. Mantenha os dados privados. Remova nomes, IPs, tokens, caminhos e argumentos de relatórios. Outros aplicativos podem alcançar serviços locais. Clientes X11 do mesmo display podem observar uns aos outros.
 
 For the open findings see [AUDIT](AUDIT.md). For confidential reporting see [SECURITY](../SECURITY.md). Consulte ambos antes de distribuir.
+
+## New interfaces / Novas interfaces
+
+Use `milk doctor --full --report` for predefined check statuses. Inspect any other JSON or log before sharing. The Android bridge is an explicit one-shot call. Grant Termux RUN_COMMAND only to trusted apps. Never include clipboard, device, session, account or network output in issues. Service health checks only test loopback TCP. Other Android apps may reach loopback. Empty the public service directory before testing. Do not create links to private files there. The manager does not grant Android privileges. Service and desktop logs remain private.
+
+Use apenas os resultados fixos de `milk doctor --full --report` para compartilhar diagnósticos após revisão. Outros comandos podem incluir contas, rede ou caminhos. A permissão RUN_COMMAND é ampla. Revise o aplicativo antes de conceder acesso. A pasta montada no Android permite escrita e os clientes X11 podem observar outras janelas. A porta local não autentica clientes. As cópias completas contêm dados privados, hashes de senha e chaves. Proteja o armazenamento. SHA-256 local detecta alterações acidentais e não substitui uma assinatura independente.
+
+The Arch advisory feed matched the same six advisory groups as the previous version review. The package lock is unchanged. This name-based check cannot rule out additional issues. O rastreio por nome não substitui auditoria de versões nem cobre todos os pacotes opcionais.

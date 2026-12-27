@@ -183,6 +183,7 @@ def service(target, cfg, action, key=None):
     require(not state.is_symlink(), "Refusing service link")
     state.mkdir(mode=0o700, exist_ok=True, parents=True)
     row = data[key]
+    require(not (state / "lease").is_symlink(), "Unexpected service lease link")
     if action == "watch":
         return watch(target, cfg, key, state, row)
     if action == "enable":
@@ -212,6 +213,7 @@ def service(target, cfg, action, key=None):
     require(action in ("start", "restart"), "Unknown service action")
     for n in order(data, key):
         s = base / n
+        require(not s.is_symlink(), "Refusing dependency link")
         if active(s):
             continue
         spec = data[n]

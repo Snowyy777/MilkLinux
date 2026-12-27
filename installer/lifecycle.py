@@ -64,7 +64,7 @@ def preflight(root):
     require(platform.machine() == "aarch64", "Only native ARM64 supported")
     proot()
     require(shutil.disk_usage(root.parent).free >= 2 * 1024**3, "Need 2 GiB free")
-    require(shutil.which("curl") and shutil.which("gpgv"), "Need curl and gpgv")
+    require(shutil.which("gpgv"), "Need gpgv")
 
 
 def resolve_image(a):
@@ -204,7 +204,11 @@ def backup(
     from core.files import usage
 
     selected = {"home": "./home", "config": "./etc", "full": "."}[scope]
-    size, _ = usage(inside(root, selected))
+    require((root / selected).resolve() == root / selected, "Refusing backup directory link")
+    size, _ = usage(
+        inside(root, selected),
+        exclude=("dev", "proc", "sys", "run", "tmp") if scope == "full" else (),
+    )
     required = size + 256 * 1024**2
     if estimate:
         return print("Uncompressed data", size, "recommended free", required)

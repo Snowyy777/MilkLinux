@@ -96,7 +96,7 @@ def desktop(cfg, a, *, target):
     from desktop.style import read
 
     env.update({"MILK_" + k.upper(): v for k, v in read(state).items()})
-    binds = [str(BASE / "desktop") + ":/opt/milk-desktop"]
+    binds = []
     if mode == "check":
         with xserver(display, cfg["dpi"], False) as folder:
             return launch(
@@ -121,6 +121,24 @@ def desktop(cfg, a, *, target):
 
             try:
                 with ExitStack() as stack:
+                    import shutil
+                    import tempfile
+
+                    tmp = stack.enter_context(tempfile.TemporaryDirectory(dir=state))
+                    assets = Path(tmp) / "desktop"
+                    shutil.copytree(
+                        BASE / "desktop",
+                        assets,
+                        ignore=shutil.ignore_patterns("*.py", "__pycache__"),
+                    )
+                    mount = root / "opt/milk-desktop"
+                    require(
+                        inside(root, "opt/milk-desktop") == mount, "Unexpected desktop mount link"
+                    )
+                    mount.mkdir(mode=0o700, parents=True, exist_ok=True)
+                    if not os.access(mount, os.R_OK):
+                        mount.chmod(0o700)
+                    binds.append(str(assets) + ":/opt/milk-desktop")
                     if cfg["audio"] == "pulse":
                         from desktop.audio import output
 

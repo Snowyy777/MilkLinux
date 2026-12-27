@@ -210,3 +210,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 22 · Doctor
 
 - e2b3fe6 e ff4d62c documentaram compatibilidade. core/health.py e cli/main.py implementam --quick, --full, --scope, --report e --fix-dns explícito com cópia anterior. A saída compartilhável usa rótulos fixos e não contém argv, caminhos ou dados de contas. Teste real na full retornou 25 OK, quatro opcionais, zero falhas. 36 testes passaram. Próxima ação: endurecer validações, revisar avisos de segurança e ampliar regressões.
+
+## 23 · Segurança
+
+- 3d94abc adicionou o Doctor. core/{accounts,files,runtime,services,session}.py, desktop/__init__.py, installer/{archive,catalog,lifecycle}.py e docs/SECURITY.md. Rejeição de links em marcadores e arquivos, cópia transitória de recursos gráficos, limite de metadados assinados, recuperação de download completo interrompido e globbing curl desligado. 36 testes passaram. Nova consulta ao feed de avisos Arch encontrou os mesmos seis grupos de docs/AUDIT.md. Lock de pacotes inalterado. Nenhuma alegação de imunidade.
+- Próxima ação: testes automatizados de rede, espaço, canais, relatórios, serviços, CLI, integração gráfica e instalação.

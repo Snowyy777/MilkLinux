@@ -43,14 +43,16 @@ def binds(target):
     return [str(path) + ":/mnt/shared"]
 
 
-def usage(root):
+def usage(root, *, exclude=()):
     total = 0
     top = []
 
     def fail(e):
         raise e
 
-    for folder, _, files in os.walk(root, onerror=fail):
+    for folder, dirs, files in os.walk(root, onerror=fail):
+        if Path(folder) == root:
+            dirs[:] = [name for name in dirs if name not in exclude]
         for name in files:
             path = Path(folder) / name
             if path.is_symlink() or not path.is_file():
@@ -65,7 +67,7 @@ def usage(root):
 def files(target, cfg, a):
     grant = target.state / "share"
     if a.action == "usage":
-        size, top = usage(target.root)
+        size, top = usage(target.root, exclude=("dev", "proc", "sys", "run", "tmp"))
         print("Used logical bytes", size, "Free", shutil.disk_usage(target.root).free)
         for n, name in top:
             print(n, repr(name))

@@ -75,6 +75,8 @@ def handle(target, cfg, a):
             not rule.exists() and not rule.is_symlink(),
             "Review sudo privileges or use user unsudo first",
         )
+    if a.action == "add":
+        require(not (root / "home").is_symlink(), "Home directory link refused")
     if a.action == "default":
         require(int(account(root, a.name)[1]) >= 1000, "Choose a normal account")
         return config.save(dict(cfg, user=a.name), target.config)

@@ -15,8 +15,9 @@ def record(state):
     require(not directory.is_symlink(), "Refusing session symlink")
     directory.mkdir(mode=0o700, exist_ok=True)
     path = directory / str(os.getpid())
-    with path.open("x") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
+    require(not path.is_symlink(), "Session marker link refused")
+    with path.open("a") as f:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
         try:
             yield
         finally:

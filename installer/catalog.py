@@ -14,6 +14,7 @@ CHANNELS = ("stable", "beta", "nightly")
 
 
 def authenticate(path, trust):
+    require(path.is_file() and path.stat().st_size <= 1024 * 1024, "Oversized catalog")
     data = path.read_bytes()
     require(0 < len(data) <= 1024 * 1024, "Invalid signed manifest length")
     subprocess.run(
@@ -38,8 +39,9 @@ def authenticate(path, trust):
 
 def select(data, channel, version, now):
     doc = json.loads(data)
+    require(channel in CHANNELS and isinstance(doc, dict), "Invalid channel")
     require(doc["schema"] == 1 and now < doc["expires"], "Expired or incompatible catalog")
-    rows = doc["channels"][channel]
+    rows = doc["channels"].get(channel)
     require(channel in CHANNELS and isinstance(rows, list), "Invalid channel")
     matches = [r for r in rows if r["version"] == version] if version else rows[:1]
     require(len(matches) == 1, "Version unavailable or ambiguous")

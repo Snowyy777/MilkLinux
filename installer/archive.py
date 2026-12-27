@@ -23,10 +23,15 @@ def download(url, path, sha, *, maximum=None, progress=False):
         "Expected HTTPS and SHA256",
     )
     require(not path.is_symlink(), "Download symlink refused")
+    if maximum is not None:
+        require(type(maximum) is int and maximum > 0, "Invalid size limit")
     if path.exists() and digest(path) == sha:
         return path
     part = path.with_suffix(path.suffix + ".part")
     require(not part.is_symlink(), "Partial download symlink refused")
+    if part.is_file() and digest(part) == sha:
+        part.replace(path)
+        return path
     subprocess.run(
         [
             "curl",
@@ -38,6 +43,7 @@ def download(url, path, sha, *, maximum=None, progress=False):
             "-fSL",
             "--progress-bar" if progress and sys.stderr.isatty() else "--silent",
             *(["--max-filesize", str(maximum)] if maximum else []),
+            "--globoff",
             "--retry",
             "3",
             "--connect-timeout",
