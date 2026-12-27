@@ -1,26 +1,42 @@
 # MilkLinux
 
-[English](README.md) · **0.1.0-alpha · candidata local · ARM64**
+[English](README.md) · **0.1.0-alpha · pré-release de código-fonte · ARM64**
 
 O MilkLinux oferece a quem desenvolve no Android um ambiente Linux com Bash, ferramentas opcionais e pacotes do Arch Linux ARM. Funciona no Termux com PRoot, sem desbloquear o aparelho nem obter root no Android.
 
 O Arch Linux ARM fornece o Pacman e os pacotes assinados. O MilkLinux mantém a receita versionada da imagem, diagnóstico, perfis, configurações, histórico de atualizações e identidade visual. O PRoot-Distro gerencia várias distribuições. O instalador gerencia várias instâncias pelo PRoot na mesma pasta do projeto. Projeto independente.
 
-## Primeiros passos
+## Instalação no Termux ARM64
 
-Use Termux aarch64 com Python 3.11+, PRoot, curl, gpgv e GNU tar. Reserve pelo menos 2 GiB no armazenamento privado para instalar e espaço extra para perfis. Testado em um aparelho com Android API 35. Outros aparelhos, especialmente os com páginas de 16 KiB, ainda precisam de validação.
+Esta alfa é distribuída como código-fonte. O construtor baixa 114 pacotes com versões fixadas, verifica resumos e assinaturas do Arch Linux ARM e cria o rootfs no celular. A [revisão de redistribuição](docs/REDISTRIBUTION.md) explica por que não hospedamos uma imagem pronta.
 
-Com a imagem ARM64 confiável e SHA256SUMS em dist/, execute na pasta do projeto.
+Use Termux aarch64 com Python 3.11+ e armazenamento privado do aplicativo. Recomendamos pelo menos 3 GiB livres para construção, instalação e cache. Confira com `df -h .`. Um espelho rolling pode retirar versões antigas. Se a verificação falhar, interrompa a instalação e informe o nome do pacote.
 
 ```sh
-./milk install
-./milk list
+pkg install git python proot curl gpgv tar gzip
+git clone --branch v0.1.0-alpha https://github.com/Snowyy777/MilkLinux.git
+cd MilkLinux
+python3 -m builder.build && python3 -m scripts.check_image && ./milk install
 ./milk login --name full
 ```
 
-O instalador verifica a imagem automaticamente. A árvore anterior continua disponível com `./milk login --name original`. Use `./milk install --name lab --user dev` para criar outra instância. Consulte o [guia de instalação](docs/INSTALLATION.md).
+Para sair do Bash, use `milk logout`. Se a imagem correspondente já estiver em dist/, execute apenas `./milk install`. O instalador confere SHA256SUMS e reutiliza a instalação existente quando a imagem é a mesma. A lista de resumos publicada cobre os arquivos públicos. O construtor gera outra lista local para a imagem.
 
-O Android controla kernel, memória e processos em segundo plano. Os usuários simulados compartilham o UID do aplicativo. O PRoot não isola segredos. O login local seleciona a identidade sem autenticação por senha. Não há boot por systemd, aceleração garantida ou servidores iniciados automaticamente. Vídeo experimental. A árvore mínima original não possui Pacman nem PAM completo. A imagem nova inclui gerenciamento de pacotes.
+## Gerenciar instâncias
+
+| Comando no Termux | Resultado |
+|---|---|
+| `./milk list` | Lista instalações e marca a padrão |
+| `./milk login` | Abre full se instalada ou a árvore original existente |
+| `./milk install --name lab --user dev` | Cria lab com a conta Linux dev |
+| `./milk run --name lab id -u` | Executa um comando em lab |
+| `./milk doctor --name full --network` | Verifica dependências, DNS e espelhos |
+| `./milk update --name full` | Sincroniza repositórios e atualiza pacotes |
+| `./milk login --name original` | Abre a árvore anterior, quando disponível |
+
+## Limitações da alfa
+
+O login local seleciona uma identidade simulada sem senha. O PRoot compartilha o UID do Termux e não oferece isolamento de segurança. Execute apenas software confiável. O Android fornece o kernel e controla processos em segundo plano. Não há boot systemd. Os testes reais cobrem um aparelho com API 35 e páginas de 4 KiB. Outras versões do Android, páginas de 16 KiB, sessões gráficas, GPU e áudio continuam sem validação. O perfil C# opcional usa Mono.
 
 ## Referência
 

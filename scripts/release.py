@@ -56,3 +56,23 @@ atomic(
     ),
 )
 subprocess.run(["sha256sum", "-c", "SHA256SUMS"], cwd=DIST, check=True)
+
+# The local image stays in dist/. Only the explicit source release set is public.
+public = DIST / "public"
+require(not public.is_symlink(), "Unexpected publication directory symlink")
+public.mkdir(mode=0o700, exist_ok=True)
+assets = (name, "packages.tsv", "THIRD_PARTY.tsv", "REVISION", "RELEASE.md")
+require(
+    all(
+        p.name in (*assets, "SHA256SUMS") and p.is_file() and not p.is_symlink()
+        for p in public.iterdir()
+    ),
+    "Unexpected files in public staging area",
+)
+for filename in assets:
+    atomic(public / filename, (DIST / filename).read_bytes())
+atomic(
+    public / "SHA256SUMS",
+    "".join(f"{digest(public / f)}  {f}\n" for f in assets),
+)
+subprocess.run(["sha256sum", "-c", "SHA256SUMS"], cwd=public, check=True)

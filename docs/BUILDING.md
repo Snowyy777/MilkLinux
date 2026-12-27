@@ -2,7 +2,7 @@
 
 ## English
 
-Use a trusted source checkout on native aarch64 with Python 3.11+, curl, gpgv, GNU tar, gzip and a Termux-compatible PRoot supporting --kill-on-exit. Reserve 2 GiB or more before each stage. Never use a personal filesystem as a build input. Run the following from the project root. The last step needs a clean tracked checkout and regenerates local release metadata only.
+Use a trusted source checkout on native aarch64 with Python 3.11+, curl, gpgv, GNU tar, gzip and a Termux-compatible PRoot supporting --kill-on-exit. Reserve 2 GiB or more before each stage. For a new source installation, run only the builder and image check below, then ./milk install. The tests and release tools are for contributors. Never use a personal filesystem as a build input. Run the following from the project root. The last step needs a clean tracked checkout and regenerates local release metadata only.
 
 ```sh
 python3 -m builder.build
@@ -18,7 +18,7 @@ The tar has sorted entries, numeric owner 0, epoch timestamps and gzip without a
 
 ## Português
 
-Em ARM64 use Python 3.11+, curl, gpgv, GNU tar, gzip e PRoot com --kill-on-exit. Reserve pelo menos 2 GiB por etapa. Execute a sequência acima com checkout confiável e limpo. A construção usa pacotes oficiais verificados em .local/build. Nunca lê a instalação pessoal. O lock fixa versões, arquivos, resumos e assinaturas. Confira a impressão digital publicada pelo Arch Linux ARM em qualquer rotação. O banco é registrado pelo próprio Pacman após extração, com hooks isolados nessa etapa. Chaves locais de construção ficam fora da imagem. O instalador provisiona contas e chaves do dispositivo.
+Em ARM64 use Python 3.11+, curl, gpgv, GNU tar, gzip e PRoot com --kill-on-exit. Reserve pelo menos 2 GiB por etapa. Execute a sequência acima com checkout confiável e limpo. Para instalar, basta executar o construtor e a verificação da imagem acima, seguidos de ./milk install. Os testes e o empacotamento são para contribuidores. A construção usa pacotes oficiais verificados em .local/build. Nunca lê a instalação pessoal. O lock fixa versões, arquivos, resumos e assinaturas. Confira a impressão digital publicada pelo Arch Linux ARM em qualquer rotação. O banco é registrado pelo próprio Pacman após extração, com hooks isolados nessa etapa. Chaves locais de construção ficam fora da imagem. O instalador provisiona contas e chaves do dispositivo.
 
 O tar padroniza ordem, proprietário, horários e gzip. O build.json registra ferramentas. Não há confirmação de reprodução byte a byte. Compare duas construções independentes, inclusive caches de certificados e loader. Espelhos rolling podem remover pacotes. Preserve insumos verificados conforme suas licenças e revise mudanças no lock.
 
@@ -36,3 +36,5 @@ git diff -- builder/packages.lock.json
 ```
 
 This resolver selects candidates by name and virtual providers. Pacman must validate versions and conflicts. O resolvedor seleciona nomes e provedores. Pacman valida versões e conflitos.
+
+Release staging separates local dist/ outputs from dist/public/ source assets. The local checksum list covers a locally built image. Only the list under dist/public/ accompanies the source pre-release. A lista pública cobre apenas os arquivos publicados. Não envie o diretório dist/ inteiro.

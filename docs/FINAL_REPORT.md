@@ -1,6 +1,8 @@
 # MilkLinux v0.1.0-alpha · Relatório técnico / Technical report
 
-**Candidata local ARM64 em validação. Publicação bloqueada.** Não houve push, publicação, tag, reinstalação ou substituição da base privada. Os commits registram as etapas de trabalho. Um commit não certifica todos os critérios de uma fase.
+This report records the earlier local candidate. For current distribution terms see [release notes](RELEASE.md). Este relatório documenta a candidata local anterior. Consulte as [notas de lançamento](RELEASE.md) para a situação atual.
+
+**Registro histórico da validação local anterior à publicação.** Não houve push, publicação, tag, reinstalação ou substituição da base privada. Os commits registram as etapas de trabalho. Um commit não certifica todos os critérios de uma fase.
 
 ## Resultado no aparelho
 

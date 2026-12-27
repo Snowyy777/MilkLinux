@@ -12,7 +12,7 @@ jobs:
       - run: |
           python3 -m compileall -q cli core installer builder desktop scripts tests
           cc -Wall -Werror -fsyntax-only core/init.c
-          shellcheck branding/milk.sh desktop/session.sh
+          shellcheck branding/milk.sh desktop/session.sh scripts/termux-smoke.sh
           python3 -m unittest discover -s tests -v
           python3 scripts/stage-package.py
           bash -n dist/pkg/PKGBUILD
@@ -49,7 +49,13 @@ jobs:
       - run: python3 -m scripts.release
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: milk-arm64-candidate
-          path: dist/*
+          name: milk-source-preview
+          path: |
+            dist/public/*-source.tar.gz
+            dist/public/packages.tsv
+            dist/public/THIRD_PARTY.tsv
+            dist/public/REVISION
+            dist/public/RELEASE.md
+            dist/public/SHA256SUMS
           if-no-files-found: error
           retention-days: 7

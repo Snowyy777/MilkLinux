@@ -7,3 +7,20 @@ __pycache__/
 /*.tar.gz
 /*.tar.gz.part
 .ruff_cache/
+
+# Private runtime data and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.gpg
+*.kdbx
+/.ssh/
+/.gnupg/
+/.aws/
+/instances/
+*.log
+*.deb
+*.pkg.tar.*

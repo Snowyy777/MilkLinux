@@ -10,4 +10,4 @@
 3. Execute testes e ShellCheck. Registre API Android, arquitetura, tamanho de página e comandos reais. Identifique o que não testou.
 4. Confira git diff --cached antes de propor um PR. Não inclua credenciais nem rootfs. Use SECURITY.md para vulnerabilidades.
 
-New original contributions are intended for the project MIT license. Preserve notices on third-party code. Contribuições originais seguem a licença MIT proposta. Preserve avisos de terceiros.
+New original contributions use the project MIT license. Preserve notices on third-party code. Contribuições originais seguem a licença MIT. Preserve avisos de terceiros.

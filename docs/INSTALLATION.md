@@ -1,6 +1,18 @@
 # Installation / Instalação
 
-## Termux
+## First install / Primeira instalação
+
+Build the image locally from the source release. The public assets do not include a prebuilt filesystem. Use a new private Termux directory with at least 3 GiB free recommended. Para a primeira instalação, construa a imagem localmente. Use uma pasta privada do Termux. Recomendamos pelo menos 3 GiB livres.
+
+```sh
+pkg install git python proot curl gpgv tar gzip
+git clone --branch v0.1.0-alpha https://github.com/Snowyy777/MilkLinux.git
+cd MilkLinux
+python3 -m builder.build && python3 -m scripts.check_image && ./milk install
+./milk login --name full
+```
+
+## Existing local build / Imagem local já construída
 
 ```sh
 ./milk install
@@ -35,7 +47,7 @@ On a new device, ensure Python 3.11+, PRoot, curl, gpgv and GNU tar are availabl
 ```sh
 uname -m
 df -h .
-pkg install python proot curl gnupg tar
+pkg install python proot curl gpgv tar gzip
 command -v gpgv
 ```
 
