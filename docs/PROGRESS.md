@@ -215,3 +215,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - 3d94abc adicionou o Doctor. core/{accounts,files,runtime,services,session}.py, desktop/__init__.py, installer/{archive,catalog,lifecycle}.py e docs/SECURITY.md. Rejeição de links em marcadores e arquivos, cópia transitória de recursos gráficos, limite de metadados assinados, recuperação de download completo interrompido e globbing curl desligado. 36 testes passaram. Nova consulta ao feed de avisos Arch encontrou os mesmos seis grupos de docs/AUDIT.md. Lock de pacotes inalterado. Nenhuma alegação de imunidade.
 - Próxima ação: testes automatizados de rede, espaço, canais, relatórios, serviços, CLI, integração gráfica e instalação.
+
+## 24 · Testes
+
+- ffbdc62 reforçou caminhos. tests/test_resilience.py e tests/x11_smoke.py. 47 testes passaram no Termux, Ruff e ShellCheck passaram. Novos casos simulam interrupção, falha de rede, arquivo parcial, falta de espaço, privacidade, subprocessos, edições, modo offline e CLI. A sonda manual que originou o verificador X11 foi repetida após a proteção de caminhos. .local/xsession-secure.log confirmou EWMH e saída zero. A versão automatizada exige display livre e instalação de teste.
+- Próxima ação: CI sem upload, cobertura, SBOM e teste de pacote.
