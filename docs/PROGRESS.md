@@ -206,3 +206,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 21 · Arquiteturas
 
 - docs/COMPATIBILITY.md separa ARM64 nativo, pré-requisitos ARMv7/x86_64 e Box64 experimental não testado. Nenhum desvio da barreira de arquitetura. Próxima ação: ampliar doctor com relatórios sem identificadores e testes por subsistema.
+
+## 22 · Doctor
+
+- e2b3fe6 e ff4d62c documentaram compatibilidade. core/health.py e cli/main.py implementam --quick, --full, --scope, --report e --fix-dns explícito com cópia anterior. A saída compartilhável usa rótulos fixos e não contém argv, caminhos ou dados de contas. Teste real na full retornou 25 OK, quatro opcionais, zero falhas. 36 testes passaram. Próxima ação: endurecer validações, revisar avisos de segurança e ampliar regressões.

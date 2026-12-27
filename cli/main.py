@@ -109,7 +109,15 @@ def parser(session_only=False):
 
     command("link").add_argument("--bin", type=Path)
     command("auto-update").add_argument("policy", choices=("off", "daily", "status"))
-    command("doctor").add_argument("--network", action="store_true")
+    from core.health import SCOPES
+
+    sub = command("doctor")
+    sub.add_argument("--network", action="store_true")
+    modes = sub.add_mutually_exclusive_group()
+    for flag in ("quick", "full", "fix-dns"):
+        modes.add_argument("--" + flag, action="store_true")
+    sub.add_argument("--scope", choices=SCOPES)
+    sub.add_argument("--report", action="store_true")
     sub = command("user")
     sub.add_argument(
         "action", choices=["add", "remove", "passwd", "groups", "list", "default", "sudo", "unsudo"]
@@ -263,6 +271,8 @@ def main():
         read_only = True
     if cmd == "benchmark":
         read_only = True
+    if cmd == "doctor" and a.fix_dns:
+        read_only = False
     with lock(not read_only, state=target.state):
         if cmd == "auto-update":
             if a.policy != "status":
@@ -270,6 +280,11 @@ def main():
                 atomic(pref, a.policy)
             return print(pref.read_text().strip() if pref.is_file() else "off")
         if cmd == "doctor":
+            if a.quick or a.full or a.scope or a.report or a.fix_dns:
+                from core.health import repair, report
+
+                require(not a.network, "Use --network separately from shareable checks")
+                return repair(target) if a.fix_dns else report(target, a)
             from core.doctor import doctor
 
             return doctor(a.network, root=root, config_path=target.config)
