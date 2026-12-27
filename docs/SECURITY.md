@@ -17,3 +17,18 @@ Use `milk doctor --full --report` for predefined check statuses. Inspect any oth
 Use apenas os resultados fixos de `milk doctor --full --report` para compartilhar diagnósticos após revisão. Outros comandos podem incluir contas, rede ou caminhos. A permissão RUN_COMMAND é ampla. Revise o aplicativo antes de conceder acesso. A pasta montada no Android permite escrita e os clientes X11 podem observar outras janelas. A porta local não autentica clientes. As cópias completas contêm dados privados, hashes de senha e chaves. Proteja o armazenamento. SHA-256 local detecta alterações acidentais e não substitui uma assinatura independente.
 
 The Arch advisory feed matched the same six advisory groups as the previous version review. The package lock is unchanged. This name-based check cannot rule out additional issues. O rastreio por nome não substitui auditoria de versões nem cobre todos os pacotes opcionais.
+
+### 0.2.0-alpha.1 · Lock review / Triagem por versão
+
+The [Arch feed](https://security.archlinux.org/all.json) returned six open groups by package name. We compared the locked versions to the CNA records linked below. These versions fall outside the listed affected ranges for those nine CVEs. This is a version comparison only. Check ARM packaging changes separately and repeat on each lock or advisory update.
+
+O feed do Arch retornou seis grupos por nome. As versões fixadas ficam fora dos intervalos afetados indicados nos nove registros consultados. Essa comparação não abrange alterações específicas dos pacotes ARM ou falhas sem avisos. Repita a análise após mudanças de versões ou alertas.
+
+| Group / Grupo | Lock | CNA record / Registro |
+|---|---|---|
+|AVG-2885|coreutils 9.12-3|[CVE-2025-5278](https://www.cve.org/CVERecord?id=CVE-2025-5278)|
+|AVG-2898|libxml2 2.15.4-1|[6170](https://www.cve.org/CVERecord?id=CVE-2025-6170), [49796](https://www.cve.org/CVERecord?id=CVE-2025-49796), [49795](https://www.cve.org/CVERecord?id=CVE-2025-49795), [49794](https://www.cve.org/CVERecord?id=CVE-2025-49794)|
+|AVG-2765|openssl 4.1.1-1|[CVE-2022-2068](https://www.cve.org/CVERecord?id=CVE-2022-2068)|
+|AVG-2882|openssl 4.1.1-1|[CVE-2025-4575](https://www.cve.org/CVERecord?id=CVE-2025-4575)|
+|AVG-2901|pam 1.7.4-1|[CVE-2025-6020](https://www.cve.org/CVERecord?id=CVE-2025-6020)|
+|AVG-2893|systemd 263-1|[CVE-2025-4598](https://www.cve.org/CVERecord?id=CVE-2025-4598)|

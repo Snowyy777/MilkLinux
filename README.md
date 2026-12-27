@@ -1,6 +1,6 @@
 # MilkLinux
 
-**Development branch** · [New installation and workflows](docs/NEXT.md) · [Commands](docs/COMMANDS.md) · [Android integration](docs/BRIDGE.md) · [Test matrix](docs/COMPATIBILITY.md)
+**Development branch · 0.2.0-alpha.1** · [Candidate notes](docs/RELEASE.md) · [New installation and workflows](docs/NEXT.md) · [Commands](docs/COMMANDS.md) · [Android integration](docs/BRIDGE.md) · [Test matrix](docs/COMPATIBILITY.md)
 
 The installation below uses the published tag. The newer branch adds a Tk control center, Pacman Store, editions, explicit service management and tested Openbox startup. Other desktops and physical input need device testing.
 
@@ -47,6 +47,6 @@ Local login selects a simulated identity without a password. PRoot shares the Te
 - [Installation](docs/INSTALLATION.md) · [Commands](docs/COMMANDS.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [FAQ](docs/FAQ.md)
 - [Development](docs/DEVELOPMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Compatibility](docs/COMPATIBILITY.md)
 - [Building](docs/BUILDING.md) · [Packaging](docs/PACKAGING.md) · [Security](docs/SECURITY.md) · [Roadmap](docs/ROADMAP.md)
-- [Contribute](CONTRIBUTING.md) by testing in a disposable checkout and sharing redacted diagnostics. See the [release notes](docs/RELEASE.md) and [status](docs/PROGRESS.md).
+- [Contribute](CONTRIBUTING.md) by testing in a disposable checkout and sharing redacted diagnostics. See the [release notes](docs/RELEASE-0.1.md) and [status](docs/PROGRESS.md).
 
 Original MilkLinux code and artwork use the [MIT license](LICENSE). Upstream software retains its licenses. Credits to [Arch Linux ARM](https://archlinuxarm.org/), [Termux](https://github.com/termux/termux-app), [PRoot](https://github.com/termux/proot), [Termux:X11](https://github.com/termux/termux-x11), GNU and the Linux community. This repository does not contain a personal rootfs.

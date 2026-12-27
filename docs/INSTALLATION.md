@@ -1,6 +1,20 @@
 # Installation / Instalação
 
-## First install / Primeira instalação
+## Development branch / Em desenvolvimento
+
+On native ARM64 use private Termux storage. We recommend 3 GiB free. The installer builds locally when necessary. Use a different name to test alongside a previous checkout's installation. No existing guest is migrated. Read [the guide](NEXT.md) for offline use and updates.
+
+No Termux ARM64 nativo use armazenamento privado. Recomendamos 3 GiB livres. A construção local é automática quando necessária. Use outro nome para testar junto de uma instalação anterior. Não há migração automática. Consulte [o guia](NEXT.md) para instalação offline e atualização.
+
+```sh
+pkg install git python proot curl gpgv tar gzip
+git clone https://github.com/Snowyy777/MilkLinux.git
+cd MilkLinux
+./milk install
+./milk login --name full
+```
+
+## Published tag / Tag publicada v0.1.0-alpha
 
 Build the image locally from the source release. The public assets do not include a prebuilt filesystem. Use a new private Termux directory with at least 3 GiB free recommended. Para a primeira instalação, construa a imagem localmente. Use uma pasta privada do Termux. Recomendamos pelo menos 3 GiB livres.
 
@@ -12,7 +26,7 @@ python3 -m builder.build && python3 -m scripts.check_image && ./milk install
 ./milk login --name full
 ```
 
-## Existing local build / Imagem local já construída
+### Local v0.1.0-alpha image / Imagem local v0.1.0-alpha
 
 ```sh
 ./milk install

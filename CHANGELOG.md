@@ -1,5 +1,13 @@
 # Changelog / Alterações
 
+## 0.2.0-alpha.1 · Unreleased / Não publicada
+
+- Build automatically on first installation, retain installed versions and support offline local images. Construção automática inicial, preservação de versões e instalação offline com imagem local.
+- Add CLI diagnostics, completions, editions, local extensions, services, development templates, configuration snapshots and Android integrations. Novos diagnósticos, autocompletar, edições, extensões locais, serviços, templates, snapshots e integração Android.
+- Add optional desktops, Tk Control Center, Pacman Store, audio and graphics probes. Desktops opcionais, central Tk, loja Pacman e testes de áudio e gráficos.
+- Stage a private SBOM and source candidate. Test signed package updates in CI. Preparação privada de SBOM e fontes, com atualização de pacotes assinados testada em CI.
+- See [candidate notes](docs/RELEASE.md) and [device tests](docs/COMPATIBILITY.md). Consulte as notas e a matriz de testes antes de instalar.
+
 ## v0.1.0-alpha · Source pre-release / Pré-release de código-fonte
 
 ### English

@@ -1,6 +1,6 @@
 # MilkLinux
 
-**Versão em desenvolvimento** · [Instalação e uso](docs/NEXT.md) · [Comandos](docs/COMMANDS.md) · [Integração Android](docs/BRIDGE.md) · [Matriz de testes](docs/COMPATIBILITY.md)
+**Versão em desenvolvimento · 0.2.0-alpha.1** · [Notas da candidata](docs/RELEASE.md) · [Instalação e uso](docs/NEXT.md) · [Comandos](docs/COMMANDS.md) · [Integração Android](docs/BRIDGE.md) · [Matriz de testes](docs/COMPATIBILITY.md)
 
 A instalação abaixo usa a tag pública. O desenvolvimento inclui central Tk, Store integrada ao Pacman, edições, supervisor de serviços e inicialização Openbox testada. Outros desktops e entrada física aguardam testes.
 
@@ -47,6 +47,6 @@ O login local seleciona uma identidade simulada sem senha. O PRoot compartilha o
 - [Instalação](docs/INSTALLATION.md) · [Comandos](docs/COMMANDS.md) · [Diagnóstico](docs/TROUBLESHOOTING.md) · [Perguntas](docs/FAQ.md)
 - [Desenvolvimento](docs/DEVELOPMENT.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Compatibilidade](docs/COMPATIBILITY.md)
 - [Construção](docs/BUILDING.md) · [Pacotes](docs/PACKAGING.md) · [Segurança](docs/SECURITY.md) · [Roteiro](docs/ROADMAP.md)
-- [Contribua](CONTRIBUTING.md) testando em uma árvore descartável e enviando diagnósticos sem dados pessoais. Consulte as [notas](docs/RELEASE.md) e o [progresso](docs/PROGRESS.md).
+- [Contribua](CONTRIBUTING.md) testando em uma árvore descartável e enviando diagnósticos sem dados pessoais. Consulte as [notas](docs/RELEASE-0.1.md) e o [progresso](docs/PROGRESS.md).
 
 Código e arte originais sob [MIT](LICENSE). As demais licenças são preservadas. Créditos ao [Arch Linux ARM](https://archlinuxarm.org/), [Termux](https://github.com/termux/termux-app), [PRoot](https://github.com/termux/proot), [Termux:X11](https://github.com/termux/termux-x11), GNU e comunidade Linux. O Git não inclui a árvore pessoal.

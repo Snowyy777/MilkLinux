@@ -37,4 +37,15 @@ git diff -- builder/packages.lock.json
 
 This resolver selects candidates by name and virtual providers. Pacman must validate versions and conflicts. O resolvedor seleciona nomes e provedores. Pacman valida versões e conflitos.
 
-Release staging separates local dist/ outputs from dist/public/ source assets. The local checksum list covers a locally built image. Only the list under dist/public/ accompanies the source pre-release. A lista pública cobre apenas os arquivos publicados. Não envie o diretório dist/ inteiro.
+## Candidate / Candidata
+
+After the image checks, use a clean commit. Após verificar a imagem, use um commit sem alterações locais.
+
+```sh
+python3 -m scripts.release
+python3 -m scripts.validate_release
+(cd dist && sha256sum -c SHA256SUMS)
+(cd dist/candidates/0.2.0-alpha.1 && sha256sum -c SHA256SUMS)
+```
+
+The local manifest covers the image. The separate candidate directory contains only source and metadata. See [source review](REDISTRIBUTION.md). Keep dist/ private. O manifesto local inclui a imagem. A candidata separada contém apenas fontes e metadados. Mantenha dist/ privado.

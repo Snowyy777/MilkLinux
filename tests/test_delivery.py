@@ -77,3 +77,25 @@ class Delivery(unittest.TestCase):
                 [str(directory / "milk"), "version"], cwd=directory, text=True
             )
             self.assertEqual(version.strip(), VERSION)
+
+    def test_exact_artifact_inventory(self):
+        from installer.archive import digest
+        from scripts.validate_release import verify_files
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            item = folder / "source"
+            item.write_bytes(b"fixture")
+            manifest = folder / "SHA256SUMS"
+            row = f"{digest(item)}  source\n"
+            manifest.write_text(row)
+            verify_files(folder, {"source"})
+            for bad in ("", row * 2, row.replace("source", "../source"), row + "extra\n"):
+                manifest.write_text(bad)
+                with self.assertRaises(ValueError):
+                    verify_files(folder, {"source"})
+            manifest.write_text(row)
+            item.rename(folder / "payload")
+            item.symlink_to("payload")
+            with self.assertRaises(ValueError):
+                verify_files(folder, {"source"})

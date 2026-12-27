@@ -1,38 +1,35 @@
-# MilkLinux v0.1.0-alpha
+# MilkLinux 0.2.0-alpha.1 · Unreleased / Não publicada
 
-**ARM64 source pre-release for Termux.** Build the rootfs on your device from 114 individually verified Arch Linux ARM packages. The prebuilt image is withheld pending [redistribution review](https://github.com/Snowyy777/MilkLinux/blob/main/docs/REDISTRIBUTION.md). The project has not signed these assets. SHA256SUMS covers the five attached source and metadata files, excluding GitHub-generated archives.
+**English** · A candidate for native ARM64 Termux. The minor version reflects new management interfaces, editions and installation workflows. The [published tag](RELEASE-0.1.md) remains available. The project does not host a binary image or a public catalog of signed channels.
 
-**Pré-release de código-fonte ARM64 para Termux.** A imagem é construída no aparelho com 114 pacotes verificados individualmente. A distribuição do rootfs segue pendente da [revisão de licenças](https://github.com/Snowyy777/MilkLinux/blob/main/docs/REDISTRIBUTION.md). Os arquivos não possuem assinatura do projeto. SHA256SUMS cobre os cinco anexos de fontes e metadados, excluindo os arquivos gerados pelo GitHub.
+**Português** · Candidata para Termux ARM64 nativo. As novas interfaces de gerenciamento, edições e instalação motivam o avanço de versão menor. A [tag publicada](RELEASE-0.1.md) continua disponível. O projeto não hospeda imagem binária nem catálogo público de canais assinados.
 
-## Install / Instalar
+## First use / Primeiro uso
 
-Use native ARM64 Termux and private storage. At least 3 GiB free recommended. Use Termux ARM64 nativo e armazenamento privado. Recomendamos pelo menos 3 GiB livres.
+Use a fresh checkout in private Termux storage with at least 3 GiB free recommended. Em uma pasta nova no armazenamento privado do Termux, recomendamos pelo menos 3 GiB livres.
 
 ```sh
 pkg install git python proot curl gpgv tar gzip
-git clone --branch v0.1.0-alpha https://github.com/Snowyy777/MilkLinux.git
+git clone https://github.com/Snowyy777/MilkLinux.git
 cd MilkLinux
-python3 -m builder.build && python3 -m scripts.check_image && ./milk install
+./milk install
 ./milk login --name full
 ```
 
-Run `./milk list` in Termux to see named installations. Use `milk logout` inside Bash. The installer preserves the original tree. For another installation, use `./milk install --name lab --user dev`. Local builds create their own dist/SHA256SUMS.
+The installer selects the matching local image or builds one from signed packages. A rolling mirror may retire a pinned version. A repeat invocation keeps existing installations. To evaluate a second guest, use a fresh name in both commands. See [installation and migration](NEXT.md).
 
-Use `./milk list` no Termux para consultar as instâncias e `milk logout` no Bash para sair. A árvore original é preservada. Para criar outra instância, use `./milk install --name lab --user dev`. A construção gera seu próprio dist/SHA256SUMS.
+O instalador escolhe a imagem local correspondente ou a constrói com pacotes assinados. Um mirror pode retirar versões fixadas. Repetir o comando preserva as instalações. Para testar um segundo ambiente, use um nome novo nos dois comandos. Veja [instalação e migração](NEXT.md).
 
-## Limitations / Limitações
+## Changes and limits / Mudanças e limites
 
-PRoot uses the Android kernel and shares the Termux UID. It is not a security boundary. Local login selects a simulated identity without checking a password. No systemd boot. One API 35 device with 4 KiB pages was tested. Graphics, audio, GPU, other page sizes and most optional toolchains are unverified. Rolling mirrors may retire pinned packages. Never bypass signature checks.
+- CLI and graphical controls share operations for profiles, Store, services and diagnostics. The Tk interface needs a working display. A central Tk usa as operações da CLI e exige um servidor gráfico.
+- Seven editions share one base. Configuration snapshots cover host settings. Full exports contain private data. As sete edições usam uma base. Snapshots cobrem ajustes do host. Exportações completas contêm dados privados.
+- Openbox started on one Termux:X11 setup. Software OpenGL and silent PCM were tested. See [compatibility](COMPATIBILITY.md) before selecting other desktops, GPU or audio options. Openbox iniciou em uma configuração. Os testes cobriram OpenGL por software e PCM silencioso.
+- Android Manager builds in CI. Installation and interaction on a device remain unverified. O Manager compilou em CI e aguarda teste no aparelho.
+- PRoot shares Android's application permissions. It provides no strong security isolation. O PRoot compartilha as permissões do aplicativo e não oferece isolamento forte.
 
-O PRoot compartilha o UID do Termux e o kernel Android. Não oferece isolamento de segurança. O login seleciona identidade simulada sem autenticar senha. Sem boot systemd. Testes em um aparelho API 35 com páginas de 4 KiB. Gráficos, áudio, GPU, outros tamanhos de página e a maioria dos compiladores opcionais ainda precisam de validação. Espelhos podem retirar versões antigas. Preserve a verificação de assinaturas.
+## Staging / Preparação
 
-## Assets / Anexos
+The private source candidate contains a source archive, revision, package manifest, license inventory, CycloneDX SBOM and these notes. SHA256SUMS covers those six files. The local image has a separate manifest. Production signing, complete corresponding sources and [redistribution review](REDISTRIBUTION.md) are pending.
 
-| File | Contents / Conteúdo |
-|---|---|
-| milklinux-0.1.0-alpha-source.tar.gz | Source, recipes, guides and tests / fontes, receitas, guias e testes |
-| packages.tsv | Locked binary package versions and hashes / versões e resumos dos pacotes |
-| THIRD_PARTY.tsv | Declared licenses and upstream URLs / licenças declaradas e URLs |
-| REVISION | Exact Git commit / commit exato |
-| RELEASE.md | These notes / estas notas |
-| SHA256SUMS | Integrity checks / verificação de integridade |
+A candidata privada contém código-fonte, revisão, manifesto de pacotes, inventário de licenças, SBOM CycloneDX e estas notas. SHA256SUMS cobre os seis arquivos. A imagem local tem manifesto separado. Faltam assinatura de produção, fontes correspondentes completas e revisão de redistribuição.
