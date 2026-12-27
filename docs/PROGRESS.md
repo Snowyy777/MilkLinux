@@ -51,3 +51,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 9–10 · Reteste no dispositivo antes da documentação
 - docs/AUDIT.md, docs/PERFORMANCE.md, tests/{image_smoke,password_probe}.py, profiles/index.json e core/development.py. Segunda instalação passou. Senha em PTY verificada separadamente em conta descartável. -Qk passou com 115 pacotes. Mono substituiu dotnet-sdk indisponível. -Si confirmou todos os pacotes declarados.
 - Base pessoal agora com UTF-8, fusos e ferramentas useradd/usermod/userdel ausentes, sem substituir arquivos. UID e logout com TTY passaram. Próximo: concluir manuais bilíngues, repetir smoke integrado e preparar candidata.
+
+## 11 · Documentação bilíngue
+- README.md, README.pt-BR.md, LICENSE, CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md, CHANGELOG.md e docs/{INSTALLATION,COMMANDS,DEVELOPMENT,COMPATIBILITY,TROUBLESHOOTING,BUILDING,PACKAGING,SECURITY,FAQ}.md.
+- MIT proposta só para material original. Receita local preparada e bash -n passou. makepkg ainda não executado. Próximo: templates, comunicação e processo público. Teste integrado em .local/final-smoke.log.
