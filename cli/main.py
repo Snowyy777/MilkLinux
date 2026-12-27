@@ -29,6 +29,11 @@ def parser():
     sub = subs.add_parser('profile')
     sub.add_argument('action', choices=['list','show','apply'], default='list', nargs='?')
     sub.add_argument('name',nargs='?')
+    for cmd in ('keys','history','update'):
+        subs.add_parser(cmd)
+    sub = subs.add_parser('upgrade')
+    sub.add_argument('--resume',action='store_true')
+    sub.add_argument('--overlay',action='store_true')
     from installer.lifecycle import register
     register(subs)
     return p
@@ -50,6 +55,19 @@ def main():
         if cmd == 'doctor':
             return doctor(a.network)
         cfg = config.read()
+        if cmd in ('update','upgrade','keys','history'):
+            from core.packages import update, refresh, keys
+            if cmd == 'keys':
+                return keys(ROOT,cfg)
+            if cmd == 'history':
+                for path in sorted(inside(ROOT,'var/lib/milk').glob('*/completed.json')):
+                    print(path.parent.name,path.read_text().strip())
+                return
+            if cmd == 'upgrade' and a.overlay:
+                require(not a.resume, 'Choose one operation')
+                refresh(ROOT)
+                return config.save(cfg)
+            return update(ROOT,cfg,resume=cmd=='upgrade' and a.resume)
         if cmd in ("install","restore","uninstall","backup","clean"):
             from installer.lifecycle import lifecycle
             return lifecycle(a,cfg)

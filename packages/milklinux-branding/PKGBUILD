@@ -1,0 +1,13 @@
+# Local staging recipe. Run scripts/stage-package.py in a clean checkout first.
+pkgname=milklinux-branding
+pkgver=0.1.0alpha
+pkgrel=1
+pkgdesc='MilkLinux monochrome identity assets'
+arch=('any')
+license=('MIT')
+depends=('bash')
+source=(logo.txt motd milk.sh fastfetch.jsonc LICENSE)
+package() {
+    install -Dm644 logo.txt motd milk.sh fastfetch.jsonc -t "$pkgdir/usr/share/milklinux-branding/"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

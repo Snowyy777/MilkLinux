@@ -23,3 +23,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 4 · Construção em validação
 - builder/* e installer/*, cli/main.py. 114 pacotes (107 MiB de cache) obtidos de fl.us por HTTPS, validados por SHA-256 e gpgv com fingerprint oficial. Core/extra consultados separadamente. Chave ASCII verificada antes de converter para gpgv. .local/stage é área de teste limpa, .local/build.log registra execução. Tentativa de install com arquivo inexistente recusada antes da leitura pela presença do rootfs.
 - Imagem só aceita após bootstrap e teste de instalação. Próximo: implementar transações Pacman e resolver eventuais erros de bootstrap.
+
+## 5 · Transações implementadas, validação pendente
+- core/packages.py, cli/main.py, packages/milklinux-branding/PKGBUILD, scripts/stage-package.py. Atualização integral -Syu, trava e retomada explícita, registros e cópias de configurações pequenas. Overlay lê checkout confiável, sem baixar código. Repositório próprio desligado.
+- milk update recusou corretamente ausência do Pacman. O estágio ainda extrai pacotes. Próximo: assistente e perfis de desenvolvimento.
