@@ -51,6 +51,9 @@ def parser(session_only=False):
     sub = command("gpu")
     sub.add_argument("action", choices=["info", "check", "set", "bench", "vulkan"])
     sub.add_argument("backend", choices=list(BACKENDS), nargs="?")
+    sub = command("audio")
+    sub.add_argument("action", choices=["devices", "test", "volume", "select", "play"])
+    sub.add_argument("value", nargs="?")
     command("control")
     from core.store import ACTIONS
 
@@ -196,6 +199,8 @@ def main():
         read_only = True
     if cmd in ("store", "package") and a.action not in ("install", "remove", "update"):
         read_only = True
+    if cmd == "audio":
+        read_only = True
     with lock(not read_only, state=target.state):
         if cmd == "auto-update":
             if a.policy != "status":
@@ -263,6 +268,10 @@ def main():
             from core.accounts import handle
 
             return handle(target, cfg, a)
+        if cmd == "audio":
+            from desktop.audio import audio
+
+            return audio(target, cfg, a)
         if cmd == "gpu":
             from desktop.gpu import gpu
 

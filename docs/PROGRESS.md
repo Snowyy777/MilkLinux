@@ -142,3 +142,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - 5c6f7a2 integrou a Store. desktop/gpu.py, desktop/__init__.py, cli/main.py e profiles/index.json adicionam sondas e seleção Mesa com fallback. No Exynos 850, mesa-utils em laboratório confirmou llvmpipe (LLVM 23.1.7, 128 bits). glxgears no X11 deu 161,492 e 202,903 FPS em duas janelas de 5 s (.local/gpu-bench.log). Software, sem medida de jogos ou taxa do painel físico. O driver emitiu aviso sobre arquivo de parâmetros Mali inacessível. Sem Turnip, sem acesso privilegiado. VirGL, Zink e Vulkan sem validação.
 - 26 testes passaram. Próxima ação: testar servidor PulseAudio privado com saída Android, sem fonte de microfone ou porta TCP.
+
+## 09 · Áudio
+
+- d802ac6 adicionou os diagnósticos Mesa. desktop/audio.py, desktop/__init__.py, profiles/index.json e cli/main.py usam PulseAudio por socket privado e cookie privado por instalação, sem TCP ou módulo de entrada. A configuração pulse da sessão abre o servidor quando necessário. mpv é opcional.
+- .local/audio-test.log registrou AAudio_sink estéreo 48 kHz e aceitação de PCM silencioso, com avisos D-Bus. Não se aferiu som audível, microfone, vídeo ou PipeWire. Ruff, ShellCheck e 26 testes passaram. Próxima ação: ampliar toolchains e templates, sem instalar conjuntos completos.

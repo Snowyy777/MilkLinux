@@ -284,5 +284,12 @@
       "vulkan-icd-loader"
     ],
     "env": {}
+  },
+  "multimedia": {
+    "packages": [
+      "mpv",
+      "libpulse"
+    ],
+    "env": {}
   }
 }

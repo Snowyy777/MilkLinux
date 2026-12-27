@@ -94,11 +94,6 @@ def desktop(cfg, a, *, target):
 
     env.update({"MILK_" + k.upper(): v for k, v in read(state).items()})
     binds = [str(BASE / "desktop") + ":/opt/milk-desktop"]
-    if cfg["audio"] == "pulse":
-        pulse = Path(os.environ.get("TMPDIR", "/tmp")) / "milk-pulse"
-        require(pulse.is_socket(), "Provide an authorized PulseAudio socket in $TMPDIR/milk-pulse")
-        binds.append(str(pulse) + ":/tmp/milk-pulse")
-        env["PULSE_SERVER"] = "unix:/tmp/milk-pulse"
     if mode == "check":
         with xserver(display, cfg["dpi"], False) as folder:
             return launch(
@@ -123,6 +118,12 @@ def desktop(cfg, a, *, target):
 
             try:
                 with ExitStack() as stack:
+                    if cfg["audio"] == "pulse":
+                        from desktop.audio import output
+
+                        sockets, variables = stack.enter_context(output(state))
+                        binds.extend(sockets)
+                        env.update(variables)
                     if a.backend == "x11":
                         folder = stack.enter_context(xserver(display, cfg["dpi"], True, log))
                         binds.append(str(folder) + ":/tmp/.X11-unix")
