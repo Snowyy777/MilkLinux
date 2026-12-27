@@ -151,6 +151,8 @@ def launch(root, cfg, args, *, user=None, binds=(), extra=None, **options):
     # loader settings before handing control to a guest program.
     script = 'unset LD_LIBRARY_PATH PROOT_LOADER PROOT_TMP_DIR; exec -- "$@"'
     argv += ["/bin/bash", "--noprofile", "--norc", "-c", script, "milk", *args]
+    if options.pop("spawn", False):
+        return subprocess.Popen(argv, env=env, **options)
     state = options.pop("session_state", None)
     if state is not None:
         from core.session import foreground

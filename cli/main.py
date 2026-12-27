@@ -71,7 +71,12 @@ def parser(session_only=False):
     sub = command("profile")
     sub.add_argument("action", choices=["list", "show", "apply"], default="list", nargs="?")
     sub.add_argument("name", nargs="?")
-    command("desktop").add_argument("mode", choices=["check", "openbox", "xfce", "lxqt"])
+    from desktop import MODES
+
+    sub = command("desktop")
+    sub.add_argument("mode", choices=["install", "check", "logs", "stop", "password", *MODES])
+    sub.add_argument("environment", nargs="?", default="openbox", choices=list(MODES))
+    sub.add_argument("--backend", choices=["x11", "vnc"], default="x11")
     sub = command("dev")
     sub.add_argument("profile")
     sub.add_argument("--apply", action="store_true")
@@ -161,6 +166,8 @@ def main():
     read_only = cmd in ("run", "login", "shell", "doctor", "info") or (
         cmd in ("profile", "config", "user", "group") and a.action in ("show", "list")
     )
+    if cmd == "desktop" and a.mode not in ("install", "password"):
+        read_only = True
     with lock(not read_only, state=target.state):
         if cmd == "auto-update":
             if a.policy != "status":
@@ -227,7 +234,7 @@ def main():
         if cmd == "desktop":
             from desktop import desktop
 
-            return desktop(cfg, a.mode, root=root)
+            return desktop(cfg, a, target=target)
         if cmd == "dev":
             from core.development import setup
 

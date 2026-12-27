@@ -117,3 +117,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - 78490f8 adicionou controles de contas. Instalação offline em diretório temporário concluída. .local/lab-check.log confirma PTY, duas entradas de senha, retorno zero sem erro de auditoria, grupo, conta padrão, home 700 UID 1001 e remoção. Erro anterior não reproduzido. PAM intacto. /etc/sudoers atual passou visudo -cf. core/accounts.py requer hash de senha e valida novas regras via visudo. core/{runtime,session}.py e cli/main.py acompanham sessões por trava e encaminham sinais. 26 testes passaram.
 - Próxima ação: instalar apenas Openbox e utilitários de teste na árvore temporária indicada por .local/next-lab. Validar o servidor X11 e o controle de sessão. Sem alterações nas instâncias pessoais. systemd como PID 1 permanece indisponível.
+
+## 04 · Desktop (validação parcial em Android)
+
+- 9d7601c antecede desktop/{__init__.py,session.sh}, profiles/index.json, core/runtime.py e cli/main.py. Sessões com logs e encerramento coordenado, instalação modular, modos MATE, IceWM, Fluxbox e i3 adicionais, VNC local com senha. KDE não qualificado. Nenhum ambiente extra instalado em instâncias pessoais.
+- Em laboratório descartável: Pacman instalou Openbox com 66 pacotes, -Dk passou. .local/xsession.log registra Termux:X11, xdpyinfo 1280x1024, identificação Openbox por _NET_SUPPORTING_WM_CHECK e _NET_WM_NAME, encerramento 0. Warnings de fonte e autostart Python. 26 testes passaram. VNC, demais sessões e interação física pendentes. Próxima ação: resolver fonte e autostart, aplicar tema e repetir a sonda.

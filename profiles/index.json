@@ -175,5 +175,59 @@
       "libpulse"
     ],
     "env": {}
+  },
+  "mate": {
+    "packages": [
+      "mate-session-manager",
+      "marco",
+      "mate-panel",
+      "caja",
+      "xorg-xrandr",
+      "xorg-xdpyinfo",
+      "dbus",
+      "xterm",
+      "xorg-xauth"
+    ],
+    "env": {}
+  },
+  "icewm": {
+    "packages": [
+      "icewm",
+      "xorg-xrandr",
+      "xorg-xdpyinfo",
+      "dbus",
+      "xterm",
+      "xorg-xauth"
+    ],
+    "env": {}
+  },
+  "fluxbox": {
+    "packages": [
+      "fluxbox",
+      "xorg-xrandr",
+      "xorg-xdpyinfo",
+      "dbus",
+      "xterm",
+      "xorg-xauth"
+    ],
+    "env": {}
+  },
+  "i3": {
+    "packages": [
+      "i3-wm",
+      "dmenu",
+      "xorg-xrandr",
+      "xorg-xdpyinfo",
+      "dbus",
+      "xterm",
+      "xorg-xauth"
+    ],
+    "env": {}
+  },
+  "vnc": {
+    "packages": [
+      "tigervnc"
+    ],
+    "env": {}
   }
 }
