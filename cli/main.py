@@ -41,6 +41,10 @@ def parser(session_only=False):
             sub.add_argument("args", nargs=argparse.REMAINDER)
     if session_only:
         return p
+    from pathlib import Path
+
+    command("link").add_argument("--bin", type=Path)
+    command("auto-update").add_argument("policy", choices=("off", "daily", "status"))
     command("doctor").add_argument("--network", action="store_true")
     sub = command("user")
     sub.add_argument("action", choices=["add", "remove", "passwd", "groups"])
@@ -80,6 +84,21 @@ def main():
         return instances.list_instances()
     if cmd == "logout":
         raise ValueError("Use exit or Ctrl-D in the guest. Milk does not kill unrelated sessions.")
+    if cmd == "link":
+        from installer.catalog import link
+
+        return link(a.bin)
+    if cmd == "install":
+        if a.interactive:
+            require(sys.stdin.isatty(), "Interactive mode needs a terminal")
+            a.instance = input(f"Instance [{a.instance or 'full'}] ").strip() or a.instance
+            a.user = input(f"Account [{a.user}] ").strip() or a.user
+            a.profile = input(f"Profile [{a.profile}] ").strip() or a.profile
+            a.password = a.password or input("Set password? [y/N] ").strip().lower() == "y"
+        require(
+            not a.password or (not a.non_interactive and sys.stdin.isatty()),
+            "Password requires interactive TTY",
+        )
     creating = cmd in ("install", "restore")
     target = instances.select(a.instance, create=creating)
     root = target.root
@@ -94,7 +113,25 @@ def main():
             "Pacman:",
             (root / "usr/bin/pacman").exists(),
         )
-    with lock(cmd not in ("run", "login", "shell", "doctor", "info"), state=target.state):
+    pref = target.state / "update-policy"
+    if cmd in ("login", "shell") and pref.is_file() and pref.read_text().strip() == "daily":
+        import time
+
+        if time.time() - pref.stat().st_mtime >= 86400:
+            from core.packages import update
+
+            with lock(state=target.state):
+                update(root, config.read(target.config))
+                atomic(pref, "daily")
+    read_only = cmd in ("run", "login", "shell", "doctor", "info") or (
+        cmd in ("profile", "config") and a.action in ("show", "list")
+    )
+    with lock(not read_only, state=target.state):
+        if cmd == "auto-update":
+            if a.policy != "status":
+                require(root.is_dir(), "Install first")
+                atomic(pref, a.policy)
+            return print(pref.read_text().strip() if pref.is_file() else "off")
         if cmd == "doctor":
             from core.doctor import doctor
 

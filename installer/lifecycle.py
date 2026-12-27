@@ -38,6 +38,15 @@ def register(command):
         if name == "install":
             p.add_argument("--user", "-u", default="milk", help="Initial Linux account")
             p.add_argument("--profile", default="minimal")
+            for flag in ("offline", "build", "password"):
+                p.add_argument("--" + flag, action="store_true")
+            prompt = p.add_mutually_exclusive_group()
+            prompt.add_argument("--interactive", action="store_true")
+            prompt.add_argument("--non-interactive", action="store_true")
+            p.add_argument("--catalog", type=Path)
+            p.add_argument("--trust", type=Path)
+            p.add_argument("--channel", choices=("stable", "beta", "nightly"))
+            p.add_argument("--version")
     command("backup")
     command("uninstall").add_argument("--deactivate", action="store_true")
     command("clean").add_argument("--apply", action="store_true")
@@ -95,7 +104,7 @@ def install(a, cfg, root, *, config_path=None):
     if not already_installed:
         preflight(root)
     if a.image.startswith("https://"):
-        image = download(a.image, root.parent / (a.sha256 + ".tar.gz"), a.sha256)
+        image = download(a.image, root.parent / (a.sha256 + ".tar.gz"), a.sha256, progress=True)
     else:
         image = Path(a.image).resolve(strict=True)
     print(f"Checking SHA-256 for {image.name}...", flush=True)
@@ -126,7 +135,8 @@ def install(a, cfg, root, *, config_path=None):
             from core.packages import apply_profile, keys
 
             require(
-                f"VERSION_ID={VERSION}" in (stage / "etc/os-release").read_text().splitlines(),
+                "VERSION_ID=" + (getattr(a, "version", None) or VERSION)
+                in (stage / "etc/os-release").read_text().splitlines(),
                 "Incompatible image version",
             )
             atomic(inside(stage, "etc/resolv.conf"), resolver(cfg["dns"]))
@@ -143,6 +153,8 @@ def install(a, cfg, root, *, config_path=None):
             keys(stage, cfg)
             require(manage(stage, cfg, "add", a.user) == 0, "Could not create user")
             account(stage, a.user)
+            if getattr(a, "password", False):
+                require(manage(stage, cfg, "passwd", a.user) == 0, "Password setup failed")
             if a.profile != "minimal":
                 apply_profile(stage, cfg, a.profile)
             atomic(stage / ".milk-image", a.sha256 + "\n")
@@ -186,6 +198,9 @@ def lifecycle(a, cfg, target):
     root = target.root
     if a.cmd in ("install", "restore"):
         if a.cmd == "install":
+            from installer.catalog import prepare
+
+            prepare(a, root)
             resolve_image(a)
         install(a, cfg, root, config_path=target.config)
         return print(f"Ready. Run ./milk login --name {target.name}")

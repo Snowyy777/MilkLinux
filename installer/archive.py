@@ -5,6 +5,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tarfile
 from pathlib import PurePosixPath
 
@@ -16,14 +17,16 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def download(url, path, sha):
+def download(url, path, sha, *, maximum=None, progress=False):
     require(
         re.fullmatch(r"https://[^\s]+", url) and re.fullmatch("[a-f0-9]{64}", sha),
         "Expected HTTPS and SHA256",
     )
+    require(not path.is_symlink(), "Download symlink refused")
     if path.exists() and digest(path) == sha:
         return path
     part = path.with_suffix(path.suffix + ".part")
+    require(not part.is_symlink(), "Partial download symlink refused")
     subprocess.run(
         [
             "curl",
@@ -32,7 +35,9 @@ def download(url, path, sha):
             "=https",
             "--proto-redir",
             "=https",
-            "-fsSL",
+            "-fSL",
+            "--progress-bar" if progress and sys.stderr.isatty() else "--silent",
+            *(["--max-filesize", str(maximum)] if maximum else []),
             "--retry",
             "3",
             "--connect-timeout",
