@@ -55,3 +55,36 @@ Padrões em configs/default.json. Alterações em .local/instances/NOME/config.j
 ./milk run bash -c 'printf "%s\n" "$TZ"'
 ./milk config set timezone UTC
 ```
+
+## Development CLI / CLI em desenvolvimento
+
+[Walkthrough / Tutorial](NEXT.md) · [Android API](BRIDGE.md) · [Packaging / Pacotes](PACKAGING.md). Put global options before the subcommand. Coloque opções globais antes do comando. Use `milk help COMMAND` for exact argument order.
+
+|Syntax / Sintaxe|English|Português|
+|---|---|---|
+|--verbose, --json, --dry-run|Diagnostic header, structured result or parsing only. Dry run does not resolve dependencies.|Cabeçalho, resultado estruturado ou apenas análise dos argumentos. Não calcula dependências na simulação.|
+|menu, completion bash/zsh/fish|Interactive commands and shell scripts for command names|Menu e scripts de completions dos nomes de comandos|
+|link [--bin DIR]|Create an optional non-overwriting command link in Termux|Cria atalho opcional sem substituir comando existente|
+|install --build, --offline, --interactive, --non-interactive, --password|Local build or offline minimal install, questions and TTY password|Construção local ou mínima offline, perguntas e senha no terminal|
+|install --catalog FILE --trust FILE --channel beta --version V|Use a signed channel manifest, no public channel yet|Manifesto de canal assinado, sem canal público ativo|
+|sessions, logs --lines N|Live controller leases and Pacman log tail|Sessões ativas e fim do log Pacman|
+|user list/default/sudo/unsudo, user add NAME --password|Inspect, change default, grant or revoke managed sudo after setting password|Consultar, selecionar padrão, conceder ou revogar sudo gerenciado após criar senha|
+|group list/add/remove/join/leave GROUP [USER]|Manage non-system groups|Gerenciar grupos comuns|
+|store, package|Actions search, categories, info, size, dependencies, installed, history, repos, check, update. Install/remove require --yes.|Consulta, categorias, informações, tamanho, dependências, instalados, histórico, repositórios e atualização. Instalar/remover exige --yes.|
+|repo show/enable/disable [CHANNEL URL]|Select a signed HTTPS channel|Escolher canal HTTPS assinado|
+|auto-update daily/off/status|Opt-in full upgrade at login after 24 h|Atualização integral opcional no login após 24 h|
+|desktop install/check/logs/stop/password, desktop ENV [--backend x11/vnc]|Openbox, xfce, lxqt, mate, icewm, fluxbox, i3|Ambientes modulares, logs, senha VNC e encerramento|
+|appearance --theme MilkDark --layout br --screen phone --pointer right|Theme, keyboard, scale and pointer preferences|Preferências de tema, teclado, escala e ponteiro|
+|control, store gui|Host-side Tk on Termux:X11|Central Tk do host no Termux:X11|
+|gpu info/check/set/bench/vulkan [BACKEND]|Inspect, probe, select or test a Mesa driver|Ver, testar ou selecionar Mesa|
+|audio devices/test/select/volume/play|List outputs, silent PCM, select, volume 0–100 or guest audio file|Saídas, PCM silencioso, seleção, volume ou arquivo no convidado|
+|dev PROFILE --check/--new NAME/--project NAME --task TASK|Probe packages, generate projects or run explicit tasks|Validar pacotes, criar projetos e executar tarefas|
+|service list/start/stop/status/restart/logs/enable/disable/health NAME|Manage foreground programs. watch is the internal supervisor.|Processos em primeiro plano. watch é o supervisor interno.|
+|android ACTION [VALUE] [--pipe ARGV]|One explicit bridge operation|Operação única na ponte|
+|files status/mount/unmount/import/export/usage|Per-instance shared storage, largest files and space|Pasta compartilhada, maiores arquivos e uso|
+|backup --scope full/home/config --estimate --exclude-cache, backup --verify PATH|Plan, copy or check private data|Planejar, copiar ou verificar dados privados|
+|snapshot create/list/verify/rollback [ID]|Logical settings only|Apenas preferências do controlador|
+|edition list/show/apply NAME, install --edition NAME|Compose profiles over a common base|Combinar perfis em base comum|
+|performance [balanced/lightweight/performance/battery-saver]|Build parallelism and thread caps|Paralelismo e limites de threads|
+|benchmark --samples N --machine|Host and guest timings in JSON|Tempos de host e convidado em JSON|
+|doctor --quick/--full --scope SECTION --report, doctor --fix-dns|Local checks, redacted report or explicit DNS repair|Verificações locais, relatório reduzido ou correção explícita do DNS|

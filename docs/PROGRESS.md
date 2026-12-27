@@ -230,3 +230,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - e9a6ba2 passou em 52125184968 e 52125186458. Linux com cobertura de ramos e linhas combinada de 43% na revisão avaliada, pacote em contêiner com instalação, upgrade de pkgrel=1 para 2 e remoção, ARM64 completo com smoke, SBOM e checksums. Nenhum upload.
 - scripts/site.py e site/ geram dist/site/{index,pt-BR}.html, tema claro/escuro, versão pública separada do preview, documentação, comparação, matriz e FAQ. dist/control-center.png capturado só da janela real em sessão isolada, conferido visualmente e incluído apenas na prévia privada. Sem publicação Pages. 47 testes passaram. Próxima ação: atualizar os guias bilíngues e validar referências.
+
+## 27 · Guias e comunidade
+
+- e05067a gerou a prévia. READMEs, docs/{COMMANDS,NEXT,BRIDGE,PACKAGING,COMMUNITY}.md distinguem tag e desenvolvimento, operação offline, edições, migração, armazenamento, serviços, integração, assinatura, canais e demonstração sem envio a terceiros. Próxima ação: aplicar catálogos de interface em dois idiomas e validar links.

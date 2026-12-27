@@ -1,5 +1,9 @@
 # MilkLinux
 
+**Versão em desenvolvimento** · [Instalação e uso](docs/NEXT.md) · [Comandos](docs/COMMANDS.md) · [Integração Android](docs/BRIDGE.md) · [Matriz de testes](docs/COMPATIBILITY.md)
+
+A instalação abaixo usa a tag pública. O desenvolvimento inclui central Tk, Store integrada ao Pacman, edições, supervisor de serviços e inicialização Openbox testada. Outros desktops e entrada física aguardam testes.
+
 [English](README.md) · **0.1.0-alpha · pré-release de código-fonte · ARM64**
 
 O MilkLinux oferece a quem desenvolve no Android um ambiente Linux com Bash, ferramentas opcionais e pacotes do Arch Linux ARM. Funciona no Termux com PRoot, sem desbloquear o aparelho nem obter root no Android.

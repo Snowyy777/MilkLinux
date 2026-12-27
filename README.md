@@ -1,5 +1,9 @@
 # MilkLinux
 
+**Development branch** · [New installation and workflows](docs/NEXT.md) · [Commands](docs/COMMANDS.md) · [Android integration](docs/BRIDGE.md) · [Test matrix](docs/COMPATIBILITY.md)
+
+The installation below uses the published tag. The newer branch adds a Tk control center, Pacman Store, editions, explicit service management and tested Openbox startup. Other desktops and physical input need device testing.
+
 [Português](README.pt-BR.md) · **0.1.0-alpha · source pre-release · ARM64**
 
 MilkLinux brings a small, configurable Arch Linux ARM userspace to Android developers using Termux and PRoot. Run a Bash shell, build software and select tools without unlocking the device. No Android root is required. This project is independent of Arch Linux ARM and Termux.

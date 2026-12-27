@@ -35,3 +35,11 @@ milk version
 id -u
 milk logout
 ```
+
+## Development demo / Demonstração da versão em desenvolvimento
+
+Show `milk list`, `milk doctor --quick`, `milk store search nano` and a disposable `milk dev bash --new demo --task test`. Present a real Openbox window and stop it with `milk desktop stop`. Distinguish the public tag and the current branch. Announcements should link to the tag, explain the local build and avoid hardware acceleration claims.
+
+Mostre as instâncias, o diagnóstico, a busca no Pacman e um projeto Bash em ambiente descartável. Apresente a sessão Openbox real, encerre-a e mostre a diferença entre a tag pública e o desenvolvimento. Cite o build local. Não prometa aceleração de hardware.
+
+Run `python3 -m scripts.site` to prepare the static Pages directory. Capture only your own application window on a clean display using an authorized screenshot tool. Review the pixels and metadata. A locally approved dist/control-center.png is included when available. No fabricated screenshots, automatic publishing or tracking. Gere a prévia pelo comando acima. Use somente captura real e revisada da janela do aplicativo. Sem publicação automática ou rastreamento.
