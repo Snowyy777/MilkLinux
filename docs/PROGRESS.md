@@ -234,3 +234,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 27 · Guias e comunidade
 
 - e05067a gerou a prévia. READMEs, docs/{COMMANDS,NEXT,BRIDGE,PACKAGING,COMMUNITY}.md distinguem tag e desenvolvimento, operação offline, edições, migração, armazenamento, serviços, integração, assinatura, canais e demonstração sem envio a terceiros. Próxima ação: aplicar catálogos de interface em dois idiomas e validar links.
+
+## 27b · Referência de tradução
+
+- d3290bd consolidou os guias. docs/TRANSLATING.md descreve catálogos e testes para novas línguas, sem modificar os protocolos de máquina. Próxima ação: acompanhar a validação local dos catálogos.

@@ -1,0 +1,5 @@
+# Translation guide / Guia de tradução
+
+- The CLI checks MILK_LANG, then LANG. English source strings are the fallback. Copy configs/locale/pt-BR.json to a language code such as es.json and translate the values only. Keep code, placeholders, bracket hints, command names and units intact. Test `MILK_LANG=pt-BR ./milk help` and `MILK_LANG=pt-BR ./milk doctor --quick`. JSON status and action names stay in English. Pacman and third-party programs control their own messages.
+- A CLI consulta MILK_LANG e depois LANG. O padrão é inglês. Copie o catálogo, traduza somente os valores e preserve parâmetros, espaços finais, nomes de comandos e unidades. Teste ajuda, instalação guiada, Doctor e Tk em janela pequena. Mensagens externas seguem os próprios aplicativos.
+- Android uses strings.xml in localized res/values directories. The static site uses site/en.json and site/pt-BR.json. Preserve list lengths and test both local previews. O aplicativo usa os recursos de idioma do Android. O site usa JSON com listas de mesmo tamanho. Execute `python3 -m scripts.site` e revise dist/site.
