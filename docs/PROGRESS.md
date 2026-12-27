@@ -55,3 +55,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 11 · Documentação bilíngue
 - README.md, README.pt-BR.md, LICENSE, CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md, CHANGELOG.md e docs/{INSTALLATION,COMMANDS,DEVELOPMENT,COMPATIBILITY,TROUBLESHOOTING,BUILDING,PACKAGING,SECURITY,FAQ}.md.
 - MIT proposta só para material original. Receita local preparada e bash -n passou. makepkg ainda não executado. Próximo: templates, comunicação e processo público. Teste integrado em .local/final-smoke.log.
+
+## 12 · Materiais preparados
+- .github/ISSUE_TEMPLATE/*, .github/PULL_REQUEST_TEMPLATE.md, docs/{COMMUNITY,MAINTENANCE}.md. Comunidades verificadas, proposta de descrição, demonstração e captura de telas reais. Nenhuma publicação ou contato. O smoke integrado com senha passou.
+- Próximo: conferir segurança e consistência, executar testes disponíveis e preparar os artefatos locais da fase 13.
