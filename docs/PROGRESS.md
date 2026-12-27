@@ -31,3 +31,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 6 · Perfis opcionais
 - profiles/index.json, core/development.py, cli/main.py. milk dev python e server exibiram planos sem instalar ou iniciar serviços. Disponibilidade de cada SDK no espelho ARM e execução de compiladores ainda pendentes.
 - Próximo: X11 opcional sem publicar sockets TCP.
+
+## 7 · X11 parcial
+- desktop/*, profiles/index.json, core/overlay.py, cli/main.py. Sessões opcionais, papel de parede vetorial original, DPI e resolução. ShellCheck passou. milk desktop check informou perfil ausente na instalação pessoal.
+- Próximo: medir custo de sessões e acompanhar bootstrap. Sem comprovação de vídeo, áudio ou GPU.

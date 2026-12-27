@@ -1,6 +1,8 @@
 from core.runtime import BASE, VERSION, atomic, inside, require
 
 FILES = {
+    'desktop/milk.svg': 'usr/share/milk/wallpaper.svg',
+    'desktop/session.sh': 'usr/share/milk/session.sh',
     'branding/issue': 'etc/issue', 'branding/motd': 'etc/motd',
     'branding/milk.sh': 'etc/profile.d/milk.sh',
     'branding/logo.txt': 'usr/share/milk/logo.txt',

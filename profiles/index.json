@@ -20,10 +20,13 @@
   "desktop": {
     "packages": [
       "openbox",
+      "feh",
+      "librsvg",
       "xorg-xrandr",
       "xorg-xdpyinfo",
       "dbus",
-      "xterm"
+      "xterm",
+      "xorg-xauth"
     ],
     "env": {}
   },
@@ -137,6 +140,41 @@
   "fetch": {
     "packages": [
       "fastfetch"
+    ],
+    "env": {}
+  },
+  "xfce": {
+    "packages": [
+      "xfce4-session",
+      "xfwm4",
+      "xfdesktop",
+      "xfce4-panel",
+      "thunar",
+      "xorg-xrandr",
+      "xorg-xdpyinfo",
+      "dbus",
+      "xterm",
+      "xorg-xauth"
+    ],
+    "env": {}
+  },
+  "lxqt": {
+    "packages": [
+      "lxqt-session",
+      "lxqt-panel",
+      "pcmanfm-qt",
+      "openbox",
+      "xorg-xrandr",
+      "xorg-xdpyinfo",
+      "dbus",
+      "xterm",
+      "xorg-xauth"
+    ],
+    "env": {}
+  },
+  "audio": {
+    "packages": [
+      "libpulse"
     ],
     "env": {}
   }
