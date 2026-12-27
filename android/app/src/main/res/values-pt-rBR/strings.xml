@@ -15,4 +15,8 @@
     <string name="docs">Documentação</string>
     <string name="failed">Verifique a instalação e as permissões do Termux</string>
     <string name="sent">Solicitação enviada. Confira o resultado no Termux.</string>
+    <string name="policy">Política de atualizações</string>
+    <string name="waiting">Aguardando o Termux…</string>
+    <string name="empty">Nenhuma entrada.</string>
+    <string name="timeout">Sem resposta. Confira a versão do Termux (0.109 ou superior) e o acesso externo.</string>
 </resources>

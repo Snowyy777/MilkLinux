@@ -14,7 +14,9 @@ android {
         applicationId = "org.milklinux.manager"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
+        versionCode = 2
         versionName = "0.2.0-alpha.1"
     }
 }
+
+dependencies { testImplementation("junit:junit:4.13.2") }

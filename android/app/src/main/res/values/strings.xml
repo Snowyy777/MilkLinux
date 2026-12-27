@@ -15,4 +15,8 @@
     <string name="docs">Documentation</string>
     <string name="failed">Check Termux installation and permissions</string>
     <string name="sent">Request sent. Check Termux for the result.</string>
+    <string name="policy">Update policy</string>
+    <string name="waiting">Waiting for Termux…</string>
+    <string name="empty">No entries.</string>
+    <string name="timeout">No response. Check Termux 0.109 or later and external command access.</string>
 </resources>
