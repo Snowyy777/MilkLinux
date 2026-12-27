@@ -55,3 +55,10 @@ Scope is one ARM64 Termux device and a disposable installation. Working covers t
 |systemd PID 1|Unsupported|Android kernel and PRoot. Use foreground services / serviços em primeiro plano|
 
 The Android supervisor can terminate background processes. The graphical probe does not establish touch, TV, physical input, 3D hardware or audio compatibility. A sonda gráfica não comprova entrada física, toque, TV, aceleração ou reprodução audível.
+
+## Architecture gates / Critérios por arquitetura
+
+- **aarch64** is the sole native target. The repository URL, package lock, ELF loader and assembly example are specific to ARM64. Only one 4 KiB Android device was exercised. A única arquitetura nativa é ARM64. Um dispositivo foi validado.
+- **ARMv7** requires separate [upstream platform](https://archlinuxarm.org/platforms) selection, userspace ABI, lock, loader, signature and 32-bit device tests. A 64-bit-only Android device cannot validate it. Exige ABI de 32 bits, pacotes e aparelho próprios.
+- **x86_64** needs another upstream source and trust root. The x86_64 Actions runner tests host logic only. A execução de CI convencional não valida um rootfs x86.
+- [Box64](https://github.com/ptitSeb/box64) translates x86_64 applications on compatible hosts. This would be a separate opt-in runtime. Validate library wrappers, memory page size, dynamic translation under Android and PRoot, and per-application licenses before packaging. Não distribuído ou testado. Emulação não significa suporte nativo.

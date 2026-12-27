@@ -202,3 +202,7 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 ## 20 · Aplicações
 
 - 080c8d3 adicionou benchmark. docs/COMPATIBILITY.md registra operações e versões observadas. SQL em memória retornou 42. .local/test-sudo.log confirma conta nova com senha por PTY, visudo, sudo autenticado com UID simulado zero, revogação, troca da conta padrão e remoção em árvore descartável. Nenhum aviso de auditoria nessa execução. Próxima ação: documentar requisitos para outras arquiteturas.
+
+## 21 · Arquiteturas
+
+- docs/COMPATIBILITY.md separa ARM64 nativo, pré-requisitos ARMv7/x86_64 e Box64 experimental não testado. Nenhum desvio da barreira de arquitetura. Próxima ação: ampliar doctor com relatórios sem identificadores e testes por subsistema.
