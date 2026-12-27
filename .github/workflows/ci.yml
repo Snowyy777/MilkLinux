@@ -40,8 +40,10 @@ jobs:
       - name: Build native Termux PRoot fork for Linux
         run: |
           sudo apt-get update
-          sudo apt-get install -y libtalloc-dev gpgv
-          make -C .local/proot/src HAS_LOADER_32BIT= proot
+          sudo apt-get install -y libtalloc-dev gpgv clang
+          # Follow the Termux fork's ARM64 compiler choice. Check its loader before downloads.
+          make -C .local/proot/src -j2 CC=clang HAS_LOADER_32BIT= proot
+          .local/proot/src/proot --kill-on-exit -i 0:0 /bin/bash -c 'test "$(id -u)" = 0'
           echo "$PWD/.local/proot/src" >> "$GITHUB_PATH"
       - run: python3 -m builder.build
       - run: python3 -m scripts.check_image

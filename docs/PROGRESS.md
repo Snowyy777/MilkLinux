@@ -86,3 +86,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - A imagem ARM64 local reconstruída (6ec0be0e… em dist/) passou pela verificação das nove personalizações e dos 114 pacotes. O teste temporário de instalação, repetição, Pacman, senha, grupos e preservação de home passou. As instalações existentes foram mantidas.
 - As execuções 52082123342 e 52082128429 pararam no SC2016. scripts/termux-smoke.sh documenta a expansão das variáveis pelo Bash convidado e restringe a exceção às três sondas. ShellCheck e as sondas no Termux passaram. Próxima ação: repetir CI Linux e ARM e conferir o arquivo de fontes antes de publicar. Imagem e gráficos ainda fora da divulgação como recursos validados para distribuição.
+
+## CI · PRoot ARM64
+
+- Linux passou em 52118603806 e 52118604524. Na execução ARM64 o download e a verificação dos 114 pacotes passaram, mas o primeiro comando do convidado terminou com sinal 7 no PRoot compilado com GCC. O mesmo teste no aparelho passou. Os 79 arquivos no pacote de fontes conferiram com o Git e os 23 testes passaram em extração temporária.
+- .github/workflows/ci.yml passa a compilar o PRoot com Clang, como nos testes ARM64 do próprio Termux, e testa a execução de Bash e a identidade simulada antes do download. Próxima ação: conferir o bootstrap, a instalação temporária e os anexos no runner ARM64.
