@@ -127,3 +127,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - 9fe14ab iniciou a integração gráfica. desktop/style.py e arquivos de tema, papel de parede claro, menu, atalhos, painel tint2 opcional, branding/milk.svg e Fastfetch, perfis e CLI. GTK3 com cores próprias, Qt Fusion e escala, sem garantia de cores para todos os aplicativos Qt. Tema escuro Openbox confirmado em .local/xsession-theme.log. A segunda sessão abriu e encerrou sem avisos de fonte ou autostart. O aviso de teclado levou à inclusão de xkeyboard-config e xkbcomp. Painel separado por custo das dependências GTK. ShellCheck, Ruff e 26 testes passaram.
 - Próxima ação: validar a central Tk no display temporário, concluir teste do painel e do teclado. Não capturar janelas pessoais.
+
+## 06 · Control Center
+
+- d4ab333 adicionou a aparência. desktop/control.py, cli/main.py e core/instances.py oferecem central Tk no host com instâncias, contas, diagnósticos, perfis, aparência, logs, cópia de segurança e configuração via CLI com confirmação de alterações. CPU apenas do processo, RAM e espaço do dispositivo. O Python local não dispõe de getloadavg.
+- .local/center.log confirmou Tk 990×640 e resposta real de info com código zero. 26 testes passaram. Próxima ação: integrar a Store e serviços sem reaproveitar stdout do convidado como comandos.

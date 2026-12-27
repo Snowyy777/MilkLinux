@@ -46,6 +46,7 @@ def parser(session_only=False):
     command("completion").add_argument("shell", choices=["bash", "zsh", "fish"])
     command("menu")
     command("sessions")
+    command("control")
     subs.choices["help"].add_argument("topic", nargs="?")
     from pathlib import Path
 
@@ -139,6 +140,10 @@ def main():
     root = target.root
     if a.instance is not None and not creating:
         require(root.is_dir(), f"Unknown installation {target.name}. Use ./milk list")
+    if cmd == "control":
+        from desktop.control import control
+
+        return control(target)
     if cmd == "sessions":
         from core.session import sessions
 

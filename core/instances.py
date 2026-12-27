@@ -46,8 +46,7 @@ def select(name=None, *, create=False):
     return instance
 
 
-def list_instances():
-    default = select().name
+def names():
     store = STATE / "instances"
     names = [ORIGINAL]
     if store.is_dir():
@@ -59,8 +58,13 @@ def list_instances():
             and p.is_dir()
             and not p.is_symlink()
         )
+    return [n for n in names if select(n).root.is_dir()]
+
+
+def list_instances():
+    default = select().name
     rows = []
-    for name in names:
+    for name in names():
         instance = select(name)
         if instance.root.is_dir():
             rows.append((name, (instance.root / "usr/bin/pacman").is_file()))
