@@ -71,6 +71,10 @@ def parser(session_only=False):
         ],
     )
     sub.add_argument("key", nargs="?")
+    sub = command("repo")
+    sub.add_argument("action", choices=["show", "enable", "disable"])
+    sub.add_argument("channel", nargs="?", choices=["stable", "beta", "nightly"])
+    sub.add_argument("url", nargs="?")
     command("control")
     from core.store import ACTIONS
 
@@ -302,6 +306,10 @@ def main():
             from desktop.audio import audio
 
             return audio(target, cfg, a)
+        if cmd == "repo":
+            from core.repository import configure
+
+            return configure(root, a)
         if cmd == "gpu":
             from desktop.gpu import gpu
 

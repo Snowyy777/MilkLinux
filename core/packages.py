@@ -12,8 +12,10 @@ def policy(root):
     require(
         inside(root, "usr/bin/pacman").is_file(), "Pacman unavailable in this incomplete rootfs"
     )
+    from core.repository import current
+
+    current(root)
     for file, dest in [
-        ("pacman.conf", "etc/pacman.conf"),
         ("mirrorlist", "etc/pacman.d/mirrorlist"),
     ]:
         require(

@@ -157,3 +157,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - e052282 adicionou o gerador. configs/services.json, core/services.py, cli/main.py e desktop/control.py implementam processos em primeiro plano supervisionados, rotação, dependências, health check TCP, limite de reinício e opt-in para login. tests/test_controls.py cobre ciclos, rotação, sessões, Store e aparência.
 - 31 testes passaram. Teste real em árvore temporária: serviço Python ligado em 127.0.0.1:8080, HTTP 200, reinício, health e parada com porta indisponível depois. Dev Python executado. Bancos exigem inicialização explícita. Outros adaptadores pendentes. Próxima ação: testar makepkg, repo-add e assinaturas em laboratório.
+
+## 12 · Repositório privado
+
+- 28665eb introduziu os serviços. scripts/{stage-package.py,repository.sh}, packages/, core/{packages,repository}.py, cli/main.py e tests/test_controls.py. Canal HTTPS opcional com SigLevel Required e validação estrita. Sem servidor público ou chave permanente.
+- Teste ARM em ambiente temporário: makepkg construiu branding e themes, gpg assinou, repo-add indexou e assinou, SHA-256 conferiu, Pacman com banco assinado instalou, -Qk 10 e 16 arquivos sem ausências, consulta de atualização sem nova versão, remoção e -Dk passaram. .local/{repo-test,repo-smoke}.log. 32 testes passaram. Pendem upgrade entre versões e infraestrutura de confiança pública. Próxima ação: integrar Termux:API por solicitações explícitas.

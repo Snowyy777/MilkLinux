@@ -6,6 +6,7 @@ pkgdesc='MilkLinux monochrome identity assets'
 arch=('any')
 license=('MIT')
 depends=('bash')
+options=('!strip' '!debug')
 source=(logo.txt motd milk.sh fastfetch.jsonc LICENSE)
 package() {
     install -Dm644 logo.txt motd milk.sh fastfetch.jsonc -t "$pkgdir/usr/share/milklinux-branding/"

@@ -52,3 +52,26 @@ class Controls(unittest.TestCase):
             atomic(Path(tmp) / "appearance.json", json.dumps({"theme": "../../bad"}))
             with self.assertRaises(ValueError):
                 read(Path(tmp))
+
+
+class Repository(unittest.TestCase):
+    def test_signed_channel(self):
+        from core.repository import current, render
+        from core.runtime import BASE
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            base = (BASE / "configs/pacman.conf").read_text()
+            section = render("nightly", "https://example.org/repo")
+            atomic(root / "etc/pacman.conf", base + section)
+            self.assertEqual(current(root), section)
+            atomic(root / "etc/pacman.conf", base + section.replace("Required", "Never"))
+            with self.assertRaises(ValueError):
+                current(root)
+        for url in (
+            "http://example.org",
+            "https://example.org/..",
+            "https://example.org\nServer = x",
+        ):
+            with self.assertRaises(ValueError):
+                render("beta", url)

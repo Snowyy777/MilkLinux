@@ -1,0 +1,15 @@
+pkgname=milklinux-themes
+pkgver=0.2.0alpha1
+pkgrel=1
+pkgdesc='MilkLinux GTK3 styles and scalable wallpapers'
+arch=('any')
+license=('MIT')
+options=('!strip' '!debug')
+source=(MilkLight.css MilkDark.css light.svg milk.svg LICENSE)
+package() {
+    for name in MilkLight MilkDark; do
+        install -Dm644 "$name.css" "$pkgdir/usr/share/themes/$name/gtk-3.0/gtk.css"
+    done
+    install -Dm644 light.svg milk.svg -t "$pkgdir/usr/share/backgrounds/milklinux/"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
