@@ -122,3 +122,8 @@ Read the last entry first. Leia a última entrada para retomar. Entries record w
 
 - 9d7601c antecede desktop/{__init__.py,session.sh}, profiles/index.json, core/runtime.py e cli/main.py. Sessões com logs e encerramento coordenado, instalação modular, modos MATE, IceWM, Fluxbox e i3 adicionais, VNC local com senha. KDE não qualificado. Nenhum ambiente extra instalado em instâncias pessoais.
 - Em laboratório descartável: Pacman instalou Openbox com 66 pacotes, -Dk passou. .local/xsession.log registra Termux:X11, xdpyinfo 1280x1024, identificação Openbox por _NET_SUPPORTING_WM_CHECK e _NET_WM_NAME, encerramento 0. Warnings de fonte e autostart Python. 26 testes passaram. VNC, demais sessões e interação física pendentes. Próxima ação: resolver fonte e autostart, aplicar tema e repetir a sonda.
+
+## 05 · Aparência
+
+- 9fe14ab iniciou a integração gráfica. desktop/style.py e arquivos de tema, papel de parede claro, menu, atalhos, painel tint2 opcional, branding/milk.svg e Fastfetch, perfis e CLI. GTK3 com cores próprias, Qt Fusion e escala, sem garantia de cores para todos os aplicativos Qt. Tema escuro Openbox confirmado em .local/xsession-theme.log. A segunda sessão abriu e encerrou sem avisos de fonte ou autostart. O aviso de teclado levou à inclusão de xkeyboard-config e xkbcomp. Painel separado por custo das dependências GTK. ShellCheck, Ruff e 26 testes passaram.
+- Próxima ação: validar a central Tk no display temporário, concluir teste do painel e do teclado. Não capturar janelas pessoais.

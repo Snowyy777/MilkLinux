@@ -71,6 +71,11 @@ def parser(session_only=False):
     sub = command("profile")
     sub.add_argument("action", choices=["list", "show", "apply"], default="list", nargs="?")
     sub.add_argument("name", nargs="?")
+    from desktop.style import VALUES
+
+    sub = command("appearance")
+    for k, values in VALUES.items():
+        sub.add_argument("--" + k, choices=values)
     from desktop import MODES
 
     sub = command("desktop")
@@ -231,6 +236,10 @@ def main():
             from core.accounts import handle
 
             return handle(target, cfg, a)
+        if cmd == "appearance":
+            from desktop.style import set_style
+
+            return set_style(target, a)
         if cmd == "desktop":
             from desktop import desktop
 

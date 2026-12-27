@@ -1,5 +1,5 @@
 {
   "logo": {"type":"file","source":"/usr/share/milk/logo.txt","color":{"1":"white"}},
   "display":{"color":{"keys":"white","title":"light_white"}},
-  "modules":["title","separator","os","kernel","packages","shell","memory"]
+  "modules":["title","separator","os","kernel","uptime","packages","shell","terminal","cpu","memory","disk"]
 }

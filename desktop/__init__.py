@@ -90,6 +90,9 @@ def desktop(cfg, a, *, target):
         return launch(root, cfg, ["vncpasswd", ".milk-vncpasswd"])
     require(inside(root, "usr/bin/xdpyinfo").is_file(), "Run milk desktop install first")
     env = {"DISPLAY": display, "MILK_DPI": str(cfg["dpi"]), "MILK_RESOLUTION": cfg["resolution"]}
+    from desktop.style import read
+
+    env.update({"MILK_" + k.upper(): v for k, v in read(state).items()})
     binds = [str(BASE / "desktop") + ":/opt/milk-desktop"]
     if cfg["audio"] == "pulse":
         pulse = Path(os.environ.get("TMPDIR", "/tmp")) / "milk-pulse"

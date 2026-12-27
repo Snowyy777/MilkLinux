@@ -1,0 +1,4 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained.css");
+window, .background { background-color: #151515; color: #fafafa; }
+headerbar, button {background-image: none; background-color: #292929; color: #fafafa; border-radius: 6px;}
+selection, row:selected { background-color: #fafafa; color: #151515; }

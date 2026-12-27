@@ -26,7 +26,12 @@
       "xorg-xdpyinfo",
       "dbus",
       "xterm",
-      "xorg-xauth"
+      "xorg-xauth",
+      "ttf-dejavu",
+      "xorg-setxkbmap",
+      "xkeyboard-config",
+      "xorg-xkbcomp",
+      "xorg-xinput"
     ],
     "env": {}
   },
@@ -152,7 +157,12 @@
       "xorg-xdpyinfo",
       "dbus",
       "xterm",
-      "xorg-xauth"
+      "xorg-xauth",
+      "ttf-dejavu",
+      "xorg-setxkbmap",
+      "xkeyboard-config",
+      "xorg-xkbcomp",
+      "xorg-xinput"
     ],
     "env": {}
   },
@@ -166,7 +176,12 @@
       "xorg-xdpyinfo",
       "dbus",
       "xterm",
-      "xorg-xauth"
+      "xorg-xauth",
+      "ttf-dejavu",
+      "xorg-setxkbmap",
+      "xkeyboard-config",
+      "xorg-xkbcomp",
+      "xorg-xinput"
     ],
     "env": {}
   },
@@ -186,7 +201,12 @@
       "xorg-xdpyinfo",
       "dbus",
       "xterm",
-      "xorg-xauth"
+      "xorg-xauth",
+      "ttf-dejavu",
+      "xorg-setxkbmap",
+      "xkeyboard-config",
+      "xorg-xkbcomp",
+      "xorg-xinput"
     ],
     "env": {}
   },
@@ -197,7 +217,12 @@
       "xorg-xdpyinfo",
       "dbus",
       "xterm",
-      "xorg-xauth"
+      "xorg-xauth",
+      "ttf-dejavu",
+      "xorg-setxkbmap",
+      "xkeyboard-config",
+      "xorg-xkbcomp",
+      "xorg-xinput"
     ],
     "env": {}
   },
@@ -208,7 +233,12 @@
       "xorg-xdpyinfo",
       "dbus",
       "xterm",
-      "xorg-xauth"
+      "xorg-xauth",
+      "ttf-dejavu",
+      "xorg-setxkbmap",
+      "xkeyboard-config",
+      "xorg-xkbcomp",
+      "xorg-xinput"
     ],
     "env": {}
   },
@@ -220,13 +250,24 @@
       "xorg-xdpyinfo",
       "dbus",
       "xterm",
-      "xorg-xauth"
+      "xorg-xauth",
+      "ttf-dejavu",
+      "xorg-setxkbmap",
+      "xkeyboard-config",
+      "xorg-xkbcomp",
+      "xorg-xinput"
     ],
     "env": {}
   },
   "vnc": {
     "packages": [
       "tigervnc"
+    ],
+    "env": {}
+  },
+  "panel": {
+    "packages": [
+      "tint2"
     ],
     "env": {}
   }

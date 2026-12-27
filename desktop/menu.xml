@@ -1,0 +1,10 @@
+<openbox_menu xmlns="http://openbox.org/3.4/menu">
+ <menu id="root-menu" label="MilkLinux">
+  <separator label="MILK  /  WORKSPACE"/>
+  <item label="Terminal    Super+Enter"><action name="Execute"><command>xterm -fa Monospace -fs 12 -ls</command></action></item>
+  <item label="System information"><action name="Execute"><command>xterm -fa Monospace -hold -e cat /etc/os-release</command></action></item>
+  <item label="Processes"><action name="Execute"><command>xterm -fa Monospace -e top</command></action></item>
+  <separator/>
+  <item label="End session"><action name="Exit"/></item>
+ </menu>
+</openbox_menu>
