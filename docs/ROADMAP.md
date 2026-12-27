@@ -5,7 +5,7 @@
 See [candidate notes](RELEASE.md) and the [test matrix](COMPATIBILITY.md). Consulte as notas e a matriz.
 
 1. Complete the matching ARM recipe and source inventory before image redistribution. Completar as receitas ARM e os fontes antes de redistribuir a imagem.
-2. Validate independent rebuilds, a release signing identity and migration on disposable copies. Validar reconstruções, identidade de assinatura e migração em ambientes descartáveis.
+2. Validate independent rebuilds, a release signing identity and upgrades across distinct package locks. Validar reconstruções, assinatura de produção e migrações entre conjuntos distintos de pacotes.
 3. Test Manager, Termux:API, VNC and alternative desktops on Android. Check input and audible output separately. Testar Manager, API, VNC, desktops, entrada e som no Android.
 4. Measure memory, battery and graphics by device. Extend coverage of failure paths. Medir memória, bateria e gráficos por aparelho. Ampliar testes de falha.
 

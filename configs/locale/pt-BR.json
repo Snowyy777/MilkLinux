@@ -1,5 +1,7 @@
 {
  "Existing installation preserved. No image installed or verified.":"Instalação existente preservada. Nenhuma imagem instalada ou verificada.",
+ "overlay migration":"migração dos arquivos do MilkLinux",
+ "Review the original revision, then milk upgrade --overlay --resume":"Confira a revisão original e use milk upgrade --overlay --resume",
  "MilkLinux · Termux host controller":"MilkLinux · Gerenciador no Termux",
  "MilkLinux installation (see milk list)":"Instância do MilkLinux (consulte milk list)",
  "Parse only. No state changes.":"Apenas analisar os argumentos, sem alterar dados.",

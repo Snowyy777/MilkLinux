@@ -64,6 +64,11 @@ def doctor(network=False, *, root, config_path):
         "inspect pacman.log before milk upgrade --resume",
     )
     probe(
+        "overlay migration",
+        lambda: not inside(root, "var/lib/milk/overlay-pending.json").exists(),
+        "review the original revision, then milk upgrade --overlay --resume",
+    )
+    probe(
         "DNS",
         lambda: "nameserver " in inside(root, "etc/resolv.conf").read_text(),
         "milk config set dns termux",

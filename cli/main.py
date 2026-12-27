@@ -321,9 +321,8 @@ def main():
                     print(path.parent.name, path.read_text().strip())
                 return
             if cmd == "upgrade" and a.overlay:
-                require(not a.resume, "Choose one operation")
                 account(root, cfg["user"])
-                refresh(root)
+                refresh(root, resume=a.resume)
                 return config.save(cfg, target.config)
             return update(root, cfg, resume=cmd == "upgrade" and a.resume)
         if cmd in ("install", "restore", "uninstall", "backup", "clean"):

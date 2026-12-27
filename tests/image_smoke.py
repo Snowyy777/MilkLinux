@@ -7,6 +7,7 @@ from types import SimpleNamespace
 
 from builder.build import DIST, IMAGE
 from core.config import DEFAULT
+from core.packages import refresh
 from core.runtime import STATE, account, atomic, launch, manage, require
 from installer.lifecycle import install, resolve_image
 from tests.password_probe import probe
@@ -47,6 +48,16 @@ def smoke():
         require(manage(root, cfg, "groups", "milktest", "users") == 0, "usermod failed")
         require(manage(root, cfg, "remove", "milktest") == 0, "userdel failed")
         require(sentinel.read_text() == "test", "home data loss")
+        # Exercise an explicit overlay refresh on a disposable guest. Only the
+        # version file is a fixture. The package database and shell are real.
+        before = account(root, "milk")
+        atomic(root / "etc/os-release", "ID=milklinux\nVERSION_ID=0.1.0-alpha\n")
+        refresh(root)
+        launch(root, cfg, ["bash", "-lc", 'test "$MILK_VERSION" = "$MILK_CLI_VERSION"'], check=True)
+        require(
+            account(root, "milk") == before and sentinel.read_text() == "test",
+            "Overlay changed guest data",
+        )
         print("Image smoke passed")
 
 

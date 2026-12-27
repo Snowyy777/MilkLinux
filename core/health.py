@@ -117,6 +117,12 @@ def checks(target, scope=None, full=False):
         lambda: not inside(root, "var/lib/milk/pending.json").exists(),
         "milk upgrade --resume",
     )
+    add(
+        "packages",
+        "overlay migration",
+        lambda: not inside(root, "var/lib/milk/overlay-pending.json").exists(),
+        "Review the original revision, then milk upgrade --overlay --resume",
+    )
     from desktop.gpu import setting
     from desktop.style import read
 

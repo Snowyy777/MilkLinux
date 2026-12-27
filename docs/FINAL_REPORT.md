@@ -1,3 +1,28 @@
+# MilkLinux 0.2.0-alpha.1 · Relatório técnico / Technical report
+
+**Candidata local, sem nova release.** A tag pública continua em [v0.1.0-alpha](https://github.com/Snowyy777/MilkLinux/releases/tag/v0.1.0-alpha). O código foi desenvolvido no mesmo projeto. A instalação original e a full foram preservadas. A versão do controlador pode ser diferente da versão Linux instalada. Para entrar na full existente pelo Termux, use `cd ~/MilkLinux && ./milk login --name full`.
+
+**Local candidate, no new release.** The published version remains v0.1.0-alpha. Both original and full were preserved. The host controller and the installed guest have independent versions. Use [the current guide](NEXT.md) for a fresh installation or a separate named test.
+
+## Evidência / Evidence
+
+- **Termux ARM64.** Android API 35, páginas de 4 KiB. A CLI 0.2.0-alpha.1 abriu a full 0.1.0-alpha em PTY com UID 1000, no home, e saiu com código zero. DNS, TCP e dois mirrors responderam. Doctor amplo com 26 verificações aprovadas e quatro opcionais ausentes nessa instância (Termux:X11 com utilitários convidados, GLX, VNC e Termux:API). The full guest passed a real PTY login, home, version, networking and clean exit checks. The four optional checks are instance-specific.
+- **Imagem / Image.** O construtor conferiu assinaturas e hashes de 114 pacotes fixados. Inspeção de 11 arquivos personalizados, 114 registros e ausência de credenciais de usuário na imagem. Instalação temporária repetida, shell, senha via PTY, grupo, remoção de conta com preservação de arquivo e `pacman -Dk` passaram. Bancos de sincronização ausentes antes da primeira atualização. The disposable installation passed local database, account and home preservation checks. The remote sync databases are initially empty.
+- **Migração / Migration.** Após o primeiro CI, 57 testes locais passaram, incluindo falha injetada e bloqueio de destinos redirecionados. Uma segunda instalação temporária offline usou a imagem nova com os arquivos de personalização da tag anterior e configuração de teste no esquema 1. Interrompemos a migração, retomamos com o mesmo conteúdo e verificamos conta, arquivo no home, versão na sessão e Pacman. This exercised overlay recovery on a disposable guest with tagged files. Neither existing installation was migrated. The test did not change the base package versions.
+- **CI.** [043fe09 on Linux and native ARM64](https://github.com/Snowyy777/MilkLinux/actions/runs/52161133610) passed with 55 tests, 46% combined branch and statement coverage in the selected modules, signed Pacman package installation, upgrade and removal, image construction and private staging. [Android Manager](https://github.com/Snowyy777/MilkLinux/actions/runs/52124097803) passed debug build and lint. Sem upload do APK ou teste de instalação do Manager no aparelho. Linux CI does not establish Android compatibility.
+- **Dados / Data.** O pacote de fontes foi comparado com uma segunda execução de git archive, conferido contra a lista do Git e testado após extração. As duas listas de somas passaram pela verificação com chave Ed25519 descartável e rejeitaram alterações. Test-only signatures confer no project identity. No production key was generated. See [release notes](RELEASE.md).
+- **Gráficos e áudio / Graphics and audio.** Openbox abriu em Termux:X11 a 1280×1024 no laboratório. O painel tint2 registrou erro de socket. A central Tk abriu e obteve dados da CLI. Mesa usou llvmpipe por software. PulseAudio aceitou PCM silencioso com avisos de D-Bus. Software rendering and silent audio input to the output sink do not establish GPU acceleration or audible playback. See [device matrix](COMPATIBILITY.md).
+- **Desenvolvimento / Development.** Sete edições compartilham uma base. O laboratório executou Python, Bash, Assembly AArch64, SQLite em memória, instalação e remoção do Nano pela Store e serviço Python local com HTTP 200, reinício e parada. Seven editions share one base. Other database and server adapters, full toolchains and alternative desktop sessions require additional tests.
+- **Desempenho / Performance.** A mediana de cinco inicializações pela rota curta mudou de 708,9 ms para 631,9 ms, e o pico de RSS dos filhos passou de 17.436 para 17.572 KiB. São amostras pequenas. These measurements do not demonstrate energy or memory savings. See [measurements](PROGRESS.md).
+
+## Limites / Open gates
+
+- O SBOM CycloneDX registra 114 pacotes. Das 105 receitas distintas, três conferiram com os registros de compilação. Quatro arquivos de duas receitas foram obtidos e verificados. Não há liberação para redistribuir a imagem. [Source review](REDISTRIBUTION.md) remains open for 102 recipe mismatches, further patches, notices and package-specific obligations. The [security review](SECURITY.md) covers the nine CVEs identified by the name-based scan only.
+- A imagem permanece local, sem promessa de reprodução byte a byte. Canais exigem catálogo assinado e confiança fornecidos separadamente. O repositório de pacotes foi testado em laboratório. Site gerado localmente. No binary release, public package server, official signing key, Pages deployment, APK or automated community posts.
+- Continuam pendentes os testes do aplicativo Android, API com permissões, VNC, outros desktops, entrada física, áudio audível e aceleração Mali. Sem suporte validado a ARMv7, x86_64 ou Box64. PRoot compartilha as permissões do Termux. **PRoot does not provide strong isolation.**
+
+---
+
 # MilkLinux v0.1.0-alpha · Relatório técnico / Technical report
 
 ## Publicação / Publication
@@ -51,7 +76,7 @@ Riscos remanescentes incluem mudanças de mirrors rolling, custo de ptrace, rest
 
 A imagem limpa tem 210.950.711 bytes e SHA-256 `fb7fa1f7470547378b8353c6370f14353df11a45bae0a14b283b861129836d76`. O verificador confirmou os nove arquivos de personalização, 114 registros de pacotes, manifesto e as políticas de dados privados examinadas. A imagem não é uma cópia do rootfs existente. O instalador cria as chaves locais e a conta após extração. As assinaturas dos pacotes são upstream. A candidata não tem assinatura do mantenedor.
 
-Consulte [notas de lançamento](RELEASE.md), [instalação](INSTALLATION.md) e [processo de manutenção](MAINTENANCE.md). O diretório dist contém a candidata local. Use `(cd dist && sha256sum -c SHA256SUMS)` para verificar integridade. Confirme o resumo por canal independente. Não publique sem aprovação.
+Consulte [notas de lançamento](RELEASE-0.1.md), [instalação](INSTALLATION.md) e [processo de manutenção](MAINTENANCE.md). O diretório dist contém a candidata local. Use `(cd dist && sha256sum -c SHA256SUMS)` para verificar integridade. Confirme o resumo por canal independente. Não publique sem aprovação.
 
 ## English summary
 
@@ -59,7 +84,7 @@ The private Termux environment was preserved and repaired in place. The original
 
 A separate ARM64 candidate was built from 114 individually verified packages. The host controller, profile index, installer, diagnostic tools, update log and code for optional desktops are present. Seventeen conventional tests passed. On a disposable device tree we tested account management, PTY password changes, preservation of home files, a full repository sync, signed Nano installation and package database consistency. The benchmark covers the legacy shell on one API 35 device only.
 
-The candidate remains unpublished. Open gates include real graphics and audio, other Android configurations, full toolchain testing, CI execution, independent rebuild comparison, redistribution and corresponding-source review, trusted project signatures and authorization. See [release notes](RELEASE.md) for files and limits.
+The candidate remains unpublished. Open gates include real graphics and audio, other Android configurations, full toolchain testing, CI execution, independent rebuild comparison, redistribution and corresponding-source review, trusted project signatures and authorization. See [release notes](RELEASE-0.1.md) for files and limits.
 
 ## Final device run / Execução final
 

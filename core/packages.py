@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import shutil
@@ -45,6 +46,10 @@ def update(root, cfg, packages=(), resume=False):
     require(inside(root, "etc/pacman.d/gnupg/trustdb.gpg").exists(), "Run milk keys first")
     require(shutil.disk_usage(root).free >= 512 * 1024**2, "Need 512 MiB free before update")
     state = inside(root, "var/lib/milk")
+    require(
+        not (state / "overlay-pending.json").exists(),
+        "Inspect milk upgrade --overlay --resume first",
+    )
     pending = state / "pending.json"
     if resume:
         require(pending.is_file(), "No pending transaction to resume")
@@ -82,14 +87,57 @@ def apply_profile(root, cfg, name):
     atomic(inside(root, "etc/profile.d/milk-" + name + ".sh"), env, 0o644)
 
 
-def refresh(root):
-    # Called from a separately authenticated source checkout.
-    stamp = inside(root, "var/lib/milk") / str(time.time_ns())
-    for path in FILES.values():
-        original = inside(root, path)
-        if original.is_file():
-            atomic(stamp / path, original.read_bytes())
-    apply(root)
-    atomic(
-        stamp / "completed.json", json.dumps({"version": VERSION, "component": "overlay"}) + "\n"
+def refresh(root, *, resume=False):
+    """Save the pre-migration files before writes and pin the exact overlay on retry."""
+    state = inside(root, "var/lib/milk")
+    pending = state / "overlay-pending.json"
+    require(
+        not pending.is_symlink() and not (state / "pending.json").exists(),
+        "Review pending package operations and state links",
     )
+    require(state == root.resolve() / "var/lib/milk", "Unexpected state link")
+    require(resume == pending.exists(), "Check Doctor before using milk upgrade --overlay --resume")
+    sources = {}
+    for src, dest in FILES.items():
+        original = inside(root, dest)
+        require(
+            original == root.resolve() / dest
+            and not (root / dest).is_symlink()
+            and (
+                not original.exists() or (original.is_file() and original.stat().st_size <= 2**20)
+            ),
+            "Unexpected overlay destination: " + dest,
+        )
+        sources[src] = hashlib.sha256((BASE / src).read_bytes()).hexdigest()
+    record = {"version": VERSION, "component": "overlay", "sources": sources}
+    if resume:
+        require(pending.is_file() and pending.stat().st_size < 16384, "Bad migration record")
+        saved = json.loads(pending.read_text())
+        require(
+            isinstance(saved, dict)
+            and saved.get("overlay") == record
+            and isinstance(saved.get("stamp"), str)
+            and re.fullmatch(r"[0-9]{1,20}", saved["stamp"]),
+            "Resume with the original reviewed source revision",
+        )
+        stamp = state / saved["stamp"]
+        require(stamp.is_dir() and not stamp.is_symlink(), "Missing migration snapshot")
+        # Preserve any edits made between attempts, including interrupted writes.
+        snapshot = stamp / ("retry-" + str(time.time_ns()))
+    else:
+        stamp = snapshot = state / str(time.time_ns())
+    snapshot.mkdir(mode=0o700, parents=True)
+    for path in FILES.values():
+        original = root / path
+        if original.is_file():
+            atomic(snapshot / path, original.read_bytes())
+    if not resume:
+        atomic(pending, json.dumps({"stamp": stamp.name, "overlay": record}))
+    apply(root)
+    for src, path in FILES.items():
+        require(
+            hashlib.sha256(inside(root, path).read_bytes()).hexdigest() == sources[src],
+            "Overlay changed during migration",
+        )
+    atomic(stamp / "completed.json", json.dumps(record) + "\n")
+    pending.unlink()

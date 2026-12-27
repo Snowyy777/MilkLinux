@@ -30,6 +30,12 @@ No migration is automatic. Close sessions and services before writes. To migrate
 
 Não há migração automática. Encerre sessões e serviços antes de alterar dados. Faça backup privado e snapshot de configuração. Revise core/overlay.py antes de usar os comandos acima de migração e atualização de identidade. A sobreposição regrava os padrões indicados e o Pacman gerencia os pacotes. Investigue o log antes de retomar uma atualização. A política diária executa uma atualização no login após 24 horas da ativação ou do último sucesso. Desative-a offline. Pare serviços antes de atualizar.
 
+### Interrupted migration / Migração interrompida
+
+Run `./milk doctor --name full --scope packages` to distinguish an unfinished Pacman transaction from an overlay migration. Review the pending record and the original checkout. For an interrupted **overlay** only, run `./milk upgrade --overlay --resume --name full` with the original files. MilkLinux saves pre-change files under `/var/lib/milk/<timestamp>/` inside the guest and preserves partial files in a separate retry directory. Inspect `./milk history --name full` afterwards. This is a forward retry. It cannot undo Pacman operations.
+
+Use o Doctor acima para distinguir uma transação do Pacman de uma migração dos arquivos do MilkLinux. Revise o registro pendente e os arquivos do checkout. Retome a **sobreposição** com o comando acima e os mesmos arquivos originais. As cópias dos arquivos anteriores e dos parciais ficam em subpastas distintas em `/var/lib/milk/`. Confira o histórico ao terminar. A retomada conclui a operação e não reverte alterações do Pacman.
+
 ## Desktop, Store and audio / Desktop, loja e áudio
 
 Install both components of [Termux:X11](https://github.com/termux/termux-x11). The dashboard requires Tk in the Termux Python environment. Run from separate Termux tabs for an active session and control commands. Instale as duas partes do Termux:X11. A central exige Tk no Python do Termux. Use abas separadas para sessão e gerenciamento.

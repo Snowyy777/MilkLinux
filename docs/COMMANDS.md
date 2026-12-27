@@ -22,7 +22,8 @@ Use `./milk` no Termux na raiz do projeto. Cada subcomando aceita `--help`. No B
 |keys|Initialize or populate the ARM keyring|Inicializa ou popula o chaveiro ARM|
 |update, upgrade|Full noninteractive Pacman upgrade|Atualização integral sem perguntas|
 |upgrade --resume|Retry interrupted transaction after review|Repete após revisar interrupção|
-|upgrade --overlay|Apply trusted local MilkLinux files|Reaplica arquivos do checkout confiável|
+|upgrade --overlay|Save and apply trusted local MilkLinux files|Guarda os arquivos anteriores e aplica os do checkout confiável|
+|upgrade --overlay --resume|Retry with the same reviewed overlay after an interruption|Retoma com os mesmos arquivos revisados após interrupção|
 |history|Show completed host-managed updates|Lista alterações concluídas pela CLI|
 |desktop check, openbox, xfce, lxqt|Probe or launch X11|Testa ou inicia X11|
 |clean [--apply]|Count cache or delete cached packages|Mede cache ou remove pacotes em cache|

@@ -118,3 +118,58 @@ class Resilience(unittest.TestCase):
         with subprocess.Popen([sys.executable, "-c", "import time; time.sleep(20)"]) as proc:
             terminate(proc)
             self.assertIsNotNone(proc.poll())
+
+    def test_overlay_interruption_and_resume(self):
+        from core import packages
+        from core.runtime import VERSION, guest_version
+
+        root = self.target.root
+        state = root / "var/lib/milk"
+        pending = state / "overlay-pending.json"
+        old = "ID=milklinux\nVERSION_ID=0.1.0-alpha\n"
+        atomic(root / "etc/os-release", old)
+        atomic(root / "home/test/keep", b"private")
+
+        def interrupt(stage):
+            atomic(stage / "etc/issue", "partial")
+            raise InterruptedError
+
+        with (
+            patch("core.packages.apply", side_effect=interrupt),
+            self.assertRaises(InterruptedError),
+        ):
+            packages.refresh(root)
+        stamp = state / json.loads(pending.read_text())["stamp"]
+        self.assertEqual((stamp / "etc/os-release").read_text(), old)
+        self.assertFalse((stamp / "completed.json").exists())
+        with self.assertRaises(ValueError):
+            packages.refresh(root)
+        with patch("core.packages.VERSION", "0.2.0-other"), self.assertRaises(ValueError):
+            packages.refresh(root, resume=True)
+        self.assertTrue(pending.exists())
+        packages.refresh(root, resume=True)
+        self.assertEqual(guest_version(root), VERSION)
+        self.assertEqual(next(stamp.glob("retry-*/etc/issue")).read_text(), "partial")
+        self.assertTrue((stamp / "completed.json").is_file())
+        self.assertFalse(pending.exists())
+        self.assertEqual((root / "home/test/keep").read_bytes(), b"private")
+        with self.assertRaises(ValueError):
+            packages.refresh(root, resume=True)
+
+    def test_overlay_rejects_redirected_writes_and_incomplete_updates(self):
+        from core.packages import refresh
+
+        root = self.target.root
+        victim = root / "home/test/keep"
+        atomic(victim, "private")
+        dest = root / "etc/motd"
+        dest.parent.mkdir()
+        dest.symlink_to(victim)
+        with self.assertRaisesRegex(ValueError, "destination"):
+            refresh(root)
+        dest.unlink()
+        atomic(root / "var/lib/milk/pending.json", "{}")
+        with self.assertRaisesRegex(ValueError, "pending"):
+            refresh(root)
+        self.assertEqual(victim.read_text(), "private")
+        self.assertFalse((root / "etc/issue").exists())
